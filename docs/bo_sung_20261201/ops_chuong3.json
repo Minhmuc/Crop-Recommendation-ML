@@ -1,0 +1,517 @@
+[
+ {
+  "op": "replace",
+  "old": "Ba giá trị làm trơn phương sai trong lưới cho cùng F1 macro kiểm định chéo trên cả hai bộ, nên giá trị đứng đầu lưới (10⁻¹¹) được chọn. Với độ sâu tối đa bằng 5, Decision Tree dưới khớp rõ: F1 macro kiểm định chéo chỉ 0,312 trên A và 0,606 trên B. Lưới của Decision Tree (6 cấu hình) và Random Forest (4 cấu hình) chỉ ở mức đối chứng, nhỏ hơn nhiều so với 162 cấu hình của KNN.",
+  "new": "Lưới của Decision Tree (6 cấu hình), Random Forest (4 cấu hình) và Gaussian NB (3 cấu hình) chỉ ở mức đối chứng, nhỏ hơn nhiều so với 162 cấu hình của KNN; kết quả của từng cấu hình trong ba lưới này được trình bày ở Bảng {T:luoi_doi_chung}."
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Cột F1 macro tập train là trung bình tính trên phần train của từng fold.",
+  "blocks": [
+   {
+    "t": "table",
+    "key": "luoi_doi_chung",
+    "caption": "Bảng {T:luoi_doi_chung}: F1 macro kiểm định chéo theo từng cấu hình của ba mô hình đối chiếu",
+    "header": [
+     "Mô hình",
+     "Cấu hình",
+     "F1 macro CV trên A (trung bình ± SD)",
+     "F1 macro CV trên B (trung bình ± SD)"
+    ],
+    "rows": [
+     [
+      "Decision Tree",
+      "Độ sâu không giới hạn, 1 mẫu/lá",
+      "0,98748 ± 0,00686*",
+      "0,98417 ± 0,01165*"
+     ],
+     [
+      "Decision Tree",
+      "Độ sâu không giới hạn, 3 mẫu/lá",
+      "0,97836 ± 0,00902",
+      "0,97222 ± 0,01121"
+     ],
+     [
+      "Decision Tree",
+      "Độ sâu 5, 1 mẫu/lá",
+      "0,31221 ± 0,01033",
+      "0,60593 ± 0,05041"
+     ],
+     [
+      "Decision Tree",
+      "Độ sâu 5, 3 mẫu/lá",
+      "0,31221 ± 0,01033",
+      "0,60593 ± 0,05041"
+     ],
+     [
+      "Decision Tree",
+      "Độ sâu 10, 1 mẫu/lá",
+      "0,97855 ± 0,00506",
+      "0,98417 ± 0,01165"
+     ],
+     [
+      "Decision Tree",
+      "Độ sâu 10, 3 mẫu/lá",
+      "0,97343 ± 0,01082",
+      "0,97222 ± 0,01121"
+     ],
+     [
+      "Random Forest",
+      "Độ sâu không giới hạn, 1 mẫu/lá",
+      "0,99425 ± 0,00398",
+      "0,99818 ± 0,00365*"
+     ],
+     [
+      "Random Forest",
+      "Độ sâu không giới hạn, 2 mẫu/lá",
+      "0,99425 ± 0,00398",
+      "0,99669 ± 0,00409"
+     ],
+     [
+      "Random Forest",
+      "Độ sâu 10, 1 mẫu/lá",
+      "0,99428 ± 0,00508*",
+      "0,99818 ± 0,00365"
+     ],
+     [
+      "Random Forest",
+      "Độ sâu 10, 2 mẫu/lá",
+      "0,99428 ± 0,00508",
+      "0,99669 ± 0,00409"
+     ],
+     [
+      "Gaussian NB",
+      "var_smoothing = 10⁻¹¹",
+      "0,99372 ± 0,00451*",
+      "0,99940 ± 0,00121*"
+     ],
+     [
+      "Gaussian NB",
+      "var_smoothing = 10⁻⁹",
+      "0,99372 ± 0,00451",
+      "0,99940 ± 0,00121"
+     ],
+     [
+      "Gaussian NB",
+      "var_smoothing = 10⁻⁷",
+      "0,99372 ± 0,00451",
+      "0,99940 ± 0,00121"
+     ]
+    ],
+    "widths_cm": [
+     2.8,
+     5.2,
+     4.0,
+     4.0
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Dấu * đánh dấu cấu hình được chọn (Bảng 3.5). Random Forest có 200 cây ở mọi cấu hình. Khi hai cấu hình bằng điểm, tìm kiếm lưới giữ cấu hình đứng trước trong lưới, nên Random Forest trên A được chọn với 1 mẫu/lá dù cấu hình 2 mẫu/lá cho cùng kết quả."
+   },
+   {
+    "t": "p",
+    "text": "Độ sâu tối đa là siêu tham số quyết định của Decision Tree. Với độ sâu 5, F1 macro kiểm định chéo chỉ 0,31221 trên A và 0,60593 trên B, còn điểm trên phần train cũng thấp tương ứng (0,31514 và 0,61102), tức cây dưới khớp. Cây nhị phân sâu 5 có tối đa 2⁵ = 32 lá, nhiều hơn 22 lớp của A, nên ⌈log₂22⌉ = 5 chỉ là mức vừa đủ về lý thuyết, đạt được khi mỗi phép chia tách các nhóm lớp hoàn hảo. Cây chọn ngưỡng tham lam theo Gini ở từng nút, nên các phép chia ở tầng trên chưa tách sạch các nhóm lớp, và năm tầng không đủ để cô lập từng lớp. Ở độ sâu 5, 1 hay 3 mẫu/lá cho cùng kết quả vì cây nông có lá lớn, ràng buộc này không có tác dụng. Ở độ sâu 10 hoặc không giới hạn, tăng số mẫu tối thiểu ở lá từ 1 lên 3 làm F1 macro giảm 0,5–1,2 điểm phần trăm. Trên B, độ sâu 10 và không giới hạn cho cùng kết quả; cây đã lưu, học trên toàn bộ tập train B, chỉ sâu 8 tầng."
+   },
+   {
+    "t": "p",
+    "text": "Random Forest gần như không đổi theo lưới: chênh lệch giữa bốn cấu hình chỉ 0,00003 trên A và 0,00149 trên B, vì độ sâu 10 đã đủ để từng cây tách các lớp và bỏ phiếu của 200 cây làm mờ tác động của ràng buộc lên một cây. Ba giá trị var_smoothing của Gaussian NB cho cùng điểm trên cả hai bộ: lượng cộng thêm vào phương sai (var_smoothing nhân phương sai lớn nhất của các đặc trưng) quá nhỏ so với phương sai trong lớp, nên giá trị đứng đầu lưới (10⁻¹¹) được chọn. Ngoài độ sâu 5 của Decision Tree, các cấu hình trong ba lưới chênh nhau không quá 1,4 điểm phần trăm, nên lưới nhỏ đủ để các mô hình đối chiếu đạt cấu hình tốt."
+   },
+   {
+    "t": "p",
+    "text": "Độ lệch chuẩn ở Bảng 3.5 tóm tắt dao động qua năm fold; Bảng {T:fold_chon} ghi điểm của từng fold với cấu hình được chọn của bốn mô hình."
+   },
+   {
+    "t": "table",
+    "key": "fold_chon",
+    "caption": "Bảng {T:fold_chon}: F1 macro từng fold của cấu hình được chọn",
+    "header": [
+     "Bộ",
+     "Mô hình",
+     "Fold 1",
+     "Fold 2",
+     "Fold 3",
+     "Fold 4",
+     "Fold 5"
+    ],
+    "rows": [
+     [
+      "A",
+      "KNN",
+      "0,98322",
+      "0,98367",
+      "0,98578",
+      "0,98262",
+      "0,98301"
+     ],
+     [
+      "A",
+      "Gaussian NB",
+      "1,00000",
+      "0,98903",
+      "0,99430",
+      "0,99697",
+      "0,98829"
+     ],
+     [
+      "A",
+      "Decision Tree",
+      "0,98864",
+      "0,98295",
+      "0,99154",
+      "0,99707",
+      "0,97723"
+     ],
+     [
+      "A",
+      "Random Forest",
+      "1,00000",
+      "0,98866",
+      "0,98865",
+      "1,00000",
+      "0,99408"
+     ],
+     [
+      "B",
+      "KNN",
+      "0,99398",
+      "0,99671",
+      "0,98759",
+      "1,00000",
+      "1,00000"
+     ],
+     [
+      "B",
+      "Gaussian NB",
+      "0,99698",
+      "1,00000",
+      "1,00000",
+      "1,00000",
+      "1,00000"
+     ],
+     [
+      "B",
+      "Decision Tree",
+      "0,98801",
+      "0,99120",
+      "0,96899",
+      "0,97263",
+      "1,00000"
+     ],
+     [
+      "B",
+      "Random Forest",
+      "1,00000",
+      "1,00000",
+      "0,99089",
+      "1,00000",
+      "1,00000"
+     ]
+    ],
+    "widths_cm": [
+     1.2,
+     3.0,
+     2.36,
+     2.36,
+     2.36,
+     2.36,
+     2.36
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Trên A, năm điểm fold của KNN nằm trong khoảng 0,98262–0,98578, hẹp nhất trong bốn mô hình, nên độ lệch chuẩn của KNN nhỏ nhất (0,00111). Gaussian NB và Random Forest đạt 1 ở một hoặc hai fold nhưng có fold chỉ khoảng 0,988–0,989, nên dao động lớn hơn dù trung bình cao hơn. Decision Tree cao hơn KNN ở ba fold và thấp hơn ở hai fold, nên chênh lệch trung bình 0,00382 giữa hai mô hình không nhất quán qua các fold; ngược lại, Gaussian NB cao hơn KNN ở cả năm fold (mục 3.4.6). Trên B, Gaussian NB và Random Forest đạt 1 ở bốn fold. Fold 3 thấp nhất với ba mô hình (KNN 0,98759, Decision Tree 0,96899, Random Forest 0,99089), cho thấy thành phần của fold góp một phần vào dao động. Decision Tree có hai fold dưới 0,975 (0,96899 và 0,97263), phù hợp với độ lệch chuẩn lớn nhất 0,01165."
+   }
+  ]
+ },
+ {
+  "op": "replace_fig",
+  "caption_startswith": "Hình 3.5:",
+  "image": "features_by_crop",
+  "caption": "Hình {F:features_by_crop}: Phân bố bảy đặc trưng theo nhãn trên tập train A"
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Một số lớp có phân bố chồng lấn trên từng đặc trưng.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Các khung còn lại của Hình {F:features_by_crop} bổ sung ba nhận xét. Thứ nhất, apple và grapes có P cao tương tự K (trung vị 137 và 133, cả hai lớp trong khoảng 120–145), nên cặp P–K tách hai lớp này khỏi phần còn lại; giữa hai lớp, lượng mưa phân biệt apple (100,1–125,0 mm) với grapes (65,0–74,8 mm). Thứ hai, chickpea (độ ẩm 14,3–20,0%) và kidneybeans (18,1–25,0%) là hai lớp duy nhất có độ ẩm dưới 30%; mọi lớp khác có độ ẩm từ 31,0% trở lên. Thứ ba, rice và jute có gần như cùng khoảng N (60–100), P (35–60) và K (35–45); độ ẩm của rice (80,2–84,9%) nằm trong khoảng của jute (70,9–89,9%), còn lượng mưa chỉ tách một phần (rice 182,6–298,6 mm, jute 150,2–199,8 mm). Mẫu rice có lượng mưa gần cận trên của jute do đó rơi vào vùng của jute trên cả năm đặc trưng này: bốn mẫu rice bị KNN dự đoán thành jute ở mục 3.3.3 đều có lượng mưa 186,8–200,9 mm."
+   }
+  ]
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Theo Bảng 3.10, rice là lớp khó chung nhất trên tập test A",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Bảng 3.10 chỉ đếm số mẫu bị bỏ sót của từng lớp, tức phía recall. Bảng {T:per_class} bổ sung precision, recall và F1 trên tập test cho các lớp có F1 dưới 1 ở ít nhất một mô hình. Precision thấp nghĩa là lớp nhận nhầm mẫu của lớp khác; recall thấp nghĩa là mẫu của lớp bị dự đoán sang lớp khác."
+   },
+   {
+    "t": "table",
+    "key": "per_class",
+    "caption": "Bảng {T:per_class}: F1 (precision/recall) theo lớp trên tập test của bốn mô hình",
+    "header": [
+     "Bộ",
+     "Lớp (số mẫu test)",
+     "KNN",
+     "Gaussian NB",
+     "Decision Tree",
+     "Random Forest"
+    ],
+    "rows": [
+     [
+      "A",
+      "rice (20)",
+      "0,86486 (0,941/0,800)",
+      "0,94737 (1,000/0,900)",
+      "0,95000 (0,950/0,950)",
+      "0,97436 (1,000/0,950)"
+     ],
+     [
+      "A",
+      "blackgram (20)",
+      "0,97561 (0,952/1,000)",
+      "1,00000",
+      "0,88889 (1,000/0,800)",
+      "0,97436 (1,000/0,950)"
+     ],
+     [
+      "A",
+      "lentil (20)",
+      "0,95000 (0,950/0,950)",
+      "1,00000",
+      "0,87805 (0,857/0,900)",
+      "0,97436 (1,000/0,950)"
+     ],
+     [
+      "A",
+      "jute (20)",
+      "0,88372 (0,826/0,950)",
+      "0,95238 (0,909/1,000)",
+      "0,95000 (0,950/0,950)",
+      "0,97561 (0,952/1,000)"
+     ],
+     [
+      "A",
+      "mothbeans (20)",
+      "0,95000 (0,950/0,950)",
+      "1,00000",
+      "0,90476 (0,864/0,950)",
+      "0,97561 (0,952/1,000)"
+     ],
+     [
+      "A",
+      "pigeonpeas (20)",
+      "0,94737 (1,000/0,900)",
+      "1,00000",
+      "1,00000",
+      "1,00000"
+     ],
+     [
+      "A",
+      "maize (20)",
+      "0,97436 (1,000/0,950)",
+      "1,00000",
+      "0,97561 (0,952/1,000)",
+      "0,97561 (0,952/1,000)"
+     ],
+     [
+      "A",
+      "cotton (20)",
+      "0,97561 (0,952/1,000)",
+      "1,00000",
+      "1,00000",
+      "1,00000"
+     ],
+     [
+      "A",
+      "kidneybeans (20)",
+      "0,97561 (0,952/1,000)",
+      "1,00000",
+      "1,00000",
+      "1,00000"
+     ],
+     [
+      "B",
+      "jackfruit (5)",
+      "1,00000",
+      "1,00000",
+      "0,33333 (1,000/0,200)",
+      "1,00000"
+     ],
+     [
+      "B",
+      "arecanut (5)",
+      "1,00000",
+      "1,00000",
+      "0,71429 (0,556/1,000)",
+      "1,00000"
+     ],
+     [
+      "B",
+      "maize (24)",
+      "0,97872 (1,000/0,958)",
+      "0,97872 (1,000/0,958)",
+      "0,97959 (0,960/1,000)",
+      "1,00000"
+     ],
+     [
+      "B",
+      "cotton (20)",
+      "0,97561 (0,952/1,000)",
+      "0,97561 (0,952/1,000)",
+      "0,97436 (1,000/0,950)",
+      "1,00000"
+     ]
+    ],
+    "widths_cm": [
+     0.9,
+     2.6,
+     3.125,
+     3.125,
+     3.125,
+     3.125
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Ô ghi 1,00000 là lớp được dự đoán hoàn toàn đúng; các ô còn lại ghi F1, trong ngoặc là precision/recall."
+   },
+   {
+    "t": "p",
+    "text": "Với KNN trên A, rice và jute cho hai loại sai ngược nhau: rice có precision 0,941 nhưng recall chỉ 0,800, còn jute có recall 0,950 nhưng precision 0,826, thấp nhất trong các lớp của A. Lỗi giữa hai lớp chủ yếu đi một chiều: jute nhận bốn mẫu rice, rice chỉ nhận một mẫu jute. Phía precision còn cho thấy ba lớp không bị bỏ sót mẫu nào nhưng mỗi lớp nhận nhầm một mẫu: cotton nhận một mẫu maize, kidneybeans và blackgram mỗi lớp nhận một mẫu pigeonpeas (precision 0,952); ba lớp này không xuất hiện ở Bảng 3.10. Gaussian NB chỉ có một kiểu sai là hai mẫu rice thành jute (rice recall 0,900, jute precision 0,909). Ở Decision Tree trên A, 6/9 lỗi nằm trong nhóm blackgram, lentil và mothbeans: blackgram bị bỏ sót bốn mẫu (recall 0,800), còn lentil và mothbeans mỗi lớp nhận nhầm ba mẫu (precision 0,857 và 0,864). Random Forest có ba lỗi ở ba lớp khác nhau, mọi F1 theo lớp từ 0,97436 trở lên."
+   },
+   {
+    "t": "p",
+    "text": "Trên B, Bảng {T:per_class} cho thấy phía còn lại của lỗi Decision Tree: arecanut có recall 1,000 nhưng precision chỉ 0,556 (F1 0,71429) vì nhận bốn mẫu jackfruit, nên cùng một nhóm lỗi làm giảm F1 của hai lớp; nguyên nhân được phân tích ở mục {S:thao_luan}. KNN và Gaussian NB chỉ sai một bản ghi maize thành cotton, làm recall của maize còn 0,958 và precision của cotton còn 0,952."
+   }
+  ]
+ },
+ {
+  "op": "replace_fig",
+  "caption_startswith": "Hình 3.9:",
+  "image": "lc_ab",
+  "caption": "Hình {F:lc_ab}: Learning curve của KNN tối ưu trên A và B"
+ },
+ {
+  "op": "replace",
+  "old": "Trên A, F1 macro trên tập train luôn bằng 1 (mục 3.3.1); chênh lệch với điểm kiểm định giảm từ 0,044 xuống 0,016 khi tăng dữ liệu.",
+  "new": "Độ lệch chuẩn kiểm định của B giảm từ 0,05272 ở 270 mẫu xuống 0,00462 ở 1.083 mẫu, nên kết quả giữa các fold ổn định dần khi tăng dữ liệu."
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Trên B (Hình 3.9), hai đường tăng cùng nhau và gần như trùng",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Khung trái của Hình {F:lc_ab} là learning curve trên A. Đường train nằm ngang ở 1 do trọng số theo khoảng cách (mục 3.3.1), nên chỉ đường kiểm định mang thông tin. F1 macro kiểm định tăng từ 0,95633 ở 352 mẫu lên 0,97284, 0,98075 và 0,98366 ở 1.408 mẫu; mức tăng sau mỗi bước nhỏ dần (1,65; 0,79 và 0,29 điểm phần trăm), nên đường kiểm định đã gần bão hòa. Độ lệch chuẩn không giảm đều: lớn nhất 0,01351 ở 704 mẫu, nhỏ nhất 0,00111 ở 1.408 mẫu. Ngay ở 25% dữ liệu, A đạt 0,956, cao hơn nhiều mức 0,858 của B, vì A cân bằng: 352 mẫu vẫn cho trung bình 16 mẫu mỗi lớp. Với A, thêm dữ liệu cùng phân bố khó nâng điểm đáng kể; lỗi còn lại tập trung ở các cặp lớp chồng lấn như rice–jute (mục 3.4.1)."
+   }
+  ]
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Cả bốn trường hợp cho kết quả đúng với thiết kế.",
+  "blocks": [
+   {
+    "t": "h2",
+    "key": "thao_luan_han_che",
+    "text": "Thảo luận và hạn chế"
+   },
+   {
+    "t": "h3",
+    "key": "thao_luan",
+    "text": "Thảo luận"
+   },
+   {
+    "t": "p",
+    "text": "Để đọc đúng các điểm 97–100%, cần so với mức đạt được khi không dùng thông tin từ đặc trưng. Trên tập test A, cả 22 lớp đều có 20 mẫu, nên luôn đoán một lớp bất kỳ chỉ đúng 20/440 mẫu (Accuracy 4,55%, F1 macro 0,00395). Trên tập test B, lớp nhiều mẫu nhất là rice với 28/339 mẫu; luôn đoán rice cho Accuracy 8,26% và F1 macro 0,00803. F1 macro của mức sàn gần 0 vì 21 lớp còn lại của A (18 lớp của B) không được đoán và có F1 bằng 0. Cả bốn mô hình đều đạt F1 macro trên tập test từ 0,94745 trở lên, nên mọi khác biệt đáng bàn đều nằm giữa các mô hình mạnh: trên A, khoảng cách giữa mô hình cao nhất và thấp nhất trên tập test là 1,83 điểm phần trăm F1 macro, ứng với 8 mẫu."
+   },
+   {
+    "t": "p",
+    "text": "Decision Tree yếu nhất trên B (F1 macro trên tập test 0,94745, độ lệch chuẩn kiểm định chéo 0,01165) vì cách một cây đơn đặt ranh giới cho lớp ít mẫu. Trong tập train B, jackfruit (20 mẫu) và arecanut (19 mẫu) tách nhau rõ trên N (49–69 so với 81–100) và trên độ ẩm (69,85–78,99% so với 80,02–90,08%). Cây đã lưu tách hai lớp này tại một nút chỉ chứa chúng bằng ngưỡng độ ẩm 79,50%, điểm giữa hai giá trị gần nhau nhất của tập train. Ở nút đó, nhiều ngưỡng trên N hay độ ẩm đều tách tập train hoàn hảo như nhau, và cây chỉ giữ một ngưỡng; ngưỡng được giữ có khe giữa hai lớp chỉ khoảng 1 điểm phần trăm độ ẩm, trong khi khe trên N là 12 đơn vị. Bốn mẫu jackfruit trong tập test có độ ẩm 79,63–80,23%, vượt ngưỡng một chút nên rơi vào lá arecanut, dù N của chúng (49–65) nằm gọn trong vùng của jackfruit. Hai lớp tách rời trong tập train; lỗi sinh ra từ ranh giới của một cây dựa vào một ngưỡng học từ khoảng 20 mẫu. Random Forest dự đoán đúng cả năm mẫu jackfruit: mỗi cây học trên một mẫu bootstrap và chỉ xét một tập con đặc trưng tại mỗi nút, nên không phải cây nào cũng chia hai lớp bằng cùng ngưỡng độ ẩm, và bỏ phiếu của 200 cây bù cho sai lệch của từng ngưỡng riêng lẻ. Dao động của Decision Tree cũng thể hiện trong kiểm định chéo: điểm từng fold trên B trải từ 0,96899 đến 1,00000 (Bảng {T:fold_chon})."
+   },
+   {
+    "t": "h3",
+    "key": "han_che",
+    "text": "Hạn chế của thực nghiệm"
+   },
+   {
+    "t": "p",
+    "text": "Bảng {T:han_che} tổng hợp các hạn chế của thực nghiệm, ảnh hưởng của từng hạn chế tới kết luận và hướng khắc phục."
+   },
+   {
+    "t": "table",
+    "key": "han_che",
+    "caption": "Bảng {T:han_che}: Hạn chế của thực nghiệm và hướng khắc phục",
+    "header": [
+     "Hạn chế",
+     "Ảnh hưởng tới kết luận",
+     "Hướng khắc phục"
+    ],
+    "rows": [
+     [
+      "B trùng 88% đầu vào với A và khác A chủ yếu ở năm cặp nhãn đổi tên",
+      "Kết quả trên A và B không phải hai bằng chứng độc lập; điểm cao trên B phần lớn lặp lại A",
+      "Đánh giá trên một nguồn dữ liệu thu thập độc lập"
+     ],
+     [
+      "Hồ sơ thu thập và gán nhãn của B chưa rõ; dữ liệu thiếu địa điểm, thời điểm và đơn vị đo của N, P, K",
+      "Chưa xác định được phạm vi áp dụng của mô hình ngoài thực tế",
+      "Thu thập dữ liệu thực địa có địa điểm, mùa vụ và đơn vị đo rõ ràng"
+     ],
+     [
+      "Tập test của A và B đã được xem trong những lần phát triển trước",
+      "Điểm test có thể cao hơn hiệu quả thực trên dữ liệu chưa từng dùng",
+      "Giữ riêng một tập test mới, chỉ dùng một lần sau khi chốt mô hình"
+     ],
+     [
+      "Kết quả chỉ dùng một seed (42) cho chia dữ liệu và kiểm định chéo",
+      "Độ lệch chuẩn chỉ phản ánh năm fold của một cách chia; thứ hạng các mô hình có điểm sát nhau, như Random Forest và Gaussian NB trên A, có thể đổi",
+      "Lặp kiểm định chéo với nhiều seed và báo khoảng dao động"
+     ],
+     [
+      "Bốn lớp của B (arecanut, groundnut, jackfruit, sugarcane) chỉ có năm mẫu test",
+      "Mỗi mẫu sai làm recall của lớp giảm 0,2; F1 macro trên tập test B nhạy với vài mẫu",
+      "Bổ sung mẫu cho các lớp nhỏ; lặp chia dữ liệu nhiều lần"
+     ],
+     [
+      "Mức tăng của bước tối ưu cấu hình được đo trên chính các fold dùng để chọn",
+      "Mức tăng 1,33 và 3,82 điểm phần trăm là ước lượng lạc quan",
+      "Kiểm định chéo lồng nhau"
+     ],
+     [
+      "Kiểm định thống kê mới thực hiện cho một số cặp mô hình trên tập test; so sánh theo fold dừng ở mức mô tả",
+      "Thứ hạng giữa nhiều cặp mô hình chưa được khẳng định bằng kiểm định",
+      "Mở rộng kiểm định thống kê cho mọi cặp mô hình"
+     ],
+     [
+      "Điểm top-3 là tỷ lệ phiếu láng giềng, chưa được hiệu chỉnh thành xác suất",
+      "Điểm top-3 không đọc được như xác suất cây trồng phù hợp",
+      "Hiệu chỉnh điểm dự đoán thành xác suất"
+     ]
+    ],
+    "widths_cm": [
+     5.6,
+     5.8,
+     4.6
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Hai hạn chế đầu ảnh hưởng nhiều nhất: các kết luận của chương có giá trị với dữ liệu cùng phân bố với A, chưa phải với dữ liệu đồng ruộng."
+   }
+  ]
+ },
+ {
+  "op": "replace",
+  "old": "Các kết quả cần được đọc trong giới hạn của dữ liệu: B phần lớn trùng đầu vào với A, tập test của hai bộ đã từng được sử dụng trong quá trình phát triển và các lớp tách nhau rất rõ.",
+  "new": "Mọi mô hình vượt xa mức sàn đoán theo một lớp (F1 macro dưới 0,01). Các kết quả cần được đọc trong những hạn chế ở mục {S:han_che}, quan trọng nhất là B phần lớn trùng đầu vào với A, tập test của hai bộ đã từng được sử dụng trong quá trình phát triển và các lớp tách nhau rất rõ."
+ },
+ {
+  "op": "replace",
+  "old": "Thực nghiệm còn một số hạn chế. Hồ sơ thu thập và gán nhãn của B chưa rõ. B có 88% mẫu trùng đầu vào với A và khác A chủ yếu ở năm cặp nhãn đổi tên, nên kết quả A và B không phải hai bằng chứng độc lập. Dữ liệu thiếu thông tin địa điểm, thời điểm và đơn vị đo của N, P, K. Các tập test đã được xem trong những lần phát triển trước. Một số lớp của B chỉ có năm mẫu test. Kiểm định thống kê mới thực hiện cho một số cặp mô hình trên tập test, còn so sánh theo fold chỉ mang tính mô tả. Kết quả chưa được lặp với nhiều seed. Mức tăng của bước tối ưu cấu hình được đo trên chính các fold dùng để chọn. Điểm top-3 là tỷ lệ phiếu láng giềng, chưa được hiệu chỉnh thành xác suất.",
+  "new": "Các hạn chế của thực nghiệm được tổng hợp ở mục {S:han_che}; quan trọng nhất là B có 88% mẫu trùng đầu vào với A nên hai bộ không phải hai bằng chứng độc lập, và các tập test đã được xem trong những lần phát triển trước."
+ }
+]

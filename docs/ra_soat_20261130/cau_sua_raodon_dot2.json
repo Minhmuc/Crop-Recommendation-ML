@@ -1,0 +1,218 @@
+[
+ {
+  "trang": 1,
+  "goc": "Học máy nghiên cứu cách xây dựng chương trình có thể học từ dữ liệu để thực hiện một nhiệm vụ.",
+  "moi": "Học máy nghiên cứu cách xây dựng chương trình học từ dữ liệu để thực hiện một nhiệm vụ.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 1,
+  "goc": "các thư điện tử đã được đánh dấu là thư rác hoặc thư thường có thể dùng để học cách phân loại thư đến [1].",
+  "moi": "các thư điện tử đã được đánh dấu là thư rác hoặc thư thường được dùng để học cách phân loại thư đến [1].",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 1,
+  "goc": "Việc học có thể được mô tả bằng ba thành phần:",
+  "moi": "Việc học được mô tả bằng ba thành phần:",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 1,
+  "goc": "Đối với chương trình học máy, con người vẫn quyết định mục tiêu,",
+  "moi": "Đối với chương trình học máy, con người quyết định mục tiêu,",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 1,
+  "goc": "Vì vậy, phân cụm và phân loại khác nhau ở chỗ nhóm đích có được xác định trước trong tập train hay không [1].",
+  "moi": "Phân cụm và phân loại khác nhau ở chỗ nhóm đích có được xác định trước trong tập train hay không [1].",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 2,
+  "goc": "Hành động hiện tại có thể ảnh hưởng đến phần thưởng về sau, thay vì có ngay một nhãn đúng để kiểm tra [1].",
+  "moi": "Hành động hiện tại có thể ảnh hưởng đến phần thưởng ở các bước sau [1].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 3,
+  "goc": "còn lịch sử chưa có nhãn vẫn có thể dùng để tìm nhóm hành vi.",
+  "moi": "còn lịch sử chưa có nhãn dùng để tìm nhóm hành vi.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 3,
+  "goc": "Nếu có n mẫu và d đặc trưng, có thể xếp đầu vào thành ma trận X gồm n hàng, d cột.",
+  "moi": "Với n mẫu và d đặc trưng, đầu vào được xếp thành ma trận X gồm n hàng, d cột.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 5,
+  "goc": "Vì vậy, sau khảo sát từng biến thường cần xem thêm mối quan hệ giữa các biến",
+  "moi": "Vì vậy, sau khảo sát từng biến cần xem thêm mối quan hệ giữa các biến",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 6,
+  "goc": "Vì r chỉ tóm tắt liên hệ tuyến tính, cần xem cả biểu đồ thay vì dùng riêng một hệ số để kết luận về mọi dạng quan hệ [6].",
+  "moi": "Vì r chỉ tóm tắt liên hệ tuyến tính, hệ số này cần được đọc cùng biểu đồ phân tán [6].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 6,
+  "goc": "Với nhãn phân loại, có thể dùng boxplot theo lớp để xem phân bố đặc trưng.",
+  "moi": "Với nhãn phân loại, boxplot theo lớp cho thấy phân bố đặc trưng ở từng lớp.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 6,
+  "goc": "Với nhãn là tên nhóm, quan hệ giữa đặc trưng và nhãn được xem qua boxplot theo lớp như trên.",
+  "moi": "",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 6,
+  "goc": "Hai cách này trả lời hai câu hỏi khác nhau: giá trị có thể hợp lệ về chuyên môn hay không, và nó có ít gặp trong tập đang xét hay không.",
+  "moi": "Cách thứ nhất xét giá trị có hợp lệ về chuyên môn; cách thứ hai xét giá trị có hiếm trong tập đang xét.",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 7,
+  "goc": "Khi gộp dữ liệu, việc kiểm tra trùng giữa các nguồn phải đi cùng đối chiếu ý nghĩa cột và nhãn, thay vì chỉ nối các tệp theo tên cột.",
+  "moi": "Khi gộp dữ liệu, việc kiểm tra trùng giữa các nguồn phải đi cùng đối chiếu ý nghĩa cột và nhãn.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 7,
+  "goc": "Ví dụ, dùng trung vị cho biến số có giá trị cực đoan thường ít chịu ảnh hưởng từ các cực trị hơn dùng trung bình [5].",
+  "moi": "Ví dụ, với biến số có giá trị cực đoan, điền bằng trung vị ít chịu ảnh hưởng của cực trị hơn điền bằng trung bình [5].",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 7,
+  "goc": "còn phiên bản sau xử lý phải có thể tạo lại từ mã.",
+  "moi": "còn phiên bản sau xử lý phải tạo lại được từ mã.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 7,
+  "goc": "Diện tích căn nhà có thể ở mức hàng trăm, số phòng chỉ vài đơn vị.",
+  "moi": "Diện tích căn nhà ở mức hàng trăm, số phòng chỉ vài đơn vị.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 8,
+  "goc": "điểm mới nằm ngoài phạm vi cũ có thể cho kết quả ngoài [0,1].",
+  "moi": "điểm mới nằm ngoài phạm vi cũ cho kết quả ngoài [0,1].",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 9,
+  "goc": "Khi số chiều tăng, không gian biểu diễn mở rộng và cùng một lượng quan sát có thể trở nên thưa hơn.",
+  "moi": "Khi số chiều tăng, không gian biểu diễn mở rộng và cùng một lượng quan sát trở nên thưa hơn.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 12,
+  "goc": "Khi điểm trên tập train và tập kiểm định chênh lệch lớn, vẫn cần kiểm tra cả mô hình, dữ liệu và tiền xử lý trước khi kết luận nguyên nhân.",
+  "moi": "Khi điểm trên tập train và tập kiểm định chênh lệch lớn, cần kiểm tra mô hình, dữ liệu và tiền xử lý trước khi kết luận nguyên nhân.",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 17,
+  "goc": "dữ liệu hiện có nhỏ và dự đoán có thể giải thích bằng những mẫu lân cận.",
+  "moi": "dữ liệu hiện có nhỏ và mỗi dự đoán giải thích được bằng những mẫu lân cận.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 21,
+  "goc": "Để đo mức tách lớp của từng đặc trưng, nhóm dùng η², tỷ lệ phương sai của đặc trưng được giải thích bởi nhãn lớp;",
+  "moi": "Mức tách lớp của từng đặc trưng được đo bằng η², tỷ lệ phương sai của đặc trưng được giải thích bởi nhãn lớp;",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 23,
+  "goc": "Phần dưới nhận xét vùng giá trị phổ biến, độ phân tán và các nhóm có giá trị cao.",
+  "moi": "",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 24,
+  "goc": "N và P có nhiều vùng tập trung thay vì một đỉnh rõ rệt (Hình 3.2).",
+  "moi": "N và P có phân bố nhiều đỉnh (Hình 3.2).",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 25,
+  "goc": "Trên B, phân bố các đặc trưng gần như trên A:",
+  "moi": "Trên B, phân bố các đặc trưng tương tự A:",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 25,
+  "goc": "Rainfall tương quan khá yếu với các đầu vào còn lại, nên có thể mang thông tin khác với những biến này.",
+  "moi": "Rainfall tương quan yếu với các đầu vào còn lại, nên có thể mang thông tin bổ sung cho các biến này.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 26,
+  "goc": "nên K cao có thể là đặc điểm phân biệt các nhóm cây này.",
+  "moi": "nên K cao là đặc điểm phân biệt hai lớp này.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 28,
+  "goc": "mẫu đó có thể nhận chính nó làm láng giềng ở khoảng cách 0, nên điểm hoàn hảo trên tập train ít nói lên khả năng tổng quát hóa.",
+  "moi": "mẫu đó nhận chính nó làm láng giềng ở khoảng cách 0, nên điểm hoàn hảo trên tập train là hệ quả của cách tính trọng số.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 33,
+  "goc": "Do hai nguồn có phần dữ liệu chung, cùng một mẫu có thể gây lỗi ở cả hai thí nghiệm.",
+  "moi": "Do hai nguồn có phần dữ liệu chung, bản ghi này gây lỗi ở cả hai thí nghiệm.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 36,
+  "goc": "nên vùng 31 láng giềng nhiều khả năng chứa nhiều mẫu của lớp khác.",
+  "moi": "nên vùng 31 láng giềng luôn chứa ít nhất 11 mẫu của lớp khác.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 38,
+  "goc": "mức tăng này không thể âm và có phần lạc quan.",
+  "moi": "mức tăng này không thể âm và thiên về lạc quan.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 40,
+  "goc": "trên B chênh lệch truy vấn giữa ba cách không đáng kể,",
+  "moi": "trên B, vét cạn và KD-Tree truy vấn gần bằng nhau (1,14 và 1,11 ms),",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 41,
+  "goc": "nên điểm kiểm định chéo có thể hơi lạc quan.",
+  "moi": "nên điểm kiểm định chéo thiên về lạc quan.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 41,
+  "goc": "Chênh lệch giữa các mô hình đứng đầu trên cả hai bộ đều nhỏ.",
+  "moi": "",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 41,
+  "goc": "So với Random Forest trên tập test A, tỷ lệ 9/2 cho p ≈ 0,065, chưa đủ khẳng định khác biệt ở mức 0,05.",
+  "moi": "So với Random Forest trên tập test A, tỷ lệ 9/2 cho p ≈ 0,065.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 47,
+  "goc": "Có thể dùng kiểm định chéo lồng nhau,",
+  "moi": "Về phương pháp, cần bổ sung kiểm định chéo lồng nhau,",
+  "loai": "rao_don"
+ }
+]

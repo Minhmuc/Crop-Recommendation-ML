@@ -1,0 +1,359 @@
+[
+ {
+  "op": "insert_after",
+  "anchor": "Bảng 1.1 phân biệt các cách học theo tín hiệu mà thuật toán nhận được [1].",
+  "blocks": [
+   {
+    "t": "h3",
+    "key": "lienquan",
+    "text": "Học máy trong khuyến nghị cây trồng và các nghiên cứu liên quan"
+   },
+   {
+    "t": "p",
+    "text": "Khuyến nghị cây trồng theo điều kiện đất và khí hậu được phát biểu thành bài toán phân loại có giám sát: đầu vào là các chỉ số đo của một khu đất, nhãn là loại cây phù hợp với các chỉ số đó. Bộ dữ liệu Crop Recommendation trên Kaggle là nguồn được dùng phổ biến cho bài toán này, gồm 2.200 bản ghi thuộc 22 loại cây; mỗi bản ghi có bảy chỉ số N, P, K, nhiệt độ, độ ẩm, pH và lượng mưa [11]. Vì mọi đầu vào đều là số và nhãn là tên cây, các thuật toán phân loại tổng quát áp dụng trực tiếp được mà không cần mã hóa thêm."
+   },
+   {
+    "t": "p",
+    "text": "Prity và cộng sự so sánh chín mô hình học máy, trong đó có KNN, Decision Tree và Random Forest, trên bộ dữ liệu 2.200 mẫu với cách chia 80/20; Random Forest đạt độ chính xác cao nhất [9]. Mancer và cộng sự cũng chia 80/20, tinh chỉnh siêu tham số bằng tìm kiếm lưới và báo cáo Accuracy của từng mô hình trước và sau tinh chỉnh [17]. Hai nghiên cứu cho thấy trên bộ dữ liệu này, cả mô hình xác suất, mô hình dựa trên cây và mô hình dựa trên khoảng cách đều đạt độ chính xác cao, nên việc so sánh cần cùng cách chia dữ liệu, cùng chỉ số và cùng quy trình chọn cấu hình."
+   },
+   {
+    "t": "p",
+    "text": "Nền tảng lý thuyết của KNN là quy tắc láng giềng gần nhất do Cover và Hart phân tích: khi số mẫu tiến tới vô hạn, sai số của quy tắc một láng giềng gần nhất không vượt quá hai lần sai số Bayes, tức sai số nhỏ nhất mà mọi bộ phân loại đạt được với cùng phân bố dữ liệu [13]. Kết quả này giải thích vì sao một quy tắc chỉ dựa trên khoảng cách vẫn phân loại tốt khi các mẫu cùng lớp nằm gần nhau trong không gian đặc trưng."
+   },
+   {
+    "t": "p",
+    "text": "Đề tài dùng cách đặt bài toán của các nghiên cứu trên và tập trung vào KNN. Thực nghiệm được tiến hành trên hai bộ dữ liệu A và B, có kiểm tra bản ghi trùng và chồng lấn giữa hai nguồn; mọi mô hình được chọn cấu hình bằng F1 macro trên cùng năm fold, rồi được phân tích lỗi theo lớp và so sánh ghép cặp bằng kiểm định McNemar. Kết quả của nhóm được đặt cạnh số liệu của hai nghiên cứu ở Bảng 3.8."
+   }
+  ]
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Đường cong học tập xem kết quả thay đổi thế nào khi tăng số mẫu của tập train",
+  "blocks": [
+   {
+    "t": "h2",
+    "key": "mohinh",
+    "text": "Các mô hình phân loại sử dụng"
+   },
+   {
+    "t": "p",
+    "text": "Ngoài KNN được trình bày ở mục 2.3, đề tài dùng ba mô hình đối chiếu thuộc hai cách tiếp cận: mô hình xác suất Naive Bayes và các mô hình dựa trên cây gồm cây quyết định và rừng ngẫu nhiên. Trong mục này, một mẫu được ký hiệu x = (x₁, …, x_d) với d đặc trưng, tập nhãn 𝒴 gồm C lớp và tập train có n mẫu."
+   },
+   {
+    "t": "h3",
+    "key": "nb",
+    "text": "Bộ phân loại Naive Bayes"
+   },
+   {
+    "t": "p",
+    "text": "Naive Bayes là mô hình phân loại xác suất dựa trên định lý Bayes. Với mẫu x, xác suất hậu nghiệm của lớp c được tính theo công thức {E:bayes}, trong đó P(c) là xác suất tiên nghiệm của lớp, P(x|c) là khả năng (likelihood) quan sát được x khi biết lớp c, còn P(x) là hằng số chung cho mọi lớp [1]. Nhãn dự đoán là lớp có xác suất hậu nghiệm lớn nhất."
+   },
+   {
+    "t": "eq",
+    "key": "bayes",
+    "linear": "P(c|x)=(P(c) P(x|c))/P(x)"
+   },
+   {
+    "t": "p",
+    "text": "Ước lượng trực tiếp P(x|c) của một vector nhiều chiều đòi hỏi lượng dữ liệu rất lớn. Naive Bayes giả định các đặc trưng độc lập có điều kiện khi biết lớp, nên P(x|c) tách thành tích của d phân bố một chiều P(x_j|c). Vì P(x) không phụ thuộc vào c, mẫu số được bỏ khi so sánh các lớp. Tích của nhiều xác suất nhỏ dễ gây sai số số học, nên quy tắc quyết định được viết thành tổng log như công thức {E:nblog}; hàm log đồng biến nên lớp được chọn không đổi [1]."
+   },
+   {
+    "t": "eq",
+    "key": "nblog",
+    "linear": "ŷ=arg max_(c∈𝒴)⁡[log P(c)+∑_(j=1)^d▒log P(x_j|c) ]"
+   },
+   {
+    "t": "p",
+    "text": "Xác suất tiên nghiệm P(c) được ước lượng bằng tỷ lệ mẫu của lớp c trong tập train, tương ứng với ước lượng hợp lý cực đại [1]. Cách tính P(x_j|c) phụ thuộc loại dữ liệu. Với đặc trưng số liên tục như bảy chỉ số đất và khí hậu, Gaussian Naive Bayes coi x_j trong lớp c tuân theo phân bố chuẩn có trung bình μ_cj và phương sai σ²_cj, ước lượng từ các mẫu train của lớp c (công thức {E:gauss}) [14]."
+   },
+   {
+    "t": "eq",
+    "key": "gauss",
+    "linear": "P(x_j|c)=1/√(2πσ_cj^2 ) exp⁡(-((x_j-μ_cj )^2)/(2σ_cj^2 ))"
+   },
+   {
+    "t": "p",
+    "text": "Khi một phương sai ước lượng gần 0, mật độ ở công thức {E:gauss} tăng vọt và phép tính mất ổn định. Tham số var_smoothing, ký hiệu ε, cộng vào mọi σ²_cj một lượng bằng ε nhân phương sai lớn nhất trong các đặc trưng [14]. Bước học chỉ gồm đếm tần suất lớp và tính trung bình, phương sai theo từng lớp, nên mô hình học và dự đoán rất nhanh. Giả định độc lập có điều kiện hiếm khi đúng hoàn toàn trên dữ liệu thực, song Naive Bayes vẫn cho kết quả tốt trong nhiều ứng dụng [1]."
+   },
+   {
+    "t": "h3",
+    "key": "dt",
+    "text": "Cây quyết định"
+   },
+   {
+    "t": "p",
+    "text": "Cây quyết định biểu diễn quá trình phân loại bằng một chuỗi phép kiểm tra. Nút gốc chứa toàn bộ tập train; mỗi nút trong kiểm tra một thuộc tính, mỗi nhánh ứng với một kết quả kiểm tra, còn mỗi nút lá cho nhãn dự đoán. Mỗi đường đi từ gốc đến lá tương ứng một luật dạng if–then, nên quyết định của mô hình được giải thích trực tiếp bằng các điều kiện trên đường đi [1]."
+   },
+   {
+    "t": "p",
+    "text": "Phép kiểm tra tại mỗi nút được chọn để các nút con đồng nhất hơn về nhãn. Độ vẩn đục (impurity) của tập mẫu S tại một nút được đo bằng Entropy (công thức {E:entropy}) hoặc chỉ số Gini (công thức {E:gini}), với p_c là tỷ lệ mẫu lớp c trong S. Cả hai chỉ số bằng 0 khi mọi mẫu thuộc cùng một lớp và lớn nhất khi các lớp phân bố đều [1]. Chẳng hạn, nút có 6 mẫu lớp thứ nhất và 4 mẫu lớp thứ hai có Entropy ≈ 0,971 và Gini = 0,48 [1]; với 22 lớp cân bằng như bộ A, Entropy lớn nhất là log₂22 ≈ 4,46 và Gini lớn nhất là 1 − 1/22 ≈ 0,955."
+   },
+   {
+    "t": "eq",
+    "key": "entropy",
+    "linear": "H(S)=-∑_(c=1)^C▒〖p_c log_2⁡〖p_c〗 〗"
+   },
+   {
+    "t": "eq",
+    "key": "gini",
+    "linear": "Gini(S)=1-∑_(c=1)^C▒p_c^2"
+   },
+   {
+    "t": "p",
+    "text": "Thuật toán ID3 chọn thuộc tính có độ lợi thông tin (Information Gain) lớn nhất, tức mức giảm Entropy khi chia S thành các tập con S_v theo giá trị v của thuộc tính A (công thức {E:ig}) [1]. Thuật toán CART dùng chỉ số Gini và luôn tạo cây nhị phân. Với đặc trưng số x_j, mỗi phép chia có dạng x_j ≤ t, đưa S về hai nút con S_L và S_R; thuật toán duyệt các đặc trưng và ngưỡng t, chọn cặp (j, t) làm Gini giảm nhiều nhất theo công thức {E:cart}, rồi lặp lại trên từng nút con [1]. Việc chọn tại mỗi nút mang tính tham lam: phép chia tốt nhất ở bước hiện tại được giữ và không được xét lại ở các bước sau. Lớp DecisionTreeClassifier của scikit-learn cài đặt một phiên bản tối ưu của CART [15]."
+   },
+   {
+    "t": "eq",
+    "key": "ig",
+    "linear": "IG(S,A)=H(S)-∑_v▒〖(|S_v |)/(|S|) H(S_v )〗"
+   },
+   {
+    "t": "eq",
+    "key": "cart",
+    "linear": "ΔGini(j,t)=Gini(S)-(|S_L |)/(|S|) Gini(S_L )-(|S_R |)/(|S|) Gini(S_R )"
+   },
+   {
+    "t": "p",
+    "text": "Nếu tiếp tục chia đến khi mỗi lá chỉ còn một mẫu, cây ghi nhớ cả nhiễu của tập train và rơi vào quá khớp như mô tả ở mục 1.4.2. Điều kiện dừng giới hạn sự phát triển này: nút đã thuần nhất, số mẫu trong nút nhỏ hơn một ngưỡng, cây đạt độ sâu tối đa hoặc mức giảm độ vẩn đục quá nhỏ [1]. Trong scikit-learn, max_depth giới hạn độ sâu của cây và min_samples_leaf quy định số mẫu tối thiểu ở mỗi lá [15]. Cây quá nông có thiên lệch cao; cây không giới hạn có phương sai cao, vì một thay đổi nhỏ của tập train làm đổi phép chia ở các nút phía trên và kéo theo toàn bộ cây con bên dưới [15]."
+   },
+   {
+    "t": "h3",
+    "key": "rf",
+    "text": "Rừng ngẫu nhiên"
+   },
+   {
+    "t": "p",
+    "text": "Rừng ngẫu nhiên do Breiman đề xuất là tổ hợp của nhiều cây quyết định, mỗi cây được xây dựng với hai nguồn ngẫu nhiên [16]. Thứ nhất, mỗi cây học trên một mẫu bootstrap gồm n mẫu rút có hoàn lại từ tập train; cách lấy mẫu và tổng hợp này gọi là bagging. Thứ hai, tại mỗi nút, phép chia tốt nhất chỉ được tìm trong một tập con đặc trưng chọn ngẫu nhiên [16]. Với bài toán phân loại, scikit-learn mặc định xét √d đặc trưng ở mỗi nút, làm tròn xuống [15]; với d = 7, mỗi nút xét 2 đặc trưng."
+   },
+   {
+    "t": "p",
+    "text": "Trong bài báo gốc, B cây được tổng hợp bằng bỏ phiếu đa số [16]. Scikit-learn lấy trung bình xác suất dự đoán của các cây rồi chọn lớp có giá trị trung bình lớn nhất (công thức {E:rf}), trong đó p̂_b(c|x) là tỷ lệ mẫu lớp c tại lá mà x rơi vào ở cây thứ b [15]."
+   },
+   {
+    "t": "eq",
+    "key": "rf",
+    "linear": "ŷ=arg max_(c∈𝒴)⁡〖1/B ∑_(b=1)^B▒〖p̂_b (c|x)〗〗"
+   },
+   {
+    "t": "p",
+    "text": "Một cây sâu có thiên lệch thấp nhưng phương sai cao. Lấy trung bình nhiều cây làm giảm phương sai, và mức giảm càng lớn khi các cây càng ít tương quan; việc chọn ngẫu nhiên đặc trưng tại mỗi nút làm các cây khác nhau nhiều hơn so với bagging thuần túy [15], [16]. Breiman chứng minh sai số tổng quát hóa của rừng hội tụ khi số cây tăng, nên thêm cây không làm rừng quá khớp, và cận trên của sai số phụ thuộc vào độ mạnh của từng cây và độ tương quan giữa các cây [16]. Mỗi mẫu bootstrap bỏ ra khoảng một phần ba số mẫu gốc; các mẫu ngoài túi (out-of-bag) này cho phép ước lượng sai số mà không cần tập kiểm định riêng [16]. Đề tài đánh giá Random Forest trên cùng năm fold như các mô hình khác để kết quả so sánh được với nhau."
+   },
+   {
+    "t": "h2",
+    "key": "danhgia",
+    "text": "Đánh giá mô hình phân loại"
+   },
+   {
+    "t": "h3",
+    "key": "chiso",
+    "text": "Ma trận nhầm lẫn và các chỉ số phân loại"
+   },
+   {
+    "t": "p",
+    "text": "Với C lớp, ma trận nhầm lẫn là bảng C × C, trong đó phần tử ở hàng i, cột j là số mẫu có nhãn thật i được dự đoán thành j; đường chéo chứa các dự đoán đúng [4]. Khi xét riêng lớp c, số đúng dương TP_c là phần tử đường chéo của lớp c; số sai dương FP_c là số mẫu lớp khác bị dự đoán thành c, bằng tổng cột c trừ phần tử đường chéo; số sai âm FN_c là số mẫu lớp c bị dự đoán thành lớp khác, bằng tổng hàng c trừ phần tử đường chéo."
+   },
+   {
+    "t": "p",
+    "text": "Precision của lớp c là tỷ lệ dự đoán đúng trong các mẫu được dự đoán là c; recall của lớp c là tỷ lệ mẫu lớp c được nhận ra (công thức {E:precrec}). Hai chỉ số phản ánh hai loại lỗi: lớp thu hút nhiều mẫu của lớp khác có precision thấp, còn lớp bị bỏ sót nhiều có recall thấp. F1 của lớp c là trung bình điều hòa của precision và recall, viết theo TP, FP, FN như công thức {E:f1c} [4]."
+   },
+   {
+    "t": "eq",
+    "key": "precrec",
+    "linear": "Precision_c=(TP_c)/(TP_c+FP_c ),   Recall_c=(TP_c)/(TP_c+FN_c )"
+   },
+   {
+    "t": "eq",
+    "key": "f1c",
+    "linear": "F1_c=(2⋅Precision_c⋅Recall_c)/(Precision_c+Recall_c )=(2TP_c)/(2TP_c+FP_c+FN_c )"
+   },
+   {
+    "t": "p",
+    "text": "Accuracy là tỷ lệ mẫu được dự đoán đúng trên n mẫu đánh giá (công thức {E:acc}), trong đó 𝕀(·) bằng 1 khi điều kiện trong ngoặc đúng và bằng 0 khi sai [4]."
+   },
+   {
+    "t": "eq",
+    "key": "acc",
+    "linear": "Accuracy=1/n ∑_(i=1)^n▒𝕀(ŷ_i=y_i )"
+   },
+   {
+    "t": "p",
+    "text": "Để có một con số chung cho C lớp, chỉ số theo lớp được lấy trung bình theo ba cách [4]. Trung bình macro là trung bình cộng qua các lớp, mỗi lớp có trọng số như nhau (công thức {E:f1macro}). Trung bình weighted lấy trọng số theo số mẫu n_c của từng lớp, nên các lớp đông mẫu chi phối kết quả. Trung bình micro cộng TP, FP, FN của mọi lớp rồi mới tính chỉ số; với bài toán mỗi mẫu chỉ có một nhãn, mỗi dự đoán sai đồng thời là một FP và một FN, nên F1 micro bằng Accuracy. Khi số mẫu giữa các lớp chênh lệch, một lớp nhỏ bị dự đoán sai toàn bộ chỉ làm Accuracy giảm ít nhưng làm F1 macro giảm rõ, nên F1 macro thích hợp để theo dõi các lớp ít mẫu."
+   },
+   {
+    "t": "eq",
+    "key": "f1macro",
+    "linear": "F1_macro=1/C ∑_(c=1)^C▒〖F1_c 〗"
+   },
+   {
+    "t": "h3",
+    "key": "chiadl",
+    "text": "Chia dữ liệu đánh giá và lựa chọn cấu hình"
+   },
+   {
+    "t": "p",
+    "text": "Hold-out chia dữ liệu một lần thành tập train và tập test, nên kết quả phụ thuộc vào lần chia đó, nhất là khi dữ liệu ít. Kiểm định chéo chia tập train thành một số fold gần bằng nhau; ở mỗi lượt, mô hình học trên các fold còn lại và được đánh giá trên một fold, rồi điểm của các lượt được tổng hợp bằng trung bình và độ lệch chuẩn [4]. Mỗi mẫu train được dùng để đánh giá đúng một lần. Kiểm định chéo phân tầng giữ tỷ lệ các lớp ở mỗi fold gần với tỷ lệ của toàn tập, nhờ đó lớp nhỏ có mặt ở mọi fold. Khi nhiều mẫu thuộc cùng một nhóm, chẳng hạn các bản ghi có cùng đầu vào, cách chia theo nhóm đặt trọn mỗi nhóm vào một fold để mẫu gần như giống hệt không xuất hiện đồng thời ở phần học và phần đánh giá; StratifiedGroupKFold kết hợp cả hai yêu cầu này [4]."
+   },
+   {
+    "t": "p",
+    "text": "Tìm kiếm lưới liệt kê mọi tổ hợp giá trị siêu tham số đã định, đánh giá từng tổ hợp bằng kiểm định chéo trên cùng các fold, chọn tổ hợp có điểm trung bình cao nhất rồi huấn luyện lại tổ hợp đó trên toàn bộ tập train [4]. Các bước tiền xử lý học tham số từ dữ liệu, như chuẩn hóa, được đặt trong chuỗi xử lý để fit lại ở từng fold (mục 1.3.4)."
+   },
+   {
+    "t": "p",
+    "text": "Điểm kiểm định chéo của cấu hình được chọn thiên về lạc quan. Khi nhiều cấu hình được so sánh trên cùng các fold, cấu hình thắng được hưởng một phần dao động ngẫu nhiên thuận lợi trên chính các fold đó, nên điểm của nó cao hơn mức kỳ vọng trên dữ liệu mới [4]. Kiểm định chéo lồng nhau tách hai việc này: vòng trong chạy tìm kiếm lưới để chọn cấu hình, vòng ngoài đánh giá cấu hình đã chọn trên các fold mà vòng trong không dùng [4]. Tập test được giữ riêng và chỉ dùng một lần sau khi chốt cấu hình đóng vai trò tương tự vòng ngoài."
+   },
+   {
+    "t": "h3",
+    "key": "sosanh",
+    "text": "So sánh ghép cặp và đo mức tách lớp"
+   },
+   {
+    "t": "p",
+    "text": "Khi hai mô hình M₁ và M₂ cùng dự đoán trên một tập test, các mẫu mà cả hai cùng đúng hoặc cùng sai không cho thông tin về khác biệt giữa chúng. Kiểm định McNemar chỉ dùng hai số mẫu bất đồng: b là số mẫu M₁ đúng còn M₂ sai, c là số mẫu M₁ sai còn M₂ đúng [MC]. Theo giả thuyết không, hai mô hình có cùng tỷ lệ lỗi, nên mỗi mẫu bất đồng rơi vào b hoặc c với xác suất 0,5 và b tuân theo phân bố nhị thức với b + c lần thử. Giá trị p hai phía dạng chính xác được tính theo công thức {E:mcnemar}; chẳng hạn b = 8 và c = 0 cho p = 2 × 0,5⁸ ≈ 0,008. McNemar đề xuất thống kê xấp xỉ khi bình phương (b − c)²/(b + c) cho trường hợp b + c lớn; khi b + c nhỏ, dạng chính xác được dùng thay cho dạng xấp xỉ [MC]."
+   },
+   {
+    "t": "eq",
+    "key": "mcnemar",
+    "linear": "p=min⁡(1, 2∑_(i=0)^(min⁡(b,c))▒〖(b+c¦i) 0,5^(b+c) 〗)"
+   },
+   {
+    "t": "p",
+    "text": "Hệ số η² đo tỷ lệ biến thiên của một đặc trưng được giải thích bởi nhãn lớp. Với u_i là giá trị của đặc trưng ở mẫu i, ū_c là trung bình của đặc trưng trong lớp c có n_c mẫu và ū là trung bình chung, η² bằng tổng bình phương giữa các lớp chia cho tổng bình phương toàn phần (công thức {E:eta}). Hệ số nằm trong đoạn [0, 1]: bằng 0 khi mọi lớp có cùng trung bình và bằng 1 khi giá trị đặc trưng không đổi trong từng lớp, tức đặc trưng tách các lớp hoàn toàn."
+   },
+   {
+    "t": "eq",
+    "key": "eta",
+    "linear": "η^2=(∑_(c=1)^C▒〖n_c (ū_c-ū)^2 〗)/(∑_(i=1)^n▒(u_i-ū)^2 )"
+   }
+  ]
+ },
+ {
+  "op": "replace",
+  "old": "kiểm định và tập test, các hiện tượng dưới khớp, quá khớp và yêu cầu tái lập thí nghiệm.",
+  "new": "kiểm định và tập test, các hiện tượng dưới khớp, quá khớp và yêu cầu tái lập thí nghiệm. Chương đặt đề tài trong các nghiên cứu về khuyến nghị cây trồng, trình bày nguyên lý của Naive Bayes, cây quyết định, rừng ngẫu nhiên, cùng các chỉ số, cách chia dữ liệu và kiểm định McNemar dùng để đánh giá mô hình phân loại."
+ },
+ {
+  "op": "replace",
+  "old": "thuật toán KNN, các mô hình so sánh và quy trình huấn luyện.",
+  "new": "thuật toán KNN, cấu hình các mô hình so sánh, quy trình huấn luyện và thiết kế chương trình minh họa."
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Để dễ quan sát, Hình 2.1 chỉ biểu diễn hai đặc trưng",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Theo giáo trình, KNN có ý tưởng trực quan, không có giai đoạn huấn luyện phức tạp vì dữ liệu train được lưu và dùng trực tiếp khi dự đoán, áp dụng được cho cả phân loại và hồi quy, và không giả định phân phối xác suất của dữ liệu [1]. Các hạn chế gồm chi phí dự đoán lớn do phải tính khoảng cách tới các mẫu train, cần bộ nhớ để lưu toàn bộ tập train, nhạy với nhiễu và ngoại lai, phụ thuộc thang đo của đặc trưng, và kém hiệu quả khi số chiều lớn vì khoảng cách giữa các điểm trở nên ít phân biệt [1]. Bài toán của đề tài có dữ liệu cỡ nhỏ và chỉ bảy chiều, đúng điều kiện giáo trình nêu cho việc dùng KNN [1]. Hai hạn chế cần kiểm soát là thang đo, được khảo sát qua ba cách biến đổi ở Bảng 2.4, và ngoại lai, được gắn cờ theo quy tắc ở mục 2.2.3."
+   }
+  ]
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Mọi mô hình KNN dùng cách tìm vét cạn (brute), duyệt trực tiếp toàn bộ tập train",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Với cách tìm vét cạn, bước fit chỉ lưu tập train. Mỗi truy vấn tính khoảng cách từ mẫu mới tới cả n mẫu train, mỗi khoảng cách tốn O(d) phép tính, nên chi phí một lần dự đoán là O(n·d), chưa kể bước chọn k khoảng cách nhỏ nhất [12]. Với 1.760 mẫu train của A và d = 7, mỗi truy vấn cần khoảng 12 nghìn phép tính hiệu tọa độ, nên vét cạn vẫn nhanh ở quy mô này. KD-Tree và Ball-Tree tổ chức trước tập train thành cây để bỏ qua các vùng ở xa khi tìm kiếm, nhờ đó giảm số khoảng cách phải tính khi số chiều nhỏ và số mẫu lớn [12]."
+   }
+  ]
+ },
+ {
+  "op": "replace",
+  "old": "Bảng 2.4 trình bày không gian khảo sát 162 cấu hình của KNN và thiết lập dùng để chọn cấu hình.",
+  "new": "Bảng 2.4 liệt kê 162 cấu hình KNN được thử, gồm số láng giềng, khoảng cách, trọng số và cách biến đổi thang đo, cùng cách đánh giá để chọn cấu hình."
+ },
+ {
+  "op": "replace",
+  "old": "Không gian khảo sát và thiết lập chọn cấu hình KNN",
+  "new": "Lưới cấu hình KNN và cách chọn cấu hình"
+ },
+ {
+  "op": "replace",
+  "old": "Siêu tham số khảo sát",
+  "new": "Các giá trị được thử"
+ },
+ {
+  "op": "replace",
+  "old": "Thiết lập chọn cấu hình",
+  "new": "Cách chọn cấu hình"
+ },
+ {
+  "op": "replace",
+  "old": "Gaussian NB dùng định lý Bayes, giả định các đặc trưng độc lập có điều kiện theo lớp và mô hình hóa từng đặc trưng bằng phân bố Gaussian. Bước học ước lượng xác suất lớp, trung bình và phương sai. Mô hình đơn giản này được dùng làm mô hình cơ sở. Tham số làm trơn phương sai (var_smoothing) giúp ổn định phương sai khi tính xác suất [14].",
+  "new": "Nguyên lý của ba mô hình đối chiếu được trình bày ở mục {S:mohinh}; mục này nêu cấu hình cụ thể và lý do sử dụng. Gaussian NB được dùng làm mô hình cơ sở vì chỉ ước lượng xác suất lớp, trung bình và phương sai theo lớp (công thức {E:gauss}), không có siêu tham số quy định cấu trúc; lưới chỉ thay đổi var_smoothing [14]."
+ },
+ {
+  "op": "replace",
+  "old": "Decision Tree học các ngưỡng chia để giảm độ hỗn tạp Gini, Gini = 1 − Σp_c². Cây phát triển quá chi tiết có thể bám sát tập train, nên độ sâu và số mẫu tối thiểu ở lá được khảo sát [15].",
+  "new": "Decision Tree dùng tiêu chí Gini (công thức {E:gini}) với phép chia nhị phân theo ngưỡng; max_depth và min_samples_leaf được khảo sát để kiểm soát quá khớp [15]."
+ },
+ {
+  "op": "replace",
+  "old": "Random Forest là phương pháp tổ hợp kiểu Bagging, kết hợp 200 cây, với sự ngẫu nhiên khi lấy mẫu và chọn tập con đặc trưng ở bước chia [16]. Tổng hợp nhiều cây giúp giảm biến động so với một cây trong nhiều trường hợp [15]. Thực nghiệm dùng seed 42.",
+  "new": "Random Forest dùng 200 cây, số đặc trưng xét ở mỗi nút theo mặc định của scikit-learn và seed 42 [15], [16]; mô hình này cho biết mức cải thiện khi tổ hợp nhiều cây so với một cây quyết định."
+ },
+ {
+  "op": "replace",
+  "old": "Accuracy biểu diễn tỷ lệ dự đoán đúng trên n quan sát. F1 của lớp c kết hợp precision và recall thông qua số đúng dương TP, sai dương FP và sai âm FN. F1 macro lấy trung bình F1 qua C lớp, để mỗi lớp có trọng số ngang nhau [4].",
+  "new": "Đề tài dùng Accuracy (công thức {E:acc}), F1 của từng lớp (công thức {E:f1c}) và F1 macro (công thức {E:f1macro}) đã định nghĩa ở mục {S:danhgia} [4]."
+ },
+ {
+  "op": "delete_eq",
+  "label": "(2.5)"
+ },
+ {
+  "op": "delete_eq",
+  "label": "(2.6)"
+ },
+ {
+  "op": "delete_eq",
+  "label": "(2.7)"
+ },
+ {
+  "op": "replace",
+  "old": "Kiểm định này chỉ xét các mẫu mà một mô hình dự đoán đúng còn mô hình kia dự đoán sai; nếu hai mô hình có độ chính xác như nhau, hai loại mẫu bất đồng này có khả năng xuất hiện ngang nhau. Khi số mẫu bất đồng nhỏ, giá trị p được tính theo dạng chính xác dựa trên phân bố nhị thức. Mức tách lớp của từng đặc trưng được đo bằng η², tỷ lệ phương sai của đặc trưng được giải thích bởi nhãn lớp; η² nhận giá trị từ 0 đến 1, càng gần 1 thì các lớp càng tách biệt theo đặc trưng đó.",
+  "new": "Giá trị p được tính theo dạng chính xác ở công thức {E:mcnemar} [MC]. Mức tách lớp của từng đặc trưng trên tập train được đo bằng η² theo công thức {E:eta}."
+ },
+ {
+  "op": "insert_after",
+  "anchor": "Để so sánh hai mô hình trên cùng tập test, nhóm dùng kiểm định McNemar",
+  "blocks": [
+   {
+    "t": "h2",
+    "key": "thietke",
+    "text": "Thiết kế chương trình minh họa"
+   },
+   {
+    "t": "p",
+    "text": "Chương trình minh họa cho phép người dùng nhập bảy chỉ số của một khu đất và nhận gợi ý cây trồng từ mô hình KNN tối ưu, kèm căn cứ là các láng giềng trong tập train. Chương trình chỉ nạp gói mô hình đã lưu sau thực nghiệm và không huấn luyện lại. Mã được tách thành phần xử lý (demo_core.py) và phần giao diện (app.py, xây dựng bằng Streamlit), để notebook và ứng dụng dùng chung một quy tắc kiểm tra đầu vào."
+   },
+   {
+    "t": "p",
+    "text": "Đầu vào gồm tên bộ dữ liệu (A hoặc B) và bảy giá trị N, P, K, temperature, humidity, ph, rainfall. Đầu ra gồm tối đa ba cây có điểm lớp cao nhất cùng điểm của từng cây (mục 2.3.2), bảng các láng giềng gần nhất trong tập train với khoảng cách và bảy chỉ số, và các cảnh báo nếu có."
+   },
+   {
+    "t": "p",
+    "text": "Luồng xử lý gồm năm khối (Hình 3.13). Khối kiểm tra đầu vào yêu cầu đủ bảy trường và áp dụng các điều kiện miền giá trị ở mục 2.2.3; mẫu vi phạm bị từ chối kèm thông báo lỗi. Khối nạp gói mô hình đọc chuỗi xử lý đã fit của bộ được chọn, kiểm tra cấu trúc gói và thứ tự đặc trưng, đồng thời lấy khoảng giá trị của từng đặc trưng trên tập train; giá trị nằm ngoài khoảng này chỉ sinh cảnh báo. Khối tính điểm đưa mẫu qua chuỗi xử lý, sắp xếp điểm các lớp giảm dần, giữ ba lớp đầu và cảnh báo khi có nhãn đồng điểm. Khối tìm láng giềng biến đổi mẫu qua các bước thang đo của chuỗi xử lý rồi lấy k mẫu train gần nhất. Khối hiển thị trình bày top-3, bảng láng giềng và cảnh báo. Kết quả chạy thử được trình bày ở mục 3.5."
+   }
+  ]
+ },
+ {
+  "op": "move_fig",
+  "caption_startswith": "Hình 3.13:",
+  "after_anchor": "Luồng xử lý gồm năm khối (Hình 3.13). Khối kiểm tra đầu vào"
+ },
+ {
+  "op": "replace",
+  "old": "Hình 3.13 tóm tắt luồng xử lý chung của ứng dụng.",
+  "new": "Khi chạy thử, ứng dụng thực hiện đúng luồng xử lý đã thiết kế ở mục {S:thietke} (Hình 3.13)."
+ },
+ {
+  "op": "replace",
+  "old": "Chương trình bày nguyên lý KNN, các độ đo khoảng cách, cách bỏ phiếu",
+  "new": "Chương trình bày nguyên lý, ưu điểm, hạn chế và chi phí tính toán của KNN, các độ đo khoảng cách, cách bỏ phiếu"
+ },
+ {
+  "op": "replace",
+  "old": "Chương 3 áp dụng quy trình này cho từng bộ dữ liệu và trình bày kết quả thu được.",
+  "new": "Chương cũng mô tả thiết kế chương trình minh họa gồm các khối kiểm tra đầu vào, nạp gói mô hình, tính điểm theo lớp, tìm láng giềng và hiển thị top-3. Chương 3 áp dụng quy trình này cho từng bộ dữ liệu và trình bày kết quả thu được."
+ }
+]

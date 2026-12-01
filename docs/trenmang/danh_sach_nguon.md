@@ -15,3 +15,14 @@ Nguồn chỉ từ kết quả tìm kiếm, chưa mở: hướng dẫn trình b�
 ## Tổng hợp
 - Trong 2 nguồn ML đầy đủ (1, 2): 0/2 ghi công nghệ/công cụ trong Mở đầu; 0/2 nêu chi tiết kỹ thuật (tỷ lệ chia, fold, kiểm định). Cả hai chỉ nêu bối cảnh, vấn đề, mô hình ở mức tên, và bố cục. Công cụ (Python, scikit-learn) xuất hiện ở mục sau (Tổng quan/Phương pháp).
 - Mẫu nhỏ, đều là bài báo tạp chí chứ không phải báo cáo môn học; chỉ là bằng chứng gợi ý.
+
+## Bổ sung 01/12/2026: 5 bài báo cùng đề tài khuyến nghị cây trồng (người dùng duyệt tải)
+Tìm bằng subagent Sonnet; không có báo cáo/luận văn tiếng Việt cùng đề tài có PDF mở. Đã kiểm trang đầu từng PDF khớp tên bài.
+
+| STT | Tệp | Bài | Nơi đăng | URL PDF | Giấy phép | Dung lượng | Liên quan |
+|---|---|---|---|---|---|---|---|
+| 5 | tham_khao_Gunasekaran2024_ensemble.pdf | Gunasekaran, Kanmani, Krishnamoorthi (2024), Optimized Ensemble Learning for Enhanced Crop Recommendations | Eng. Proc. 82(1):95, doi 10.3390/engproc2024082095 | https://www.mdpi.com/2673-4591/82/1/95/pdf | CC BY 4.0 | 2,1 MB, 8 trang | Kaggle 2.200/22; KNN 96,40% so với 10+ mô hình |
+| 6 | tham_khao_Shwetha2026_IJAI.pdf | Shwetha, Jairam (2026), Predictive modeling for crop suitability and productivity using ML techniques | IAES IJ-AI 15(3):2533–2542 | https://ijai.iaescore.com/index.php/IJAI/article/download/28254/15224 | CC BY-SA 4.0 | 0,76 MB, 10 trang | 2.200 mẫu/22 cây; KNN, RF, DT, XGB, stacking |
+| 7 | tham_khao_Vidhya2023_KNN.pdf | Vidhya et al. (2023), Agricultural Farm Production Model for Smart Crop Yield Recommendations Using ML Techniques | Eng. Proc. 59(1):20 | https://www.mdpi.com/2673-4591/59/1/20/pdf | CC BY 4.0 | 1,1 MB, 9 trang | Kaggle; KNN là mô hình chính, so với DT, RF |
+| 8 | tham_khao_Kiran2024_MDPI.pdf | Kiran et al. (2024), A Machine Learning-Enabled System for Crop Recommendation | Eng. Proc. 67(1):51 | https://www.mdpi.com/2673-4591/67/1/51/pdf | CC BY 4.0 | 2,5 MB, 11 trang | Kaggle; có hệ thống khuyến nghị; bảng kết quả không có KNN |
+| 9 | tham_khao_Masud2026_arXiv.pdf | Masud et al. (2026), An Explainable Ensemble Learning Framework for Crop Classification… | arXiv:2603.25070 | https://arxiv.org/pdf/2603.25070 | CC BY 4.0 | 1,0 MB, 7 trang | Có KNN 95,56% nhưng bộ dữ liệu khác (Ethiopia, 3.867 mẫu) |

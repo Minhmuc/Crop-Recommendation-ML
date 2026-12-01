@@ -1,0 +1,302 @@
+[
+ {
+  "id": 7,
+  "goc": "cao nhất trên A với 0,99428, sát Gaussian NB (0,99372)",
+  "moi": "cao nhất trên A với 99,43%, sát Gaussian NB (99,37%)"
+ },
+ {
+  "id": 7,
+  "goc": "Gaussian NB dẫn đầu với 0,99940, tiếp theo là Random Forest với 0,99818",
+  "moi": "Gaussian NB dẫn đầu với 99,94%, tiếp theo là Random Forest với 99,82%"
+ },
+ {
+  "id": 8,
+  "goc": "chỉ 0,31221 trên A và 0,60593 trên B, còn điểm trên phần train cũng thấp tương ứng (0,31514 và 0,61102)",
+  "moi": "chỉ 31,22% trên A và 60,59% trên B, còn điểm trên phần train cũng thấp tương ứng (31,51% và 61,10%)"
+ },
+ {
+  "id": 9,
+  "goc": "chênh lệch giữa bốn cấu hình chỉ 0,00003 trên A và 0,00149 trên B",
+  "moi": "chênh lệch giữa bốn cấu hình dưới 0,01 điểm phần trăm trên A và chỉ 0,15 điểm phần trăm trên B"
+ },
+ {
+  "id": 10,
+  "goc": "nằm trong khoảng 0,98262–0,98578",
+  "moi": "nằm trong khoảng 98,26–98,58%"
+ },
+ {
+  "id": 10,
+  "goc": "độ lệch chuẩn của KNN nhỏ nhất (0,00111)",
+  "moi": "độ lệch chuẩn của KNN nhỏ nhất (0,11%)"
+ },
+ {
+  "id": 10,
+  "goc": "Gaussian NB và Random Forest đạt 1 ở một hoặc hai fold nhưng có fold chỉ khoảng 0,988–0,989",
+  "moi": "Gaussian NB và Random Forest đạt 100% ở một hoặc hai fold nhưng có fold chỉ khoảng 98,83–98,87%"
+ },
+ {
+  "id": 10,
+  "goc": "chênh lệch trung bình 0,00382 giữa",
+  "moi": "chênh lệch trung bình 0,38 điểm phần trăm giữa"
+ },
+ {
+  "id": 10,
+  "goc": "Gaussian NB và Random Forest đạt 1 ở bốn fold",
+  "moi": "Gaussian NB và Random Forest đạt 100% ở bốn fold"
+ },
+ {
+  "id": 10,
+  "goc": "(KNN 0,98759, Decision Tree 0,96899, Random Forest 0,99089)",
+  "moi": "(KNN 98,76%, Decision Tree 96,90%, Random Forest 99,09%)"
+ },
+ {
+  "id": 10,
+  "goc": "hai fold dưới 0,975 (0,96899 và 0,97263), phù hợp với độ lệch chuẩn lớn nhất 0,01165",
+  "moi": "hai fold dưới 97,5% (96,90% và 97,26%), phù hợp với độ lệch chuẩn lớn nhất 1,16%"
+ },
+ {
+  "id": 11,
+  "goc": "KNN đạt F1 macro bằng 1 trên tập train và 0,98366 qua kiểm định chéo",
+  "moi": "KNN đạt F1 macro 100% trên tập train và 98,37% qua kiểm định chéo"
+ },
+ {
+  "id": 11,
+  "goc": "kiểm định chéo (0,98366) và tập test (0,97714), lần lượt thấp hơn điểm train 0,016 và 0,023",
+  "moi": "kiểm định chéo (98,37%) và tập test (97,71%), lần lượt thấp hơn điểm train 1,63 và 2,29 điểm phần trăm"
+ },
+ {
+  "id": 11,
+  "goc": "điểm train là 0,99604, sát mức 0,99566 của kiểm định chéo",
+  "moi": "điểm train là 99,60%, sát mức 99,57% của kiểm định chéo"
+ },
+ {
+  "id": 11,
+  "goc": "Decision Tree cũng đạt F1 macro bằng 1 trên tập train của cả hai bộ, nhưng kiểm định chéo trên B chỉ còn 0,98417 với độ lệch chuẩn 0,01165",
+  "moi": "Decision Tree cũng đạt F1 macro 100% trên tập train của cả hai bộ, nhưng kiểm định chéo trên B chỉ còn 98,42% với độ lệch chuẩn 1,16%"
+ },
+ {
+  "id": 11,
+  "goc": "giảm còn 0,94745",
+  "moi": "giảm còn 94,75%"
+ },
+ {
+  "id": 11,
+  "goc": "có điểm train bằng 1 và đạt 0,99818 qua kiểm định chéo, chênh lệch chỉ 0,00182",
+  "moi": "có điểm train 100% và đạt 99,82% qua kiểm định chéo, chênh lệch chỉ 0,18 điểm phần trăm"
+ },
+ {
+  "id": 12,
+  "goc": "tập test A với 0,99544",
+  "moi": "tập test A với 99,54%"
+ },
+ {
+  "id": 12,
+  "goc": "chỉ đạt F1 macro khoảng 0,99089; điểm test bằng 1 chỉ phản ánh",
+  "moi": "chỉ đạt F1 macro khoảng 99,09%; điểm test 100% chỉ phản ánh"
+ },
+ {
+  "id": 12,
+  "goc": "F1 macro bằng 0,99760",
+  "moi": "F1 macro bằng 99,76%"
+ },
+ {
+  "id": 13,
+  "goc": "Ô ghi 1,00000 là lớp có precision và recall đều bằng 1;",
+  "moi": "Ô ghi 100,00 là lớp có precision và recall đều bằng 100%;"
+ },
+ {
+  "id": 14,
+  "goc": "rice có precision 0,941 nhưng recall chỉ 0,800, còn jute có recall 0,950 nhưng precision 0,826,",
+  "moi": "rice có precision 94,1% nhưng recall chỉ 80,0%, còn jute có recall 95,0% nhưng precision 82,6%,"
+ },
+ {
+  "id": 14,
+  "goc": "(precision 0,952)",
+  "moi": "(precision 95,2%)"
+ },
+ {
+  "id": 14,
+  "goc": "(rice recall 0,900, jute precision 0,909)",
+  "moi": "(rice recall 90,0%, jute precision 90,9%)"
+ },
+ {
+  "id": 14,
+  "goc": "(recall 0,800)",
+  "moi": "(recall 80,0%)"
+ },
+ {
+  "id": 14,
+  "goc": "(precision 0,857 và 0,864)",
+  "moi": "(precision 85,7% và 86,4%)"
+ },
+ {
+  "id": 14,
+  "goc": "từ 0,97436 trở lên",
+  "moi": "từ 97,44% trở lên"
+ },
+ {
+  "id": 15,
+  "goc": "arecanut có recall 1,000 nhưng precision chỉ 0,556 (F1 0,71429)",
+  "moi": "arecanut có recall 100% nhưng precision chỉ 55,6% (F1 71,43%)"
+ },
+ {
+  "id": 15,
+  "goc": "recall của maize còn 0,958 và precision của cotton còn 0,952",
+  "moi": "recall của maize còn 95,8% và precision của cotton còn 95,2%"
+ },
+ {
+  "id": 16,
+  "goc": "recall của lớp này còn 0,200 và F1 còn 0,33333",
+  "moi": "recall của lớp này còn 20,0% và F1 còn 33,33%"
+ },
+ {
+  "id": 17,
+  "goc": "Accuracy kiểm định chéo 0,98080 nhưng F1 macro chỉ 0,95742 ± 0,02636",
+  "moi": "Accuracy kiểm định chéo 98,08% nhưng F1 macro chỉ 95,74 ± 2,64%"
+ },
+ {
+  "id": 17,
+  "goc": "F1 macro 0,97031 ± 0,01070, thấp hơn Gaussian NB (0,99372)",
+  "moi": "F1 macro 97,03 ± 1,07%, thấp hơn Gaussian NB (99,37%)"
+ },
+ {
+  "id": 18,
+  "goc": "StandardScaler là 0,92504, MinMaxScaler là 0,97403",
+  "moi": "StandardScaler là 92,50%, MinMaxScaler là 97,40%"
+ },
+ {
+  "id": 19,
+  "goc": "F1 macro 0,97031,",
+  "moi": "F1 macro 97,03%,"
+ },
+ {
+  "id": 19,
+  "goc": "(0,98366)",
+  "moi": "(98,37%)"
+ },
+ {
+  "id": 20,
+  "goc": "cho cùng điểm (0,99566)",
+  "moi": "cho cùng điểm (99,57%)"
+ },
+ {
+  "id": 20,
+  "goc": "không quá 0,002,",
+  "moi": "không quá 0,2 điểm phần trăm,"
+ },
+ {
+  "id": 20,
+  "goc": "k = 31 chỉ đạt 0,95629",
+  "moi": "k = 31 chỉ đạt 95,63%"
+ },
+ {
+  "id": 21,
+  "goc": "chỉ 0,00062, nhỏ hơn độ lệch chuẩn",
+  "moi": "chỉ 0,06 điểm phần trăm, nhỏ hơn độ lệch chuẩn"
+ },
+ {
+  "id": 27,
+  "goc": "độ lệch chuẩn giảm từ 0,01070 xuống 0,00111 trên A và từ 0,02636 xuống 0,00462 trên B",
+  "moi": "độ lệch chuẩn giảm từ 1,07% xuống 0,11% trên A và từ 2,64% xuống 0,46% trên B"
+ },
+ {
+  "id": 28,
+  "goc": "Ban đầu-5 chỉ 0,00200,",
+  "moi": "Ban đầu-5 chỉ 0,20 điểm phần trăm,"
+ },
+ {
+  "id": 30,
+  "goc": "Đường train nằm ngang ở 1 do",
+  "moi": "Đường train nằm ngang ở 100% do"
+ },
+ {
+  "id": 30,
+  "goc": "tăng từ 0,95633 ở 352 mẫu lên 0,97284, 0,98075 và 0,98366 ở 1.408 mẫu",
+  "moi": "tăng từ 95,63% ở 352 mẫu lên 97,28%, 98,08% và 98,37% ở 1.408 mẫu"
+ },
+ {
+  "id": 30,
+  "goc": "lớn nhất 0,01351 ở 704 mẫu, nhỏ nhất 0,00111 ở 1.408 mẫu",
+  "moi": "lớn nhất 1,35% ở 704 mẫu, nhỏ nhất 0,11% ở 1.408 mẫu"
+ },
+ {
+  "id": 30,
+  "goc": "A đạt 0,956, cao hơn nhiều mức 0,858 của B",
+  "moi": "A đạt 95,63%, cao hơn nhiều mức 85,80% của B"
+ },
+ {
+  "id": 31,
+  "goc": "chỉ khoảng 0,0004.",
+  "moi": "chỉ khoảng 0,04 điểm phần trăm."
+ },
+ {
+  "id": 31,
+  "goc": "điểm 0,85795 phản ánh",
+  "moi": "điểm 85,80% phản ánh"
+ },
+ {
+  "id": 31,
+  "goc": "giảm từ 0,05272 ở 270 mẫu xuống 0,00462 ở 1.083 mẫu",
+  "moi": "giảm từ 5,27% ở 270 mẫu xuống 0,46% ở 1.083 mẫu"
+ },
+ {
+  "id": 33,
+  "goc": "thấp hơn điểm kiểm định chéo 0,0065. Với 440 mẫu test, sai số chuẩn của Accuracy khoảng 0,007,",
+  "moi": "thấp hơn điểm kiểm định chéo 0,65 điểm phần trăm. Với 440 mẫu test, sai số chuẩn của Accuracy khoảng 0,7 điểm phần trăm,"
+ },
+ {
+  "id": 33,
+  "goc": "cao hơn điểm kiểm định chéo 0,0019,",
+  "moi": "cao hơn điểm kiểm định chéo 0,19 điểm phần trăm,"
+ },
+ {
+  "id": 34,
+  "goc": "bắt đầu từ 0,90",
+  "moi": "bắt đầu từ 90%"
+ },
+ {
+  "id": 34,
+  "goc": "cao nhất (0,99428), còn Gaussian NB cao nhất trên tập test (0,99544); KNN thấp nhất trên tập test (0,97714)",
+  "moi": "cao nhất (99,43%), còn Gaussian NB cao nhất trên tập test (99,54%); KNN thấp nhất trên tập test (97,71%)"
+ },
+ {
+  "id": 34,
+  "goc": "giảm mạnh trên tập test (0,94745) và có độ lệch chuẩn kiểm định chéo lớn nhất (0,01165)",
+  "moi": "giảm mạnh trên tập test (94,75%) và có độ lệch chuẩn kiểm định chéo lớn nhất (1,16%)"
+ },
+ {
+  "id": 38,
+  "goc": "(Accuracy 4,55%, F1 macro 0,00395)",
+  "moi": "(Accuracy 4,55%, F1 macro 0,40%)"
+ },
+ {
+  "id": 38,
+  "goc": "Accuracy 8,26% và F1 macro 0,00803",
+  "moi": "Accuracy 8,26% và F1 macro 0,80%"
+ },
+ {
+  "id": 38,
+  "goc": "từ 0,94745 trở lên",
+  "moi": "từ 94,75% trở lên"
+ },
+ {
+  "id": 39,
+  "goc": "(F1 macro 0,94745)",
+  "moi": "(F1 macro 94,75%)"
+ },
+ {
+  "id": 39,
+  "goc": "từ 0,96899 đến 1,00000 (Bảng 3.7)",
+  "moi": "từ 96,90% đến 100% (Bảng 3.7)"
+ },
+ {
+  "id": 41,
+  "goc": "0,98366 ± 0,00111 trên A và 0,99566 ± 0,00462 trên B; trên tập test đạt 0,97714 và 0,99760",
+  "moi": "98,37 ± 0,11% trên A và 99,57 ± 0,46% trên B; trên tập test đạt 97,71% và 99,76%"
+ },
+ {
+  "id": 41,
+  "goc": "F1 macro 0,99318 trên tập test A và 1,00000 trên tập test B",
+  "moi": "F1 macro 99,32% trên tập test A và 100% trên tập test B"
+ }
+]
