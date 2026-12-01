@@ -1,0 +1,557 @@
+[
+ {
+  "op": "replace",
+  "old": "Đơn vị quan sát là một bản ghi trong dữ liệu. Phạm vi ứng dụng",
+  "new": "Phạm vi ứng dụng",
+  "ma": "R15"
+ },
+ {
+  "op": "replace",
+  "old": "sau đó mô tả chương trình minh họa. Mức chồng lặp giữa hai bộ được nêu ở mục 3.2.4; lịch sử sử dụng tập test được nêu ở mục 3.3.2 và phần Kết luận.",
+  "new": "sau đó mô tả chương trình minh họa.",
+  "ma": "R29"
+ },
+ {
+  "op": "replace",
+  "old": "Học sâu (DL) là một hướng",
+  "new": "Học sâu là một hướng",
+  "ma": "C12"
+ },
+ {
+  "op": "replace",
+  "old": "Các giá trị đích được tập hợp trong y. Khi sắp xếp lại dữ liệu, hàng của X và phần tử tương ứng của y phải thay đổi cùng nhau [1].",
+  "new": "Các giá trị đích được tập hợp trong y [1].",
+  "ma": "C3"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Số mẫu và số đặc trưng là hai đại lượng khác nhau. Thêm một quan sát",
+  "ma": "C3"
+ },
+ {
+  "op": "replace",
+  "old": "Nếu muốn mô tả sinh viên toàn trường nhưng chỉ khảo sát một lớp, dữ liệu chưa bao phủ các lớp còn lại. Tính đại diện vì thế phụ thuộc cách chọn đối tượng nhiều hơn số lượng hàng. Dữ liệu mới đưa vào sử dụng phải được xem xét trong quan hệ với phạm vi của tập train [1].",
+  "new": "Tính đại diện phụ thuộc cách chọn đối tượng nhiều hơn số lượng hàng; dữ liệu mới cần được xem xét trong quan hệ với phạm vi của tập train [1].",
+  "ma": "C4"
+ },
+ {
+  "op": "replace",
+  "old": "Hình 1.3 đặt cạnh nhau hai ví dụ của NIST: histogram ở trái và boxplot ở phải. Hai biểu đồ sử dụng hai bộ dữ liệu khác nhau.",
+  "new": "Hình 1.3 đặt cạnh nhau hai ví dụ của NIST: histogram ở trái và boxplot ở phải.",
+  "ma": "C5"
+ },
+ {
+  "op": "replace",
+  "old": "Ở histogram bên trái Hình 1.3, trục đứng là số quan sát (Counts); vùng cột cao thể hiện nơi tập trung nhiều giá trị. Boxplot bên phải so sánh năng lượng (Energy) của bốn máy (Machine). Hộp của máy 3 nằm cao hơn các máy còn lại, trong khi hộp máy 4 hẹp hơn, thể hiện phần giữa dữ liệu ít phân tán hơn [5].",
+  "new": "Trong Hình 1.3, vùng cột cao của histogram là nơi tập trung nhiều giá trị, còn hộp hẹp của máy 4 trong boxplot thể hiện phần giữa dữ liệu ít phân tán hơn [5].",
+  "ma": "C5"
+ },
+ {
+  "op": "replace",
+  "old": "Mỗi cột có bộ thống kê riêng. Giá trị âm chỉ quan sát thấp hơn trung bình. Nếu một cột",
+  "new": "Mỗi cột có bộ thống kê riêng. Nếu một cột",
+  "ma": "C6"
+ },
+ {
+  "op": "replace",
+  "old": "có thể cho kết quả ngoài [0,1]. Cột hằng cần cách xử lý riêng vì khoảng biến thiên bằng 0. Cả min–max",
+  "new": "có thể cho kết quả ngoài [0,1]. Cả min–max",
+  "ma": "C6"
+ },
+ {
+  "op": "replace",
+  "old": "giá trị 125 được chuyển thành 0,5. Dữ liệu mới vẫn dùng hai cực trị 50 và 200 đã lưu. Tự tính lại",
+  "new": "giá trị 125 được chuyển thành 0,5. Tự tính lại",
+  "ma": "C6"
+ },
+ {
+  "op": "replace",
+  "old": "Với nhóm không có thứ tự, mã hóa one-hot tạo các cột chỉ báo, mỗi cột ứng với một nhóm. Cách này tránh áp đặt thứ bậc bằng những mã số tùy ý. Với biến có thứ tự thật, mã hóa thứ bậc có thể phù hợp nhưng phải xem thuật toán sử dụng khoảng cách giữa các mã ra sao. Quy tắc mã hóa cũng cần xác định cách xử lý một nhóm chưa gặp trong tập train [3].",
+  "new": "Với nhóm không có thứ tự, mã hóa one-hot tạo mỗi nhóm một cột chỉ báo, tránh áp đặt thứ bậc bằng những mã số tùy ý. Với biến có thứ tự thật, mã hóa thứ bậc có thể phù hợp; quy tắc mã hóa cũng cần xác định cách xử lý nhóm chưa gặp trong tập train [3].",
+  "ma": "C7"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Ví dụ với ba nhóm A, B, C, có thể biểu diễn A bằng ba giá trị",
+  "ma": "C7"
+ },
+ {
+  "op": "replace",
+  "old": "Với hồi quy, có thể dùng bình phương sai lệch: nếu giá trị thật bằng 10, dự đoán 8 cho mất mát 4, còn dự đoán 6 cho mất mát 16. Sai lệch lớn vì thế bị phạt mạnh hơn.",
+  "new": "Với hồi quy, có thể dùng bình phương sai lệch, khiến sai lệch lớn bị phạt mạnh hơn.",
+  "ma": "C8"
+ },
+ {
+  "op": "replace",
+  "old": "Trung bình cho phép xem sai số trên mỗi mẫu thay vì chỉ nhìn tổng sai số, vốn còn phụ thuộc số mẫu. Rủi ro thực nghiệm thấp",
+  "new": "Rủi ro thực nghiệm thấp",
+  "ma": "C8"
+ },
+ {
+  "op": "replace",
+  "old": "Trục ngang biểu diễn độ phức tạp, trục đứng biểu diễn sai số. Đường Bias²",
+  "new": "Khi độ phức tạp tăng, đường Bias²",
+  "ma": "C9"
+ },
+ {
+  "op": "replace",
+  "old": "Đường nét đứt đánh dấu mức phức tạp tại vùng sai số thấp trong sơ đồ [1]. Chính quy hóa là một cách hạn chế độ phức tạp, chẳng hạn bổ sung thành phần phạt các hệ số lớn vào hàm mục tiêu. Mức phạt quá mạnh có thể gây dưới khớp, còn quá yếu có thể chưa đủ hạn chế khớp nhiễu [1].",
+  "new": "Đường nét đứt đánh dấu mức phức tạp tại vùng sai số thấp [1].",
+  "ma": "C9"
+ },
+ {
+  "op": "replace",
+  "ma": "B19+C10",
+  "old": "Bảng và hình trong báo cáo phải tương ứng với đầu ra đã lưu.",
+  "new": "Lưu tên phiên bản hoặc dấu kiểm tra tệp giúp phân biệt các đầu vào, chẳng hạn tệp gốc và dữ liệu đã loại bản ghi trùng."
+ },
+ {
+  "op": "delete_para",
+  "ma": "B19+C10",
+  "startswith": "Ví dụ, một lần chạy dùng phiên bản dữ liệu đã loại bản ghi trùng"
+ },
+ {
+  "op": "replace",
+  "old": "biểu diễn temperature, humidity và rainfall, còn T ở số mũ là phép chuyển vị.",
+  "new": "biểu diễn temperature, humidity và rainfall.",
+  "ma": "R30"
+ },
+ {
+  "op": "replace",
+  "old": "trong cùng điều kiện đánh giá. F1 macro dùng để chọn cấu hình, Accuracy cho biết thêm tỷ lệ dự đoán đúng.",
+  "new": "trong cùng điều kiện đánh giá.",
+  "ma": "R18"
+ },
+ {
+  "op": "replace",
+  "old": "trên GitHub [10]. Đối chiếu mã băm SHA-256 xác nhận cả hai tệp dữ liệu của nhóm khớp từng byte với các tệp tại đường dẫn này.",
+  "new": "trên GitHub (đã đối chiếu mã băm SHA-256) [10].",
+  "ma": "B3"
+ },
+ {
+  "op": "replace",
+  "old": "[11], có siêu dữ liệu ghi phiên bản 1 và giấy phép Apache 2.0.",
+  "new": "[11], có giấy phép Apache 2.0.",
+  "ma": "B4"
+ },
+ {
+  "op": "replace",
+  "old": "kỳ tích lũy của lượng mưa; các ô chưa có thông tin trong Bảng 2.3 được ghi “-”. pH không có đơn vị, còn nhãn theo hệ tên riêng của từng bộ.",
+  "new": "kỳ tích lũy của lượng mưa; pH không có đơn vị.",
+  "ma": "B1"
+ },
+ {
+  "op": "table_delete_col",
+  "caption_startswith": "Bảng 2.3:",
+  "header": "Đơn vị",
+  "ma": "B1"
+ },
+ {
+  "op": "table_set",
+  "caption_startswith": "Bảng 2.3:",
+  "header": [
+   "Tên cột",
+   "Ý nghĩa",
+   "Kiểu dữ liệu"
+  ],
+  "rows": [
+   [
+    "N",
+    "Tỷ lệ hàm lượng nitơ",
+    "Số"
+   ],
+   [
+    "P",
+    "Tỷ lệ hàm lượng phospho",
+    "Số"
+   ],
+   [
+    "K",
+    "Tỷ lệ hàm lượng kali",
+    "Số"
+   ],
+   [
+    "temperature",
+    "Nhiệt độ (°C)",
+    "Số thực"
+   ],
+   [
+    "humidity",
+    "Độ ẩm tương đối (%)",
+    "Số thực"
+   ],
+   [
+    "ph",
+    "Độ pH đất",
+    "Số thực"
+   ],
+   [
+    "rainfall",
+    "Lượng mưa (mm)",
+    "Số thực"
+   ],
+   [
+    "label",
+    "Tên cây trồng",
+    "Chuỗi"
+   ]
+  ],
+  "ma": "B1"
+ },
+ {
+  "op": "replace",
+  "old": "Mã kiểm tra tệp có đúng tám cột, chuyển bảy đầu vào sang số và thống nhất nhãn bằng cách bỏ khoảng trắng thừa và chuyển sang chữ thường.",
+  "new": "Mã kiểm tra số cột, chuyển bảy đầu vào sang số và thống nhất nhãn (bỏ khoảng trắng thừa, chuyển sang chữ thường).",
+  "ma": "R20"
+ },
+ {
+  "op": "replace",
+  "old": "lần lượt là 0,6 và 0,4. Mô hình của đề tài dùng đủ bảy đặc trưng.",
+  "new": "lần lượt là 0,6 và 0,4.",
+  "ma": "B21"
+ },
+ {
+  "op": "replace",
+  "old": "hơn theo nghịch đảo khoảng cách. Khi khoảng cách bằng 0, thư viện chỉ dùng những láng giềng có khoảng cách 0 để tổng hợp phiếu, tránh chia trực tiếp cho 0 [12].",
+  "new": "hơn theo nghịch đảo khoảng cách [12].",
+  "ma": "B5"
+ },
+ {
+  "op": "replace",
+  "old": "Hàm dự đoán xác suất của thư viện (predict_proba) trả về các điểm theo lớp, còn nhãn dự đoán là lớp có điểm cao nhất.",
+  "new": "Nhãn dự đoán là lớp có điểm cao nhất.",
+  "ma": "B6"
+ },
+ {
+  "op": "replace",
+  "old": "Bảng 2.4 gồm hai phần. Phần thứ nhất là không gian khảo sát của KNN với 9 giá trị k, 3 khoảng cách, 2 cách bỏ phiếu và 3 cách biến đổi thang đo, tổng cộng 162 cấu hình. Phần thứ hai là thiết lập dùng để chọn một cấu hình trong số đó.",
+  "new": "Bảng 2.4 trình bày không gian khảo sát 162 cấu hình của KNN và thiết lập dùng để chọn cấu hình.",
+  "ma": "R33"
+ },
+ {
+  "op": "replace",
+  "old": "Cách tìm vét cạn (brute) duyệt trực tiếp toàn bộ tập train. KD-Tree phân chia không gian theo trục, còn Ball-Tree tổ chức các vùng điểm để hỗ trợ tìm kiếm. Hiệu quả phụ thuộc số chiều, phân bố dữ liệu và độ đo [12]. Mọi mô hình KNN trong thí nghiệm dùng cách vét cạn để thống nhất cách tìm láng giềng.",
+  "new": "Mọi mô hình KNN dùng cách tìm vét cạn (brute), duyệt trực tiếp toàn bộ tập train [12]; thời gian của cách này so với KD-Tree và Ball-Tree được trình bày ở mục 3.4.5.",
+  "ma": "R21"
+ },
+ {
+  "op": "replace",
+  "old": "Thực nghiệm dùng seed 42 và khảo sát độ sâu, kích thước lá. Cây và rừng dùng trực tiếp các đầu vào số, Gaussian NB dùng chuỗi xử lý có StandardScaler.",
+  "new": "Thực nghiệm dùng seed 42.",
+  "ma": "R32"
+ },
+ {
+  "op": "replace",
+  "old": "Quy trình tổng thể được tóm tắt ở Hình 2.2; các bước thực nghiệm và dữ liệu dùng ở từng bước được liệt kê trong Bảng 2.6.",
+  "new": "Quy trình tổng thể được tóm tắt ở Hình 2.2.",
+  "ma": "B12"
+ },
+ {
+  "op": "replace",
+  "old": "Thực nghiệm được thực hiện riêng trên hai bộ dữ liệu: bộ A và bộ B là hai tệp dữ liệu cùng tải từ kho GitHub đã nêu ở mục 2.2.1 [10]. Cả hai bộ có bảy đặc trưng đầu vào dạng số và một cột nhãn tên cây. Bảng 3.1 tổng hợp kích thước từng bộ trước và sau loại trùng, kích thước tập train, tập test và các fold dùng trong toàn chương.",
+  "new": "Thực nghiệm được thực hiện riêng trên bộ A và bộ B (mục 2.2.1). Bảng 3.1 tổng hợp kích thước tập train, tập test và các fold dùng trong toàn chương.",
+  "ma": "R34"
+ },
+ {
+  "op": "table_delete_rows",
+  "caption_startswith": "Bảng 3.1:",
+  "first_cells": [
+   "Tệp dữ liệu",
+   "Số mẫu ban đầu",
+   "Số dòng trùng bị loại",
+   "Số đặc trưng đầu vào"
+  ],
+  "ma": "R34"
+ },
+ {
+  "op": "replace",
+  "old": "Kiểm tra cách chia cho thấy không có nhóm đầu vào chung giữa tập train và tập test. A có 80 mẫu train",
+  "new": "A có 80 mẫu train",
+  "ma": "R19"
+ },
+ {
+  "op": "replace",
+  "old": "Mỗi lần chạy là một lượt thực thi toàn bộ notebook trên một bộ dữ liệu; báo cáo dùng hai lần chạy, cho A và cho B, với cùng phiên bản cấu hình. Kết quả đã lưu của mỗi lần chạy gồm dữ liệu sau làm sạch, cấu hình, mã băm SHA-256, cách chia dữ liệu, kết quả từng fold và dự đoán trên tập test. Các bảng được đối chiếu với kết quả đã lưu của lần chạy tương ứng. Notebook được chạy lại lần lượt cho bộ A và bộ B với cùng cấu hình; mọi chỉ số kiểm định chéo và test trùng khớp với lần chạy trước, chỉ thời gian đo thay đổi theo máy.",
+  "new": "Kết quả của mỗi lần chạy (cho A và cho B) được lưu cùng cấu hình và cách chia dữ liệu; chạy lại notebook cho mọi chỉ số kiểm định chéo và test trùng khớp, chỉ thời gian đo thay đổi theo máy.",
+  "ma": "B8"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Phân bố nhãn trên tập train A được thể hiện ở Hình 3.1; số mẫu",
+  "ma": "B13"
+ },
+ {
+  "op": "replace",
+  "old": "Cả 22 lớp của A đều có 80 mẫu train nên không cần tái lấy mẫu.",
+  "new": "Cả 22 lớp của A đều có 80 mẫu train nên không cần tái lấy mẫu; số mẫu từng nhãn của B sau loại trùng được thể hiện ở Hình 3.2.",
+  "ma": "B13"
+ },
+ {
+  "op": "replace",
+  "old": "ít mẫu ở hai đầu. Nhóm K cao cần được xem theo nhãn cây trước khi quyết định giữ hay loại.",
+  "new": "ít mẫu ở hai đầu.",
+  "ma": "R1"
+ },
+ {
+  "op": "replace",
+  "old": "Trên B, pH tập trung quanh 6–7. Lượng mưa có đuôi về phía giá trị cao (Hình 3.5), trung bình 103,18 lớn hơn trung vị 94,45. K có một nhóm gần 200, còn phần lớn giá trị ở vùng thấp hơn.",
+  "new": "Trên B, phân bố các đặc trưng gần như trên A: pH tập trung quanh 6–7, lượng mưa có đuôi về phía giá trị cao (trung bình 103,18 lớn hơn trung vị 94,45) và K có một nhóm gần 200.",
+  "ma": "R35"
+ },
+ {
+  "op": "replace",
+  "old": "chủ yếu lặp lại bằng chứng từ A. Trong mỗi bộ sau loại trùng, mỗi nhóm chỉ có một bản ghi và một nhãn.",
+  "new": "chủ yếu lặp lại bằng chứng từ A.",
+  "ma": "R19"
+ },
+ {
+  "op": "replace",
+  "old": "(mục 3.2.3). Một dòng có thể mang nhiều cờ, nên tổng số cờ theo cột có thể khác số dòng bị gắn cờ.",
+  "new": "(mục 3.2.3).",
+  "ma": "B9"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Sau minh họa StandardScaler, trung bình từng cột trên tập train gần 0",
+  "ma": "B10"
+ },
+ {
+  "op": "replace",
+  "old": "Theo F1 macro trung bình qua kiểm định chéo, Random Forest cao nhất trên A",
+  "new": "Cột F1 macro tập train là trung bình tính trên phần train của từng fold. Theo F1 macro trung bình qua kiểm định chéo, Random Forest cao nhất trên A",
+  "ma": "B7"
+ },
+ {
+  "op": "replace",
+  "old": "0,94745. Với KNN trên A, điểm 1 trên tập train là hệ quả của trọng số theo khoảng cách, nên chênh lệch 0,01634 chủ yếu do cách tính điểm train; Random Forest trên B",
+  "new": "0,94745. Random Forest trên B",
+  "ma": "R2"
+ },
+ {
+  "op": "replace",
+  "old": "thực trên dữ liệu chưa từng dùng. KNN tiếp tục là thuật toán chính để nghiên cứu cơ chế láng giềng theo đề tài.",
+  "new": "thực trên dữ liệu chưa từng dùng.",
+  "ma": "R16"
+ },
+ {
+  "op": "replace",
+  "old": "Số mẫu test bị dự đoán sai theo từng lớp của bốn mô hình được tổng hợp ở Bảng 3.10. Trên tập test A, KNN sai 10 mẫu, Decision Tree sai 9, Random Forest sai 3 và Gaussian NB sai 2. Rice là lớp khó chung nhất: cả bốn mô hình đều sai ít nhất một mẫu (lần lượt 4, 2, 1 và 1). Pigeonpeas (2 mẫu) và maize (1 mẫu) chỉ bị KNN dự đoán sai. Trên tập test B, Decision Tree sai 5 mẫu, trong đó 4 mẫu jackfruit; KNN và Gaussian NB mỗi mô hình sai 1 mẫu maize; Random Forest không sai mẫu nào.",
+  "new": "Theo Bảng 3.10, rice là lớp khó chung nhất trên tập test A: cả bốn mô hình đều sai ít nhất một mẫu, còn pigeonpeas và maize chỉ bị KNN dự đoán sai. Trên tập test B, lỗi của Decision Tree tập trung ở jackfruit.",
+  "ma": "R11"
+ },
+ {
+  "op": "replace",
+  "old": "Theo Hình 3.9, Decision Tree B sai năm mẫu, gồm bốn jackfruit thành arecanut và một cotton thành maize.",
+  "new": "Theo Hình 3.9, Decision Tree B nhầm bốn jackfruit thành arecanut và một cotton thành maize.",
+  "ma": "R12"
+ },
+ {
+  "op": "replace",
+  "old": "Accuracy tổng thể vẫn là 98,53%, trong khi F1 macro còn 0,94745. Chênh lệch giữa Accuracy và F1 macro do lỗi",
+  "new": "Chênh lệch giữa Accuracy và F1 macro của mô hình này (Bảng 3.7) do lỗi",
+  "ma": "R12"
+ },
+ {
+  "op": "replace",
+  "old": "tỷ lệ sai 1/24 ở lớp maize. Các lớp arecanut, groundnut, jackfruit và sugarcane chỉ có năm mẫu test mỗi lớp, nên mỗi mẫu sai làm recall của lớp giảm 0,2.",
+  "new": "tỷ lệ sai 1/24 ở lớp maize.",
+  "ma": "R13"
+ },
+ {
+  "op": "replace",
+  "old": "Tên gọi các biến thể KNN dùng trong mục 3.4 được giải thích ở Bảng 3.11. Cấu hình này được đánh giá trên cùng năm fold với các mô hình khác để xác định hạn chế trước khi tối ưu.",
+  "new": "Tên gọi các biến thể KNN dùng trong mục 3.4 được giải thích ở Bảng 3.11. KNN tối ưu là biến thể có F1 macro kiểm định chéo cao nhất; ở cả A và B, đó là Điều chỉnh-7 (mục 3.4.4), mô hình KNN cuối được dùng từ mục 3.4.5 và trong chương trình minh họa.",
+  "ma": "R3+R17"
+ },
+ {
+  "op": "table_set",
+  "caption_startswith": "Bảng 3.11:",
+  "header": [
+   "Tên gọi",
+   "Đặc trưng dùng",
+   "Cấu hình",
+   "Vai trò"
+  ],
+  "rows": [
+   [
+    "Ban đầu-7",
+    "Đủ bảy đặc trưng",
+    "StandardScaler, k = 5, Euclidean, uniform (đồng đều)",
+    "Mô hình ban đầu, mốc so sánh (mục 3.4.1)"
+   ],
+   [
+    "Điều chỉnh-7",
+    "Đủ bảy đặc trưng",
+    "Cao nhất trong 162 cấu hình (mục 3.4.2), chi tiết ở Bảng 3.6",
+    "Đo tác động của tối ưu cấu hình"
+   ],
+   [
+    "Ban đầu-5",
+    "5 đặc trưng có MI cao nhất, chọn lại ở từng fold (mục 3.4.3)",
+    "Như Ban đầu-7",
+    "Đo tác động của chọn đặc trưng với cấu hình ban đầu"
+   ],
+   [
+    "Điều chỉnh-5",
+    "5 đặc trưng có MI cao nhất, chọn lại ở từng fold (mục 3.4.3)",
+    "Siêu tham số của Điều chỉnh-7, không điều chỉnh lại",
+    "Đo tác động của chọn đặc trưng với cấu hình tối ưu"
+   ]
+  ],
+  "ma": "R3"
+ },
+ {
+  "op": "replace",
+  "old": "Learning curve của cấu hình đã tối ưu trên B (mục 3.4.5) cho thấy F1 macro kiểm định tăng từ 0,85795 với 270 mẫu train lên 0,99566 với 1.083 mẫu, độ lệch chuẩn giảm từ 0,05272 xuống 0,00462.",
+  "new": "Learning curve của cấu hình đã tối ưu trên B (mục 3.4.5) cho thấy F1 macro kiểm định tăng rõ khi tăng số mẫu train.",
+  "ma": "C14"
+ },
+ {
+  "op": "replace",
+  "old": "được khảo sát bằng tìm kiếm lưới trên năm fold của tập train và chọn theo F1 macro trung bình.",
+  "new": "được khảo sát theo quy trình ở mục 2.5.1.",
+  "ma": "R4"
+ },
+ {
+  "op": "replace",
+  "old": "Trên A, cấu hình có điểm cao nhất dùng k = 3, khoảng cách Manhattan, trọng số distance và giữ thang đo gốc. Trên B, cấu hình được chọn dùng k = 5, Euclidean, uniform và MinMaxScaler; trọng số distance",
+  "new": "Cấu hình có điểm cao nhất của mỗi bộ được ghi ở Bảng 3.6; trên B, trọng số distance",
+  "ma": "R3"
+ },
+ {
+  "op": "replace",
+  "old": "Mỗi điểm trong Hình 3.10 là F1 macro trung bình qua năm fold, thanh lỗi là độ lệch chuẩn. Mỗi biểu đồ chỉ đổi một yếu tố, các yếu tố khác giữ như cấu hình được chọn. Điểm đạt cao nhất tại k = 3 rồi giảm dần khi k tăng. Manhattan và giữ thang gốc cho điểm cao nhất, StandardScaler thấp nhất.",
+  "new": "Mỗi biểu đồ trong Hình 3.10 chỉ đổi một yếu tố, các yếu tố khác giữ như cấu hình được chọn; thanh lỗi là độ lệch chuẩn qua năm fold.",
+  "ma": "R5+R31"
+ },
+ {
+  "op": "replace",
+  "old": "Trên toàn bộ tập train, năm đặc trưng có điểm cao nhất ở cả hai bộ là humidity, K, rainfall, P và N; temperature và pH bị loại (Bảng 3.14).",
+  "new": "Trên toàn bộ tập train, năm đặc trưng có điểm cao nhất ở cả hai bộ là humidity, K, rainfall, P và N (Bảng 3.14, đơn vị nat); temperature và pH có điểm thấp nhất nên bị loại, và tác động của việc loại hai đặc trưng này được đo ở mục 3.4.4.",
+  "ma": "B14"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Trục ngang của Hình 3.11 là mutual information ước lượng theo đơn vị nat.",
+  "ma": "B14"
+ },
+ {
+  "op": "replace",
+  "old": "Bốn biến thể trong Bảng 3.11 được so sánh trên cùng năm fold. Ban đầu-7 là cấu hình ban đầu với bảy đặc trưng; Điều chỉnh-7 là cấu hình tối ưu ở mục 3.4.2; Ban đầu-5 và Điều chỉnh-5 bổ sung bước chọn năm đặc trưng vào hai cấu hình trên. Biến thể có F1 macro trung bình cao nhất được chọn làm KNN tối ưu.",
+  "new": "Bốn biến thể trong Bảng 3.11 được so sánh trên cùng năm fold; biến thể có F1 macro trung bình cao nhất được chọn làm KNN tối ưu.",
+  "ma": "R6"
+ },
+ {
+  "op": "replace",
+  "old": "gần bằng mức tăng của tối ưu cấu hình. Giả thuyết",
+  "new": "gần bằng mức tăng của tối ưu cấu hình; chênh lệch giữa Điều chỉnh-7 và Ban đầu-5 chỉ 0,00200, nhỏ hơn độ lệch chuẩn của mỗi biến thể. Giả thuyết",
+  "ma": "R9"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Trong Hình 3.12 (trục tung bắt đầu từ 0,90 để thấy rõ khác biệt), cột Ban đầu-7",
+  "ma": "R9"
+ },
+ {
+  "op": "replace",
+  "old": "phần train của mỗi fold, trên cùng năm fold và theo F1 macro (Bảng 3.17).",
+  "new": "phần train của mỗi fold (Bảng 3.17).",
+  "ma": "R17"
+ },
+ {
+  "op": "replace",
+  "old": "luôn bằng 1 do trọng số distance; chênh lệch",
+  "new": "luôn bằng 1 (mục 3.3.1); chênh lệch",
+  "ma": "R2"
+ },
+ {
+  "op": "replace",
+  "old": "lấy trung vị của năm lần lặp, mỗi lần đổi ngẫu nhiên thứ tự ba cách.",
+  "new": "lấy trung vị của năm lần lặp.",
+  "ma": "R22"
+ },
+ {
+  "op": "table_delete_col",
+  "caption_startswith": "Bảng 3.18:",
+  "header": "Nhãn khớp vét cạn",
+  "ma": "B18"
+ },
+ {
+  "op": "replace",
+  "old": "KNN tối ưu trùng với cấu hình KNN đã chọn ở mục 3.3.1 nên kết quả test không đổi (Bảng 3.19).",
+  "new": "KNN tối ưu trùng với cấu hình KNN đã chọn ở mục 3.3.1, nên kết quả kiểm định chéo và trên tập test của mô hình này là kết quả ở Bảng 3.5 và Bảng 3.7.",
+  "ma": "B15"
+ },
+ {
+  "op": "replace",
+  "old": "Giá trị p được tính bổ sung từ dự đoán trên tập test trong kết quả đã lưu; so sánh theo fold chỉ mang tính mô tả.",
+  "new": "So sánh theo fold chỉ mang tính mô tả.",
+  "ma": "B22"
+ },
+ {
+  "op": "table_delete_rows",
+  "caption_startswith": "Bảng 3.20:",
+  "first_cells": [
+   "Phiên bản cấu trúc gói (schema_version)"
+  ],
+  "ma": "B23"
+ },
+ {
+  "op": "replace",
+  "old": "Hàm kiểm tra đầu vào yêu cầu đủ bảy trường, giá trị là số hữu hạn, N, P, K và rainfall không âm, humidity thuộc [0, 100] và pH thuộc [0, 14].",
+  "new": "Hàm kiểm tra đầu vào yêu cầu đủ bảy trường và áp dụng các điều kiện miền giá trị ở mục 2.2.3.",
+  "ma": "R26"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Với mẫu ví dụ ở mục 3.5.2 (Hình 3.15), giao diện chỉ hiển thị lúa",
+  "ma": "R26"
+ },
+ {
+  "op": "replace",
+  "old": "Lúa, điểm phiếu 100%, trùng notebook",
+  "new": "rice, điểm phiếu 100%, trùng notebook",
+  "ma": "R26"
+ },
+ {
+  "op": "table_delete_rows",
+  "caption_startswith": "Bảng 3.21:",
+  "first_cells": [
+   "Đổi bộ dữ liệu sau khi lấy mẫu test"
+  ],
+  "ma": "B17"
+ },
+ {
+  "op": "replace",
+  "old": "Cả năm trường hợp cho kết quả đúng với thiết kế.",
+  "new": "Cả bốn trường hợp cho kết quả đúng với thiết kế.",
+  "ma": "B17"
+ },
+ {
+  "op": "replace",
+  "old": "Chương 3 đã trình bày kết quả thực nghiệm riêng trên bộ A (2.200 mẫu, 22 lớp) và bộ B (1.693 mẫu, 19 lớp). Với cấu hình được chọn từ 162 cấu hình, KNN có F1 macro kiểm định chéo 0,98366 ± 0,00111 trên A và 0,99566 ± 0,00462 trên B, dự đoán đúng 430/440 mẫu test A và 338/339 mẫu test B. Tối ưu cấu hình là thay đổi đóng góp nhiều nhất, còn chọn đặc trưng bằng mutual information không cải thiện cấu hình đã tối ưu. Trên tập test A, 4 trong 10 lỗi của KNN là mẫu rice bị dự đoán thành jute.",
+  "new": "Chương 3 đã trình bày thực nghiệm riêng trên bộ A và bộ B, gồm khảo sát dữ liệu, kết quả kiểm định chéo và trên tập test của bốn mô hình, phân tích lỗi, tối ưu KNN và chương trình minh họa. Tối ưu cấu hình là thay đổi đóng góp nhiều nhất; chọn đặc trưng bằng mutual information không cải thiện cấu hình đã tối ưu, nên KNN tối ưu giữ đủ bảy đặc trưng. Gaussian NB đạt kết quả cao hơn KNN tối ưu trên A, và lỗi của KNN tập trung ở vùng chồng lấn rice–jute. Các kết quả cần được đọc trong giới hạn của dữ liệu: B phần lớn trùng đầu vào với A, tập test của hai bộ đã từng được sử dụng trong quá trình phát triển và các lớp tách nhau rất rõ. Phần Kết luận tổng hợp số liệu chính cùng hướng phát triển.",
+  "ma": "R28"
+ },
+ {
+  "op": "delete_para",
+  "startswith": "Gaussian NB đạt F1 macro 0,99544 trên tập test A, cao hơn KNN tối ưu",
+  "ma": "R28"
+ },
+ {
+  "op": "replace",
+  "old": "Đề tài đã xây dựng một quy trình học máy để khuyến nghị cây trồng từ bảy đặc trưng đất và khí hậu, gồm làm sạch và khảo sát dữ liệu, huấn luyện, đánh giá, tối ưu và chương trình minh họa. Hai bộ dữ liệu A (2.200 mẫu, 22 lớp) và B (1.693 mẫu, 19 lớp) được thực nghiệm riêng với cùng quy trình: chia train/test và năm fold kiểm định chéo theo nhóm đầu vào, phân tầng theo nhãn, tiền xử lý đặt trong chuỗi xử lý, seed 42.",
+  "new": "Đề tài đã xây dựng quy trình học máy khuyến nghị cây trồng từ bảy đặc trưng đất và khí hậu, từ làm sạch dữ liệu đến chương trình minh họa. Hai bộ dữ liệu A (2.200 mẫu, 22 lớp) và B (1.693 mẫu, 19 lớp) được thực nghiệm riêng với cùng cách chia tập train, tập test và năm fold kiểm định chéo.",
+  "ma": "R28"
+ },
+ {
+  "op": "table_delete_rows",
+  "caption_startswith": "DANH MỤC TỪ VIẾT TẮT",
+  "first_cells": [
+   "CSV",
+   "DL"
+  ],
+  "ma": "C12",
+  "ghi_chu": "Bảng không có tên 'Bảng x.y'; định vị theo tiêu đề DANH MỤC TỪ VIẾT TẮT ngay trước bảng"
+ }
+]

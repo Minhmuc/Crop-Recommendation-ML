@@ -1,0 +1,66 @@
+<mxfile host="drawio" version="24.0.0">
+  <diagram id="quytrinh" name="Hinh 2.2 - Quy trinh thuc nghiem tong the">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="840" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp" value="Chỉ dùng tập train" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;strokeColor=#777777;fillColor=none;fontFamily=Times New Roman;fontSize=17;fontStyle=2;fontColor=#444444;verticalAlign=top;align=center;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="0" y="165" width="545" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="data" value="&lt;b&gt;Hai bộ dữ liệu A và B&lt;/b&gt;&lt;br&gt;(7 đặc trưng số, nhãn tên cây)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#222222;fontFamily=Times New Roman;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="10" y="20" width="250" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="clean" value="Kiểm tra chất lượng,&lt;br&gt;thống nhất định dạng,&lt;br&gt;loại bản ghi trùng" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontFamily=Times New Roman;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="290" y="20" width="250" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="split" value="Chia tập train/tập test&lt;br&gt;khoảng 80/20, theo nhóm,&lt;br&gt;phân tầng theo nhãn, seed 42" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontFamily=Times New Roman;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="570" y="20" width="250" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="cv" value="Kiểm định chéo 5 fold&lt;br&gt;(thang đo fit riêng từng fold);&lt;br&gt;tìm kiếm lưới 162 cấu hình KNN;&lt;br&gt;đối chiếu Gaussian NB,&lt;br&gt;Decision Tree, Random Forest" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#222222;fontFamily=Times New Roman;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="10" y="200" width="250" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="select" value="Chọn cấu hình có F1 macro&lt;br&gt;trung bình cao nhất,&lt;br&gt;huấn luyện lại trên&lt;br&gt;toàn tập train" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontFamily=Times New Roman;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="290" y="200" width="250" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="eval" value="Đánh giá một lần trên tập test:&lt;br&gt;Accuracy, F1 macro,&lt;br&gt;ma trận nhầm lẫn,&lt;br&gt;phân tích lỗi" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontFamily=Times New Roman;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="570" y="200" width="250" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="Lưu gói mô hình KNN&lt;br&gt;(cấu hình đã chọn)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontFamily=Times New Roman;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="570" y="365" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="Ứng dụng web minh họa&lt;br&gt;(khuyến nghị top-3)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF2F7;strokeColor=#222222;fontFamily=Times New Roman;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="290" y="365" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.3;" edge="1" parent="1" source="data" target="clean">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.3;" edge="1" parent="1" source="clean" target="split">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="tập train" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.3;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Times New Roman;fontSize=17;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="split" target="cv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="632" y="145" />
+              <mxPoint x="135" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="tập test" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#222222;strokeWidth=1.3;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;fontFamily=Times New Roman;fontSize=17;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="split" target="eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.3;" edge="1" parent="1" source="cv" target="select">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.3;" edge="1" parent="1" source="select" target="eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.3;" edge="1" parent="1" source="eval" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#222222;strokeWidth=1.3;" edge="1" parent="1" source="save" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,428 @@
+[
+ {
+  "trang": 1,
+  "goc": "Ba thuật ngữ vì thế có liên quan nhưng không đồng nghĩa: một phương pháp học máy không nhất thiết là mô hình học sâu [2].",
+  "moi": "Như vậy, học sâu là một nhánh của học máy, còn học máy là một nhánh của AI [2].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 1,
+  "goc": "Một bộ dữ liệu lớn không tự xác định được nhiệm vụ cần học.",
+  "moi": "(bỏ – câu trước đã nêu con người quyết định mục tiêu)",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 1,
+  "goc": "Cũng không thể đánh giá mô hình chỉ bằng việc mã nguồn chạy thành công.",
+  "moi": "(bỏ – phủ nhận điều không ai khẳng định; câu sau đã nêu cách đánh giá)",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 1,
+  "goc": "Việc lưu nhãn bằng số 0 và 1 không làm phân loại trở thành hồi quy, vì các mã đó chỉ thay tên nhóm [1].",
+  "moi": "Nhãn mã hóa bằng 0 và 1 vẫn chỉ là tên nhóm, nên bài toán vẫn là phân loại [1].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 1,
+  "goc": "Học không giám sát không có nhãn đích cho từng mẫu.",
+  "moi": "Trong học không giám sát, mỗi mẫu chỉ có đầu vào.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 4,
+  "goc": "Đặc trưng số và đặc trưng phân loại cần được nhận biết theo ý nghĩa, không chỉ theo cách lưu trong tệp.",
+  "moi": "Đặc trưng số và đặc trưng phân loại được phân biệt theo ý nghĩa của biến.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 4,
+  "goc": "Khi thu thập hoặc kết hợp dữ liệu, đối chiếu ý nghĩa cột và lưu xuất xứ giúp phát hiện những khác biệt mà việc đọc thành công một tệp chưa thể hiện [1].",
+  "moi": "Khi thu thập hoặc kết hợp dữ liệu, đối chiếu ý nghĩa cột và lưu xuất xứ giúp phát hiện khác biệt về đơn vị và quy tắc gán nhãn [1].",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 4,
+  "goc": "Hỏi thêm nhiều lần trong chính lớp đó không khắc phục được phạm vi thu thập hẹp.",
+  "moi": "(bỏ – câu sau đã nêu ý)",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 4,
+  "goc": "Tính đại diện vì thế gắn với cách chọn đối tượng, không chỉ với số lượng hàng.",
+  "moi": "Tính đại diện vì thế phụ thuộc cách chọn đối tượng nhiều hơn số lượng hàng.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 4,
+  "goc": "Các công cụ này mô tả dữ liệu đang có; chúng chưa phải kết quả đánh giá mô hình [5].",
+  "moi": "Các công cụ này mô tả dữ liệu đang có [5].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 5,
+  "goc": "Vì vậy, một giá trị trung bình cao chưa có nghĩa phần lớn quan sát cũng cao.",
+  "moi": "Vì vậy, khi có giá trị cực đoan, trung vị phản ánh vị trí trung tâm tốt hơn trung bình.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 5,
+  "goc": "Khi đọc độ phân tán phải chú ý đơn vị; không so trực tiếp độ lệch chuẩn của diện tích với độ lệch chuẩn của giá bán [5].",
+  "moi": "Độ lệch chuẩn của các biến khác đơn vị, như diện tích và giá bán, cần được đọc theo đơn vị riêng của từng biến [5].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 5,
+  "goc": "Biểu đồ cột theo nhãn có ý nghĩa khác: mỗi cột đại diện cho một nhóm, không phải một khoảng giá trị liên tục [5].",
+  "moi": "Với biểu đồ cột theo nhãn, mỗi cột đại diện cho một nhóm [5].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 7,
+  "goc": "Hai hình không công bố hệ số Pearson cụ thể.",
+  "moi": "(bỏ – nêu điều hình không có)",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 7,
+  "goc": "Nếu nhãn chỉ là tên nhóm, không nên coi mã số tùy ý của nhãn là một đại lượng liên tục để diễn giải tương quan.",
+  "moi": "Với nhãn là tên nhóm, quan hệ giữa đặc trưng và nhãn được xem qua boxplot theo lớp như trên.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 7,
+  "goc": "Tương quan cao giữa hai đầu vào có thể gợi ý thông tin gần trùng, nhưng chưa đủ để quyết định bỏ một cột.",
+  "moi": "Tương quan cao giữa hai đầu vào gợi ý thông tin gần trùng.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 7,
+  "goc": "Ngược lại, tương quan thấp không bảo đảm biến vô ích đối với đầu ra.",
+  "moi": "(bỏ – câu sau đã nêu việc giữ/bỏ đặc trưng phải kiểm tra)",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 7,
+  "goc": "EDA tạo giả thuyết để kiểm tra, không thay thế việc đánh giá khả năng dự đoán.",
+  "moi": "EDA tạo giả thuyết; khả năng dự đoán được kiểm chứng ở bước đánh giá mô hình.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 7,
+  "goc": "Tăng số hàng của một nhóm đã thu thập nhiều không tự bổ sung được đặc điểm của các nhóm còn thiếu [1].",
+  "moi": "(bỏ – lặp ý tính đại diện ở trang 4 và trang 8)",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 8,
+  "goc": "Tuy nhiên, cân bằng số lượng lớp chưa bảo đảm đại diện về địa điểm, thời gian hay đối tượng.",
+  "moi": "Ngoài số lượng, mỗi lớp còn cần đại diện về địa điểm, thời gian và đối tượng.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 8,
+  "goc": "Các giới hạn này liên quan đến nguồn mẫu và không thể khắc phục chỉ bằng đổi kiểu dữ liệu hoặc sao chép thêm hàng [1].",
+  "moi": "Các giới hạn này chỉ khắc phục được bằng cách mở rộng nguồn thu mẫu [1].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 8,
+  "goc": "Không tự coi số 0 là thiếu nếu 0 có nghĩa hợp lệ.",
+  "moi": "Số 0 chỉ được coi là thiếu khi quy ước của nguồn ghi rõ như vậy.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 9,
+  "goc": "Hiệu quả đối với dự đoán phụ thuộc thuật toán và dữ liệu, nên không có một phương án tốt nhất cho mọi trường hợp [1,3].",
+  "moi": "Hiệu quả đối với dự đoán phụ thuộc thuật toán và dữ liệu, nên cách chuẩn hóa được chọn qua thực nghiệm [1,3].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 9,
+  "goc": "Phép biến đổi không làm một phân bố bất kỳ trở thành phân bố chuẩn [1,3].",
+  "moi": "Phép biến đổi giữ nguyên hình dạng phân bố [1,3].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 9,
+  "goc": "Giá trị âm chỉ quan sát thấp hơn trung bình, không có nghĩa dữ liệu gốc âm hoặc sai.",
+  "moi": "Giá trị âm chỉ quan sát thấp hơn trung bình.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 9,
+  "goc": "Ví dụ cho thấy chuẩn hóa không đồng thời loại bỏ điểm",
+  "moi": "Ví dụ cho thấy sau chuẩn hóa vẫn còn điểm",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 10,
+  "goc": "Sơ đồ giúp hình dung vì sao tăng số đặc trưng không tự bảo đảm dễ học hơn.",
+  "moi": "Sơ đồ cho thấy khi thêm chiều, cùng số điểm phân bố thưa hơn trong không gian.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 13,
+  "goc": "Giảm sai số trên tập train chưa bảo đảm giảm sai số trên mẫu mới.",
+  "moi": "(bỏ – trùng ý câu “Rủi ro thực nghiệm thấp chỉ cho thấy mô hình khớp tập train” ngay trên)",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 14,
+  "goc": "Khả năng tổng quát hóa còn phụ thuộc điều kiện thu thập: kết quả trên dữ liệu cùng nguồn chưa đủ để xác nhận hiệu quả ở nơi, thời điểm hoặc thiết bị khác [1].",
+  "moi": "Khả năng tổng quát hóa còn phụ thuộc điều kiện thu thập: hiệu quả ở nơi, thời điểm hoặc thiết bị khác cần được đánh giá trên dữ liệu thu ở các điều kiện đó [1].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 15,
+  "goc": "Hạt giống hỗ trợ lặp lại thao tác ngẫu nhiên trong cùng điều kiện nhưng không bảo đảm mọi môi trường cho kết quả giống hệt [4].",
+  "moi": "Hạt giống giúp lặp lại các thao tác ngẫu nhiên khi dùng cùng môi trường và phiên bản thư viện [4].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 15,
+  "goc": "Khi chưa thực hiện thí nghiệm, phương pháp dự kiến và kết quả thực tế phải được phân biệt, tránh dùng một ví dụ minh họa thay cho bằng chứng thực nghiệm.",
+  "moi": "(bỏ – quy tắc chung không gắn với báo cáo đã có thực nghiệm)",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 16,
+  "goc": "Dữ liệu không có địa điểm và thời điểm đo, nên không xác định được mỗi bản ghi thuộc vụ sản xuất nào.",
+  "moi": "Dữ liệu không ghi địa điểm và thời điểm đo.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 17,
+  "goc": "Giấy phép của kho và hồ sơ của bộ dữ liệu gốc là hai việc khác nhau.",
+  "moi": "(bỏ – điều hiển nhiên)",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 18,
+  "goc": "Các kiểm tra trong mã chỉ xác nhận kiểu và miền giá trị đã đặt ra.",
+  "moi": "(bỏ – mục 2.2.3 ngay sau đã mô tả các kiểm tra)",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 19,
+  "goc": "Vì vậy, không có căn cứ để gộp hai nhãn.",
+  "moi": "Vì vậy, groundnut và groundnuts là hai lớp khác nhau.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 19,
+  "goc": "Dữ liệu thiếu định danh địa điểm và thời gian nên chưa kiểm tra được sự phụ thuộc theo các đơn vị này [4].",
+  "moi": "(bỏ hoặc gộp với câu cùng ý ở trang 16; giới hạn này đã nêu lại ở Kết luận)",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 19,
+  "goc": "Đây là lựa chọn để nghiên cứu, chưa phải kết luận KNN tốt hơn các mô hình khác [12].",
+  "moi": "KNN là đối tượng nghiên cứu của đề tài và được so sánh với ba mô hình ở mục 2.4 [12].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 20,
+  "goc": "Ở bước fit, KNN chủ yếu lưu hoặc tổ chức dữ liệu; việc tìm láng giềng diễn ra khi dự đoán, nên không có vòng lặp tối ưu tham số qua nhiều lượt dữ liệu (epoch) như mạng nơ-ron [12].",
+  "moi": "Ở bước fit, KNN chủ yếu lưu hoặc tổ chức dữ liệu; việc tìm láng giềng diễn ra khi dự đoán [12].",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 26,
+  "goc": "Cả 22 lớp của A đều có 80 mẫu train, nên chưa cần tái lấy mẫu để cân bằng lớp.",
+  "moi": "Cả 22 lớp của A đều có 80 mẫu train nên không cần tái lấy mẫu.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 30,
+  "goc": "Hai biến có liên hệ tuyến tính đáng chú ý nhưng vẫn được giữ để đánh giá tác động phối hợp.",
+  "moi": "Hai biến có liên hệ tuyến tính khá mạnh nhưng vẫn được giữ để đánh giá tác động phối hợp.",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 30,
+  "goc": "Tuy vậy, tương quan thấp giữa các đầu vào không cho biết một biến có liên quan đến nhãn hay không; mức hữu ích cho phân loại phải được đánh giá riêng.",
+  "moi": "Mức hữu ích của từng đặc trưng cho phân loại được đánh giá bằng mutual information ở mục 3.4.3.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 31,
+  "goc": "Vì vậy, các điểm K cao bị IQR gắn cờ được giữ lại để không loại mất những mẫu có ích cho phân loại.",
+  "moi": "Vì vậy, các điểm K cao bị IQR gắn cờ được giữ lại vì chúng giúp phân biệt apple và grapes.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 32,
+  "goc": "Kết quả cao hơn trên B một phần do B không chứa các cặp lớp dễ nhầm, nên B không phải bằng chứng độc lập thứ hai.",
+  "moi": "Kết quả cao hơn trên B một phần do B thiếu các cặp lớp dễ nhầm, và kết quả trên hai bộ phụ thuộc lẫn nhau.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 32,
+  "goc": "Nhóm K cao phù hợp với phân bố apple/grapes đã quan sát, nên các mẫu này được giữ lại khi chưa có bằng chứng là lỗi.",
+  "moi": "Nhóm K cao ứng với apple và grapes (mục 3.2.3).",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 33,
+  "goc": "Ba giá trị làm trơn phương sai trong lưới cho cùng F1 macro kiểm định chéo trên cả hai bộ, nên giá trị 10⁻¹¹ được chọn chỉ vì đứng đầu lưới; tham số này không làm thay đổi kết quả.",
+  "moi": "Ba giá trị làm trơn phương sai trong lưới cho cùng F1 macro kiểm định chéo trên cả hai bộ, nên giá trị đứng đầu lưới (10⁻¹¹) được chọn.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 34,
+  "goc": "nên chênh lệch 0,01634 không phản ánh trực tiếp quá khớp; Random Forest trên B có điểm train bằng 1 nhưng vẫn đạt 0,99818 qua kiểm định chéo nên không bị coi là quá khớp.",
+  "moi": "nên chênh lệch 0,01634 chủ yếu do cách tính điểm train; Random Forest trên B có điểm train bằng 1 và đạt 0,99818 qua kiểm định chéo, chênh lệch chỉ 0,00182.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 34,
+  "goc": "Tuy vậy, tập test A và B đã được xem ở những lần chạy trước trong quá trình phát triển; chạy lại với cùng cách chia không tạo ra tập test độc lập mới, nên điểm test có thể lạc quan hơn so với dữ liệu chưa từng dùng.",
+  "moi": "Tuy vậy, tập test A và B đã được xem ở những lần chạy trước trong quá trình phát triển, nên điểm test có thể lạc quan hơn trên dữ liệu mới.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 37,
+  "goc": "Khi số mẫu giữa các lớp chênh lệch, cần đọc cả chỉ số theo lớp và số mẫu của từng lớp.",
+  "moi": "Chênh lệch giữa Accuracy và F1 macro do lỗi tập trung ở lớp jackfruit ít mẫu.",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 37,
+  "goc": "Ma trận nhầm lẫn của KNN trên tập test B chỉ có một ô ngoài đường chéo nên không được trình bày thành hình riêng.",
+  "moi": "(bỏ – giải thích việc không làm; câu trước đã nêu lỗi duy nhất)",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 37,
+  "goc": "Các lớp arecanut, groundnut, jackfruit và sugarcane chỉ có năm mẫu test mỗi lớp, nên kết quả trên các lớp này dựa trên rất ít mẫu.",
+  "moi": "Các lớp arecanut, groundnut, jackfruit và sugarcane chỉ có năm mẫu test mỗi lớp, nên mỗi mẫu sai làm recall của lớp giảm 0,2.",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 39,
+  "goc": "Như vậy một phần lỗi đến từ vùng giá trị chồng lấn giữa hai lớp, không chỉ do cấu hình KNN.",
+  "moi": "Như vậy, một phần lỗi đến từ vùng giá trị chồng lấn giữa hai lớp, độc lập với cấu hình KNN.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 40,
+  "goc": "Tập test không tham gia bước này.",
+  "moi": "(bỏ – đã nêu ở mục 2.2.4 và câu trước ghi rõ “năm fold của tập train”)",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 40,
+  "goc": "Nhiều cấu hình cho điểm gần như nhau: trên B có 17 cấu hình khác có điểm chênh với cấu hình được chọn không quá 0,002, nên chưa thể khẳng định một khoảng cách hay cách chuẩn hóa vượt trội.",
+  "moi": "Nhiều cấu hình cho điểm gần như nhau: trên B có 17 cấu hình khác có điểm chênh với cấu hình được chọn không quá 0,002, nên các khoảng cách và cách chuẩn hóa ở nhóm dẫn đầu cho kết quả tương đương.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 41,
+  "goc": "Chênh lệch giữa distance và uniform chỉ 0,00062, nhỏ hơn độ lệch chuẩn, nên chưa đủ để kết luận cách bỏ phiếu nào vượt trội.",
+  "moi": "Chênh lệch giữa distance và uniform chỉ 0,00062, nhỏ hơn độ lệch chuẩn, nên hai cách bỏ phiếu cho kết quả tương đương.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 41,
+  "goc": "Nhãn của phần kiểm định của fold không được dùng khi chọn đặc trưng.",
+  "moi": "(bỏ – câu trước đã nêu bộ chọn fit trên phần train của từng fold)",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 42,
+  "goc": "pH có điểm thấp nhất, khoảng 0,71, chưa bằng một nửa điểm của humidity.",
+  "moi": "pH có điểm thấp nhất, khoảng 0,71, bằng khoảng 41% điểm của humidity.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 42,
+  "goc": "Mức chênh lệch này là căn cứ để thử loại pH và temperature, còn tác động thực tế được đo bằng thí nghiệm tách riêng tác động của từng thay đổi ở mục 3.4.4.",
+  "moi": "Đây là căn cứ để thử loại pH và temperature; tác động được đo ở mục 3.4.4.",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 44,
+  "goc": "Một cách giải thích có thể là StandardScaler đưa mọi đặc trưng về cùng thang, nên hai đặc trưng có mutual information thấp nhất đóng góp vào khoảng cách ngang với các biến phân biệt lớp tốt hơn; giả thuyết này chưa được kiểm chứng riêng.",
+  "moi": "Giả thuyết của nhóm là StandardScaler đưa mọi đặc trưng về cùng thang, nên hai đặc trưng có mutual information thấp nhất đóng góp vào khoảng cách ngang với các biến phân biệt lớp tốt hơn; giả thuyết này chưa được kiểm chứng riêng.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 44,
+  "goc": "Do N và temperature có mutual information gần nhau (Bảng 3.13), đặc trưng bị loại có thể khác nhau giữa các fold, nên kết quả này chưa đủ để kết luận riêng về vai trò của temperature và pH.",
+  "moi": "Vì đặc trưng bị loại có thể khác nhau giữa các fold (mục 3.4.3), kết quả này phản ánh tác động của bước chọn đặc trưng nói chung.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 44,
+  "goc": "Khi cấu hình đã được tối ưu, bỏ đặc trưng không còn cải thiện kết quả ở cả hai bộ.",
+  "moi": "Khi cấu hình đã được tối ưu, bỏ đặc trưng làm F1 macro giảm 0,58 điểm trên A và 0,22 điểm trên B.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 44,
+  "goc": "Theo tiêu chí F1 macro kiểm định chéo, chi phí này không đi kèm cải thiện khi đã tối ưu cấu hình.",
+  "moi": "(bỏ – lặp câu kết đoạn trước)",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 45,
+  "goc": "chênh lệch giữa tập train và kiểm định khoảng 0,0004, không có dấu hiệu quá khớp rõ.",
+  "moi": "chênh lệch giữa tập train và kiểm định chỉ khoảng 0,0004.",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 46,
+  "goc": "Ba cách tìm cho cùng khoảng cách và cùng nhãn dự đoán, nên lựa chọn cách tìm không ảnh hưởng đến chất lượng mô hình.",
+  "moi": "Ba cách tìm cho cùng khoảng cách và cùng nhãn dự đoán, nên chỉ khác nhau về thời gian.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 46,
+  "goc": "độ lệch chuẩn qua fold (0,00111) đo dao động giữa các fold, không phải sai số lấy mẫu của tập test, nên không dùng để so sánh ở đây.",
+  "moi": "(bỏ – giải thích điều không làm; giữ phần trước dấu chấm phẩy)",
+  "loai": "giong_AI"
+ },
+ {
+  "trang": 47,
+  "goc": "Trên B, KNN tối ưu và Gaussian NB đúng và sai trên cùng các mẫu của tập test nên không phân biệt được.",
+  "moi": "Trên B, KNN tối ưu và Gaussian NB đúng và sai trên cùng các mẫu của tập test.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 48,
+  "goc": "Random Forest có điểm cao hơn nhưng khác biệt trên tập test A chưa có ý nghĩa ở mức 0,05.",
+  "moi": "Random Forest có điểm cao hơn KNN (p ≈ 0,065 trên tập test A).",
+  "loai": "rao_don"
+ },
+ {
+  "trang": 48,
+  "goc": "Vì vậy kết quả không suy ra được hiệu quả trên dữ liệu đồng ruộng thực tế.",
+  "moi": "Vì vậy, hiệu quả trên đồng ruộng thực tế cần được đánh giá bằng dữ liệu thu tại thực địa.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 49,
+  "goc": "Ứng dụng chỉ nạp gói mô hình đã lưu của từng bộ dữ liệu, không huấn luyện lại.",
+  "moi": "Ứng dụng nạp gói mô hình đã lưu của từng bộ dữ liệu.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 50,
+  "goc": "giao diện chỉ hiển thị lúa với điểm phiếu 100% và ẩn các nhãn không có phiếu để người dùng không hiểu nhầm chúng là lựa chọn thay thế.",
+  "moi": "giao diện chỉ hiển thị lúa với điểm phiếu 100%; hai nhãn điểm 0 được ẩn.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 52,
+  "goc": "Các trường hợp trên cho kết quả đúng với thiết kế và không phát sinh lỗi khi chạy.",
+  "moi": "Cả năm trường hợp cho kết quả đúng với thiết kế.",
+  "loai": "phu_dinh_thua"
+ },
+ {
+  "trang": 53,
+  "goc": "Random Forest cũng cao.",
+  "moi": "Random Forest đạt F1 macro 0,99318 trên tập test A và 1,00000 trên tập test B.",
+  "loai": "giong_AI"
+ }
+]

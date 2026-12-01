@@ -1,0 +1,166 @@
+[
+ {
+  "op": "replace",
+  "old": "Không gian khảo sát của KNN gồm 9 giá trị k, 3 khoảng cách, 2 cách bỏ phiếu và 3 cách biến đổi thang đo, tổng cộng 162 cấu hình, được tóm tắt ở Bảng 2.4.",
+  "new": "Bảng 2.4 gồm hai phần. Phần thứ nhất là không gian khảo sát của KNN với 9 giá trị k, 3 khoảng cách, 2 cách bỏ phiếu và 3 cách biến đổi thang đo, tổng cộng 162 cấu hình. Phần thứ hai là thiết lập dùng để chọn một cấu hình trong số đó."
+ },
+ {
+  "op": "replace_table",
+  "caption_startswith": "Bảng 2.4:",
+  "caption": "Bảng 2.4: Không gian khảo sát và thiết lập chọn cấu hình KNN",
+  "header": [
+   "Thành phần",
+   "Giá trị"
+  ],
+  "rows": [
+   [
+    "Siêu tham số khảo sát",
+    ""
+   ],
+   [
+    "Số láng giềng k",
+    "1, 3, 5, 7, 9, 11, 15, 21, 31"
+   ],
+   [
+    "Khoảng cách",
+    "Euclidean, Manhattan, Minkowski với p = 3"
+   ],
+   [
+    "Trọng số láng giềng",
+    "uniform (đồng đều), distance (theo khoảng cách)"
+   ],
+   [
+    "Biến đổi thang đo",
+    "Giữ thang gốc, StandardScaler, MinMaxScaler"
+   ],
+   [
+    "Tổng số cấu hình",
+    "9 × 3 × 2 × 3 = 162"
+   ],
+   [
+    "Thiết lập chọn cấu hình",
+    ""
+   ],
+   [
+    "Cách tìm láng giềng",
+    "Vét cạn (brute), cố định cho mọi cấu hình"
+   ],
+   [
+    "Kiểm định chéo",
+    "5 fold trên tập train, dùng chung cho các mô hình"
+   ],
+   [
+    "Tiêu chí chọn",
+    "F1 macro trung bình qua 5 fold"
+   ],
+   [
+    "Sau khi chọn",
+    "Huấn luyện lại cấu hình được chọn trên toàn bộ tập train"
+   ]
+  ],
+  "group_rows": [
+   0,
+   6
+  ]
+ },
+ {
+  "op": "insert_para_after",
+  "anchor": "F1 macro được dùng để lựa chọn cấu hình vì mỗi lớp có trọng số ngang nhau",
+  "text": "Để so sánh hai mô hình trên cùng tập test, nhóm dùng kiểm định McNemar. Kiểm định này chỉ xét các mẫu mà một mô hình dự đoán đúng còn mô hình kia dự đoán sai; nếu hai mô hình có độ chính xác như nhau, hai loại mẫu bất đồng này có khả năng xuất hiện ngang nhau. Khi số mẫu bất đồng nhỏ, giá trị p được tính theo dạng chính xác dựa trên phân bố nhị thức. Để đo mức tách lớp của từng đặc trưng, nhóm dùng η², tỷ lệ phương sai của đặc trưng được giải thích bởi nhãn lớp; η² nhận giá trị từ 0 đến 1, càng gần 1 thì các lớp càng tách biệt theo đặc trưng đó."
+ },
+ {
+  "op": "replace",
+  "old": "p ≈ 0,008). Kiểm định McNemar chỉ xét các mẫu mà một mô hình đúng còn mô hình kia sai trên cùng tập test. So với",
+  "new": "p ≈ 0,008). So với"
+ },
+ {
+  "op": "add_column",
+  "caption_startswith": "Bảng 3.5:",
+  "header": "Cấu hình được chọn",
+  "values": [
+   "k = 3, Manhattan, distance, thang gốc",
+   "var_smoothing = 10⁻¹¹",
+   "Độ sâu không giới hạn, 1 mẫu/lá",
+   "200 cây, độ sâu tối đa 10, 1 mẫu/lá",
+   "k = 5, Euclidean, uniform, MinMaxScaler",
+   "var_smoothing = 10⁻¹¹",
+   "Độ sâu không giới hạn, 1 mẫu/lá",
+   "200 cây, độ sâu không giới hạn, 1 mẫu/lá"
+  ]
+ },
+ {
+  "op": "replace",
+  "old": "Bảng 3.6 liệt kê cấu hình KNN được chọn trên mỗi bộ.",
+  "new": "Cột cuối của Bảng 3.5 ghi cấu hình được chọn của từng mô hình; Bảng 3.6 trình bày chi tiết cấu hình KNN trên mỗi bộ."
+ },
+ {
+  "op": "insert_para_after",
+  "anchor": "Cấu hình của từng mô hình được chọn bằng kiểm định chéo trong mỗi lần chạy",
+  "text": "Bảng 3.8 đối chiếu Accuracy trên tập test của bộ A với hai nghiên cứu dùng cùng bộ dữ liệu 2.200 mẫu, 22 loại cây. Prity và cộng sự chia 80/20 và so sánh chín mô hình, trong đó Random Forest đạt cao nhất [9]. Mancer và cộng sự cũng chia 80:20 và báo cáo Accuracy của từng mô hình trước và sau tinh chỉnh bằng tìm kiếm lưới [M]. Các nghiên cứu khác nhau về cách chia, tiền xử lý và lưới tham số, nên bảng chỉ dùng để so sánh tương đối. Ở mọi nguồn có số liệu, Gaussian NB và Random Forest đạt trên 99%, còn KNN và Decision Tree thấp hơn hai mô hình này; kết quả của nhóm nằm cùng mức với các công bố."
+ },
+ {
+  "op": "insert_table_after",
+  "anchor": "Bảng 3.8 đối chiếu Accuracy trên tập test của bộ A với hai nghiên cứu",
+  "caption": "Bảng 3.8: Accuracy trên tập test so với các nghiên cứu cùng bộ dữ liệu",
+  "header": [
+   "Nghiên cứu",
+   "Cách chia",
+   "KNN",
+   "Gaussian NB",
+   "Decision Tree",
+   "Random Forest"
+  ],
+  "rows": [
+   [
+    "Báo cáo này (bộ A)",
+    "80/20, phân tầng; chọn cấu hình bằng kiểm định chéo",
+    "97,73%",
+    "99,55%",
+    "97,95%",
+    "99,32%"
+   ],
+   [
+    "Prity và cộng sự [9]",
+    "80/20",
+    "-",
+    "-",
+    "-",
+    "99,31%"
+   ],
+   [
+    "Mancer và cộng sự [M], trước tinh chỉnh",
+    "80:20",
+    "97,72%",
+    "99,31%",
+    "98,18%",
+    "99,09%"
+   ],
+   [
+    "Mancer và cộng sự [M], sau tinh chỉnh",
+    "80:20, tìm kiếm lưới",
+    "98,41%",
+    "99,31%",
+    "98,41%",
+    "99,54%"
+   ]
+  ],
+  "group_rows": [],
+  "ghi_chu": "Đoạn văn mới (op trước) phải chèn trước; anchor là đầu đoạn mới đó. Số bảng sau tăng 1 (3.8 cũ -> 3.9...)."
+ },
+ {
+  "op": "replace",
+  "old": "Random Forest cũng là mô hình có độ chính xác cao nhất (99,31%) trong nghiên cứu của Prity và cộng sự trên bộ dữ liệu này [9].",
+  "new": "Random Forest cũng là mô hình có độ chính xác cao nhất trong nghiên cứu của Prity và cộng sự trên bộ dữ liệu này [9] (Bảng 3.8)."
+ },
+ {
+  "op": "tltk",
+  "text": "M. Mancer, S. L. Terrissa và S. Ayad (2025), Crop Classification Using Machine Learning Techniques: a Comparative Study, SYSTEM 2025, CEUR Workshop Proceedings, Vol-3992, tr. 43–50. https://ceur-ws.org/Vol-3992/p05.pdf"
+ },
+ {
+  "op": "figure_after",
+  "anchor": "Bản ghi trong Hình 3.16 được lấy ngẫu nhiên từ tập test A",
+  "caption": "Hình 3.17: Luồng xử lý của ứng dụng web minh họa",
+  "lead": "Hình 3.17 tóm tắt luồng xử lý chung của ứng dụng. Bảy chỉ số do người dùng nhập hoặc sinh từ mẫu được kiểm tra miền giá trị và so với khoảng giá trị của tập train; gói mô hình KNN tối ưu đã lưu của bộ được chọn tính điểm theo lớp, rồi giao diện hiển thị top-3 cây có phiếu cùng các láng giềng gần nhất.",
+  "mo_ta_hinh": "Khối 1 'Chọn bộ A/B' + 'Nhập 7 chỉ số hoặc tạo mẫu (mẫu ví dụ / bản ghi ngẫu nhiên từ tập test / ngẫu nhiên trong khoảng train)' -> Khối 2 'Kiểm tra đầu vào': đủ 7 trường, số hữu hạn, N/P/K/rainfall >= 0, humidity [0,100], pH [0,14] (sai -> từ chối, báo lỗi); ngoài khoảng train -> chỉ cảnh báo -> Khối 3 'Gói mô hình KNN tối ưu đã lưu (joblib) của bộ A hoặc B' (nạp sẵn, không huấn luyện lại; cung cấp pipeline, features, classes, training_bounds) -> Khối 4 'Tính điểm theo lớp (predict_proba) và tìm láng giềng gần nhất' -> Khối 5 'Hiển thị': top-3 cây có ít nhất một phiếu + điểm phiếu; bảng láng giềng (khoảng cách, 7 chỉ số); nhãn thật nếu mẫu lấy từ tập test; cảnh báo ngoài khoảng/đồng điểm. Tab phụ: cấu hình KNN tối ưu và chỉ số đã lưu. Đặt sau đoạn mô tả Hình 3.16, trước câu dẫn Bảng 3.20; không phải đánh số lại hình."
+ }
+]
