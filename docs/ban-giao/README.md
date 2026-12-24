@@ -9,7 +9,7 @@ Mỗi việc một tệp, mỗi tệp một dòng ở bảng dưới. Quy tắc 
 
 | Tệp | Việc | Trạng thái | AI giữ | Việc tiếp theo |
 |---|---|---|---|---|
-| [bc-nhom08ML.md](bc-nhom08ML.md) | Báo cáo `baocaoML-v1` (thay `nhom08ML`) và chuẩn bị thi 28/12/2026 | Người dùng đã đọc hết, **chốt in** PDF 83 trang (24/12) | Chưa ai | In màu, một mặt; luyện vấn đáp theo `README.md` gốc (mục 15–17). Không rà thêm. |
-| [demo-web.md](demo-web.md) | Đưa demo Streamlit lên web | Đã lên web; giao diện mới đã kiểm trên máy | Chưa ai | Người dùng đẩy `app.py`, `demo_core.py`, `README.md` để web cập nhật. |
+| [bc-nhom08ML.md](bc-nhom08ML.md) | Báo cáo `baocaoML-v1` (thay `nhom08ML`) và chuẩn bị thi 28/12/2026 | Người dùng đã đọc hết, **chốt in** PDF 83 trang (24/12) | Chưa ai | In màu, một mặt; luyện vấn đáp theo `README.md` gốc (mục 4–7, 14–17; ví dụ tính tay ở mục 6.3 và 7). Không rà thêm. |
+| [demo-web.md](demo-web.md) | Đưa demo Streamlit lên web | Đã lên web; mã giao diện mới đã có trên GitHub | Chưa ai | Mở địa chỉ web, thử lại kịch bản ở `README.md` gốc mục 12.3. |
 | [vp-chuong2-3.md](da-xong/vp-chuong2-3.md) | Biên tập Chương 2–3 theo [bảng đề xuất](../ra_soat_20261223/de_xuat_van_phong_c2_c3.md) | Đóng, đã áp dụng 1A–4A và 5B, giữ tên Chương 3 | - | - |
 | [bo-b-22-cay.md](da-xong/bo-b-22-cay.md) | Thử bộ B 22 cây, lần chạy 10 | Đóng: giữ 18 cây | - | - |

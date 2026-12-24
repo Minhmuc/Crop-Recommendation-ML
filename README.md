@@ -20,7 +20,7 @@
 | Hiểu nhanh toàn bộ dự án trong 5 phút | 1, 8, 9 |
 | Hiểu dữ liệu và cách làm | 2 – 7 |
 | Cài đặt, chạy notebook, chạy demo | 11, 12 |
-| Nắm lý thuyết để vấn đáp | 14 |
+| Nắm lý thuyết và ví dụ tính tay để vấn đáp | 6, 7, 14 |
 | Chuẩn bị buổi bảo vệ | 15, 16, 17, 20 |
 | Tra cứu tệp kết quả | 10 |
 
@@ -59,7 +59,7 @@
 - **Cách đánh giá:** chia tập train/test 80/20, kiểm định chéo 5 fold trên tập train. Mỗi mô hình dùng **một cấu hình chung cho hai bộ**, chọn bằng F1 macro kiểm định chéo trung bình của A và B. Tập test không tham gia bước chọn.
 - **Tối ưu KNN:** chấm 162 cấu hình, chọn trong 72 cấu hình bỏ phiếu đồng đều và k > 1. Kết quả: **k = 15, Manhattan, MinMaxScaler, bỏ phiếu đồng đều, đủ 7 đặc trưng**.
 - **Kết quả trên tập test:** KNN đạt F1 macro **98,16% trên A** (đúng 432/440) và **80,67% trên B** (đúng 1.658/1.988).
-- **So với baseline:** trên B, KNN cao hơn Gaussian NB 3,59 điểm phần trăm, có ý nghĩa thống kê (McNemar, p < 0,001). Trên A, KNN thấp hơn 1,38 điểm, khác biệt không còn ý nghĩa sau hiệu chỉnh Bonferroni.
+- **So với baseline:** trên B, KNN cao hơn Gaussian NB 3,59 điểm phần trăm F1 macro; tỷ lệ đúng 83,40% so với 78,22%, khác biệt có ý nghĩa thống kê (McNemar, p < 0,001). Trên A, KNN thấp hơn 1,38 điểm, khác biệt không còn ý nghĩa sau hiệu chỉnh Bonferroni.
 - **Mô hình tốt nhất trên B:** Random Forest (89,33%). KNN là đối tượng nghiên cứu của đề tài và giải thích được dự đoán qua các mẫu láng giềng.
 - **Sản phẩm:** notebook `crop.ipynb`, báo cáo `baocaoML-v1.docx`, mô hình `knn_crop.joblib`, ứng dụng web Streamlit `app.py`.
 
@@ -135,19 +135,35 @@
 
 SHA-256 của hai tệp được ghi trong `config.json` và `data/README.md`.
 
-### 4.2. Kích thước và chất lượng
+### 4.2. Đọc một dòng dữ liệu
+
+Mỗi dòng là một lần ghi điều kiện đất, khí hậu kèm tên cây. Ví dụ một dòng rice của mỗi bộ, cùng khoảng giá trị trên tập train:
+
+| Cột | Ý nghĩa | Một dòng rice của A | Khoảng của A | Một dòng rice của B | Khoảng của B |
+|---|---|---|---|---|---|
+| `N` | Nitơ trong đất | 90 | 0–140 | 92,48 | 15–199,89 |
+| `P` | Phospho trong đất | 42 | 5–145 | 41,41 | 20,01–79,98 |
+| `K` | Kali trong đất | 43 | 5–205 | 52,45 | 15,02–199,96 |
+| `temperature` | Nhiệt độ (°C) | 20,88 | 8,83–43,68 | 26,72 | 15,14–37,99 |
+| `humidity` | Độ ẩm tương đối (%) | 82,00 | 14,26–99,98 | 86,64 | 30,01–95 |
+| `ph` | pH đất | 6,50 | 3,50–9,94 | 6,99 | 5,5–8 |
+| `rainfall` | Lượng mưa (mm) | 202,94 | 20,21–298,56 | 556,06 | 53,74–3.676 |
+
+**Dễ bị hỏi về đơn vị:** A ghi N, P, K là tỷ lệ và không nêu đơn vị. Tác giả B chỉ ghi kg/ha cho N. `humidity` là độ ẩm tương đối, nguồn không nói là độ ẩm đất.
+
+### 4.3. Kích thước và chất lượng
 
 | Bộ | Mẫu trong tệp gốc | Mẫu sử dụng | Số lớp | Ô thiếu | Dòng không hợp lệ | Dòng trùng | Mẫu mỗi lớp | Train / Test |
 |---|---|---|---|---|---|---|---|---|
 | A | 2.200 (22 cây) | 2.200 | 22 | 0 | 0 | 0 | 100 | 1.760 / 440 |
 | B | 21.960 (39 cây) | 9.940 | 18 | 0 | 0 | 0 | 200–1.200 | 7.952 / 1.988 |
 
-"Dòng không hợp lệ" gồm: giá trị không hữu hạn, N/P/K/rainfall âm, humidity ngoài [0, 100], ph ngoài [0, 14].
+"Dòng không hợp lệ" gồm: giá trị không hữu hạn, N/P/K/rainfall âm, humidity ngoài [0, 100], ph ngoài [0, 14]. Notebook còn tìm các dòng sao chép có chỉnh số: A không có dòng nào; B chỉ ghi 2 chữ số thập phân nên phép kiểm tra này không áp dụng.
 
 - **A** cân bằng: 80 mẫu train và 20 mẫu test mỗi lớp.
 - **B** lệch: coconut và banana 1.200, mango 1.140, maize 960, papaya 840, pigeonpeas 680, coffee 600, cotton 520, rice 440, chickpea 320, năm lớp 280 (blackgram, grapes, mungbean, pomegranate, watermelon), muskmelon 240, kidneybeans và mothbeans 200.
 
-### 4.3. Vì sao bộ B giữ 18 cây?
+### 4.4. Vì sao bộ B giữ 18 cây?
 
 Tệp gốc của B có 39 cây và 11 cột đầu vào. Nhóm giữ **7 chỉ số giống A** và **18 cây có mặt trong cả hai bộ**, để hai thực nghiệm có cùng đầu vào và cùng nhóm cây trồng. Tiêu chí chỉ dựa vào tên cột và tên cây, áp dụng trước khi huấn luyện.
 
@@ -155,18 +171,27 @@ Tệp gốc của B có 39 cây và 11 cột đầu vào. Nhóm giữ **7 chỉ 
 - 4 cột của B không đưa vào mô hình: loại đất, mùa vụ, huyện, vùng. Cột huyện chỉ dùng cho phép kiểm tra theo huyện (mục 8.7).
 - Hai bộ huấn luyện và chấm riêng nên **không cần bằng số lớp**.
 
-### 4.4. Vì sao không gộp hai bộ?
+### 4.5. Vì sao không gộp hai bộ?
 
-Hai bộ không có mẫu nào trùng nhau, nhưng mô tả điều kiện khác nhau dưới cùng một tên cây. Trung vị lượng mưa của rice trên tập train là 233,4 mm ở A và 643,9 mm ở B. Lượng mưa của B ghi theo mùa vụ, còn A không nêu kỳ tích lũy. Gộp lại sẽ trộn hai cách ghi số liệu. Vì vậy mỗi bộ có một mô hình riêng.
+Hai bộ không có mẫu nào trùng nhau và mô tả điều kiện khác nhau dưới cùng một tên cây. Trung vị lượng mưa của rice trên tập train là 233,4 mm ở A và 643,9 mm ở B. Lượng mưa của B ghi theo mùa vụ, còn A không nêu kỳ tích lũy. Gộp lại sẽ trộn hai cách ghi số liệu, nên mỗi bộ có một mô hình riêng.
 
-### 4.5. Nhận xét khảo sát quan trọng
+### 4.6. Nhận xét khảo sát quan trọng
 
 - **B khó hơn A vì các lớp chồng lấn.** Hai lớp gọi là giao nhau khi khoảng min–max của chúng có phần chung ở cả 7 đặc trưng, tính trên toàn bộ mẫu. B có 22/153 cặp như vậy (14,38%), A chỉ có 4/231 cặp (1,73%).
 - **Ba nhóm khó của B:** banana–coconut–papaya; blackgram–mungbean–chickpea–pigeonpeas; muskmelon–watermelon.
 - **K cao là đặc điểm thật.** Trên A, IQR gắn cờ 160 giá trị K (9,09% tập train), đều thuộc apple và grapes. Nhóm giữ lại vì chính các giá trị này giúp tách hai lớp.
 - **Tương quan cao nhất:** P–K trên A (0,736), N–K trên B (0,788).
-- **Thang đo rất khác nhau.** Trên B, pH nằm trong 5,5–8,0 còn lượng mưa trải tới 3.676 mm, nên KNN cần chuẩn hóa.
+- **Thang đo rất khác nhau.** Trên B, pH nằm trong 5,5–8,0 còn lượng mưa trải tới 3.676 mm, nên KNN cần chuẩn hóa. Trên A, tác động nhỏ hơn nhiều (mục 7.2).
 - **Cấu trúc của B:** 9.940 mẫu thuộc 242 tổ hợp cây–huyện–mùa vụ. Khi chia ngẫu nhiên, mọi mẫu test đều có mẫu cùng tổ hợp trong tập train.
+
+**Ví dụ một cặp giao nhau: rice và jute trên A.** Đây là cặp KNN nhầm nhiều nhất trên A. Khoảng min–max tính trên toàn bộ 100 mẫu mỗi lớp:
+
+| | N | P | K | Nhiệt độ | Độ ẩm | pH | Lượng mưa |
+|---|---|---|---|---|---|---|---|
+| rice | 60–99 | 35–60 | 35–45 | 20,0–26,9 | 80,1–85,0 | 5,0–7,9 | **182,6–298,6** |
+| jute | 60–100 | 35–60 | 35–45 | 23,1–27,0 | 70,9–89,9 | 6,0–7,5 | **150,2–199,8** |
+
+Ba cột N, P, K gần như trùng khít, nên không giúp phân biệt. Lượng mưa tách tốt nhất: chỉ chung đoạn 182,6–199,8 mm. Mẫu rơi vào đoạn này hoặc ở sát hai đầu là mẫu khó.
 
 ---
 
@@ -222,6 +247,17 @@ Hai bộ không có mẫu nào trùng nhau, nhưng mô tả điều kiện khác
 3. Trên tập train, `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` tạo 5 fold dùng chung cho mọi mô hình.
 4. Notebook tự kiểm tra: tập train và tập test không chung nhóm, mọi fold đủ lớp.
 
+**Ví dụ phân tầng.** Mỗi lớp được chia riêng theo tỷ lệ 80/20, rồi phần train chia tiếp thành 5 phần gần bằng nhau:
+
+| Lớp | Tổng | Tập train | Tập test |
+|---|---|---|---|
+| Mỗi lớp của A | 100 | 80 (mỗi phần khoảng 16 mẫu, thực tế 14–18) | 20 |
+| coconut của B | 1.200 | 960 | 240 |
+| rice của B | 440 | 352 | 88 |
+| kidneybeans của B | 200 | 160 | 40 |
+
+Với A, phần kiểm định của một fold có 1.760 / 5 = 352 mẫu, đủ 22 lớp; bốn phần còn lại có 1.408 mẫu.
+
 Kích thước mỗi fold: A có 1.408 mẫu train / 352 mẫu kiểm định; B có 6.361–6.362 / 1.590–1.591.
 
 **Lưu ý trung thực:** trên hai bộ này mỗi nhóm chỉ có một dòng, nên chia theo nhóm tương đương chia phân tầng theo dòng. Bước này là **biện pháp phòng ngừa** khi dữ liệu có bản ghi lặp (báo cáo mục 2.2.4).
@@ -243,12 +279,53 @@ Kích thước mỗi fold: A có 1.408 mẫu train / 352 mẫu kiểm định; B
 | 11 | 88,00 | 2,79 | |
 | **15** | **88,02** | **2,22** | **Được chọn** |
 
+**Tính tay cho KNN được chọn.** F1 macro trên phần kiểm định của năm fold ở B là 76,34; 81,40; 79,55; 75,76; 79,59.
+
+1. Trung bình của B: (76,34 + 81,40 + 79,55 + 75,76 + 79,59) / 5 = **78,53**.
+2. Độ lệch chuẩn: năm hiệu với trung bình là −2,19; 2,87; 1,02; −2,77; 1,06. Bình phương, lấy trung bình được 4,57, căn bậc hai là **2,14**.
+3. Điểm chung hai bộ: (97,50 + 78,53) / 2 ≈ **88,02**.
+4. Chênh lệch train–kiểm định: A là 97,90 − 97,50 = 0,40; B là 82,58 − 78,53 = 4,05; trung bình ≈ **2,22**.
+
+(Phép tính dùng số đã làm tròn nên có thể lệch 0,01.)
+
+**Hiểu đúng bước 2.** Ba cấu hình k = 5, 11, 15 có điểm kiểm định gần ngang nhau. Chênh lệch ở k = 15 nhỏ hơn chủ yếu do phiếu tự bầu chiếm tỷ trọng ít hơn (1/15 so với 1/5). Trên B, khi bỏ phiếu tự bầu, F1 train của k = 5 là 77,78% và của k = 15 là 78,43%, đều sát điểm kiểm định. Vì vậy bước 2 thực chất ưu tiên k lớn hơn trong nhóm ngang điểm, để kết quả dựa vào nhiều láng giềng hơn. Đây không phải bằng chứng k = 15 dự đoán tốt hơn k = 5.
+
 Tự kiểm tra quy tắc này bằng đoạn mã [S10](#s10-tự-áp-dụng-quy-tắc-chọn-k--15-không-huấn-luyện), không cần huấn luyện.
 
-### 6.4. Chống rò rỉ và chống "nhìn test"
+### 6.4. Huấn luyện diễn ra thế nào?
+
+Với **mỗi cấu hình**, `GridSearchCV` lặp 5 lần, mỗi lần giữ một phần làm phần kiểm định:
+
+1. Học bộ chuẩn hóa **chỉ trên phần train của fold**. MinMaxScaler học min, max; StandardScaler học trung bình, độ lệch chuẩn. Hai mô hình cây không có bước này.
+2. Biến đổi phần train, rồi cho mô hình học (`fit`).
+3. Dùng đúng các giá trị đã học ở bước 1 để biến đổi phần kiểm định, dự đoán và chấm F1 macro.
+
+Sau 5 lần: lấy trung bình, ghi vào bảng điểm. Chấm xong cả lưới trên A và B thì chọn cấu hình chung, rồi `fit` lại **một lần trên toàn bộ tập train** để có mô hình cuối. Tập test chỉ dùng sau bước này.
+
+**Số lần huấn luyện khi tìm cấu hình** = số cấu hình × 5 fold × 2 bộ:
+
+| Mô hình | Phép tính | Số lần `fit` |
+|---|---|---|
+| KNN | 162 × 5 × 2 | 1.620 |
+| Gaussian NB | 3 × 5 × 2 | 30 |
+| Decision Tree | 6 × 5 × 2 | 60 |
+| Random Forest | 4 × 5 × 2 | 40 (mỗi lần 200 cây) |
+
+**Mô hình học được gì sau `fit`?**
+
+| Mô hình | Thứ được lưu lại |
+|---|---|
+| KNN | Min, max của 7 cột; toàn bộ mẫu train đã chuẩn hóa, xếp vào KD-Tree. KNN không có trọng số để học |
+| Gaussian NB | Với mỗi lớp: tỷ lệ lớp, 7 trung bình, 7 phương sai. Bộ A có 22 × 7 = 154 trung bình và 154 phương sai |
+| Decision Tree | Các câu hỏi dạng "đặc trưng ≤ ngưỡng?". Cây của A có 28 lá, của B có 139 lá, cùng sâu 10 |
+| Random Forest | 200 cây. Độ sâu trung bình 15,1 trên A và 25,9 trên B |
+
+**Tham số và siêu tham số:** trung bình của Gaussian NB, ngưỡng của cây là **tham số**, học từ dữ liệu. k, độ sâu cây, số cây là **siêu tham số**, chọn bằng kiểm định chéo.
+
+### 6.5. Chống rò rỉ và chống "nhìn test"
 
 - Bộ chuẩn hóa và bộ chọn đặc trưng nằm **trong `Pipeline`**, chỉ học từ phần train của từng fold.
-- Khảo sát dữ liệu chỉ làm trên tập train.
+- Khảo sát dữ liệu chỉ làm trên tập train. Riêng thống kê cặp giao nhau và khoảng giá trị rice–jute ở mục 4.6 tính trên toàn bộ mẫu để mô tả dữ liệu, không dùng để chọn cấu hình.
 - `guard_training` **chặn huấn luyện lại** khi đã có `comparison.csv` hoặc `test_predictions.csv`.
 - `selection.json` được ghi **trước** khi đánh giá test.
 - **Giới hạn cần nói thật:** các mẫu của A và B đã được xem trong quá trình phát triển, nên tập test không phải dữ liệu hoàn toàn mới. Ngưỡng 0,1 điểm cũng được đặt khi đã biết điểm của lưới (báo cáo mục 3.6.2).
@@ -256,6 +333,8 @@ Tự kiểm tra quy tắc này bằng đoạn mã [S10](#s10-tự-áp-dụng-quy
 ---
 
 ## 7. Các mô hình và lưới tham số
+
+### 7.1. Lưới tham số
 
 | Mô hình | Vai trò | Lưới tham số | Số cấu hình | Được chọn |
 |---|---|---|---|---|
@@ -267,6 +346,177 @@ Tự kiểm tra quy tắc này bằng đoạn mã [S10](#s10-tự-áp-dụng-quy
 - KNN tìm láng giềng bằng **KD-Tree**, cố định cho mọi cấu hình.
 - Cấu hình KNN **ban đầu** (Ban đầu-7): StandardScaler, k = 5, Euclidean, uniform, đủ 7 đặc trưng.
 - Trong tệp kết quả, `KNN_final` là biến thể KNN cuối. Vì biến thể được chọn là `tuned_7`, `KNN_final` **trùng hoàn toàn** với `KNN`; báo cáo và demo chỉ gọi là KNN.
+
+Các ví dụ dưới đây dùng chung **mẫu ví dụ của demo và notebook**: N = 85, P = 40, K = 40, 26 °C, độ ẩm 80%, pH 6,5, lượng mưa 200 mm. Mẫu này do nhóm đặt ra nên **không có nhãn thật**.
+
+### 7.2. KNN: nguyên lý và ví dụ tính tay
+
+**Ý tưởng:** mẫu có điều kiện giống nhau thường hợp cùng loại cây. Lúc `fit`, KNN lưu dữ liệu train. Khi có mẫu mới: chuẩn hóa → tính khoảng cách tới các mẫu train → lấy 15 mẫu gần nhất → mỗi mẫu bầu một phiếu cho cây của nó → cây nhiều phiếu nhất thắng.
+
+**Bước 1. Chuẩn hóa MinMax:** x′ = (x − min) / (max − min), với min, max lấy từ tập train. Ví dụ N trên A: (85 − 0) / (140 − 0) = 0,6071. Lượng mưa: (200 − 20,21) / (298,56 − 20,21) = 0,6459.
+
+**Bước 2. Khoảng cách Manhattan:** cộng trị tuyệt đối các hiệu của 7 chỉ số, d = Σ|x′ⱼ − z′ⱼ|. So mẫu mới với hai mẫu train của A, một jute và một rice, đều là mẫu gần nhất của lớp mình:
+
+| Chỉ số | Mẫu mới | x′ | jute gần nhất | Hiệu | rice gần nhất | Hiệu |
+|---|---|---|---|---|---|---|
+| N | 85 | 0,6071 | 90 | 0,0357 | 85 | 0,0000 |
+| P | 40 | 0,2500 | 40 | 0,0000 | 37 | 0,0214 |
+| K | 40 | 0,1750 | 39 | 0,0050 | 39 | 0,0050 |
+| Nhiệt độ | 26 | 0,4928 | 25,73 | 0,0078 | 24,53 | 0,0422 |
+| Độ ẩm | 80 | 0,7669 | 81,86 | 0,0217 | 82,74 | 0,0319 |
+| pH | 6,5 | 0,4658 | 6,63 | 0,0197 | 6,36 | 0,0211 |
+| Lượng mưa | 200 | 0,6459 | 191,97 | 0,0289 | 224,68 | 0,0887 |
+| **Khoảng cách** | | | | **0,1188** | | **0,2104** |
+
+Mẫu jute gần hơn. Cũng cặp này, khoảng cách Euclidean đến mẫu jute là căn bậc hai của tổng bình phương các hiệu, bằng 0,0553.
+
+**Bước 3. Xếp 15 láng giềng và đếm phiếu** (J = jute, R = rice, từ gần đến xa):
+
+```text
+J 0,119 | J 0,170 | J 0,171 | J 0,172 | J 0,182 | J 0,201 | J 0,204 | J 0,207
+R 0,210 | J 0,215 | R 0,219 | R 0,222 | J 0,231 | J 0,239 | R 0,242
+```
+
+jute 11/15 = 73,33%, rice 4/15 = 26,67%. Mô hình A gợi ý **jute (Đay)**, đúng như demo hiện.
+
+**Đổi k thì phiếu đổi thế nào?** Cùng mẫu này:
+
+| k | 1 | 3 | 5 | 11 | 15 | 31 |
+|---|---|---|---|---|---|---|
+| Trên A | jute 1 | jute 3 | jute 5 | jute 9, rice 2 | **jute 11, rice 4** | jute 20, rice 11 |
+| Trên B | rice 1 | maize 2, rice 1 | maize 3, rice 2 | rice 7, maize 4 | **maize 8, rice 7** | rice 21, maize 10 |
+
+Trên A kết quả ổn định. Trên B nhãn đổi qua lại vì mẫu nằm ở vùng giáp ranh maize và rice; 8/15 so với 7/15 phải đọc là **gần ngang nhau**.
+
+**Vì sao phải chuẩn hóa? Nhìn ngay trên mẫu này ở B.** So với mẫu rice gần nhất, chênh lệch gốc của K là 2,94 và của lượng mưa là 168,61:
+
+| | Tổng 7 hiệu | Riêng lượng mưa | Tỷ trọng | 15 phiếu |
+|---|---|---|---|---|
+| Thang gốc | 175,07 | 168,61 | 96,31% | maize 15 |
+| Sau MinMax | 0,1953 | 0,0465 | 23,83% | maize 8, rice 7 |
+
+Ở thang gốc, KNN gần như chỉ so lượng mưa. Sau chuẩn hóa, cả 7 chỉ số cùng có tiếng nói.
+
+Lợi ích này rõ trên B. Trên A, MinMaxScaler chỉ hơn thang gốc 0,06 điểm (97,50% so với 97,44%), vì lượng mưa của A chỉ chiếm khoảng 28% khoảng cách ở thang gốc, còn ở B là khoảng 75%.
+
+**Lý do chọn từng siêu tham số.** Mỗi bảng chỉ đổi một thứ, phần còn lại giữ như cấu hình được chọn (F1 macro kiểm định chéo, %):
+
+| Đổi thang đo | A | B | Trung bình |
+|---|---|---|---|
+| Giữ thang gốc | 97,44 | 71,70 | 84,57 |
+| StandardScaler | 96,42 | 77,13 | 86,78 |
+| **MinMaxScaler** | 97,50 | 78,53 | **88,02** |
+
+| Đổi khoảng cách | A | B | Trung bình |
+|---|---|---|---|
+| Minkowski p = 3 | 95,94 | 72,94 | 84,44 |
+| Euclidean | 96,62 | 74,81 | 85,72 |
+| **Manhattan** | 97,50 | 78,53 | **88,02** |
+
+| Đổi k (trích 6 trong 9 giá trị) | A | B | Trung bình | Chênh train–kiểm định |
+|---|---|---|---|---|
+| 1 | 97,80 | 76,04 | 86,92 | 13,08 |
+| 5 | 98,06 | 78,00 | 88,03 | 4,31 |
+| 11 | 97,67 | 78,33 | 88,00 | 2,79 |
+| **15** | 97,50 | 78,53 | **88,02** | **2,22** |
+| 21 | 96,99 | 77,86 | 87,43 | 2,09 |
+| 31 | 96,53 | 76,70 | 86,61 | 1,80 |
+
+- **Vì sao Manhattan hợp hơn?** Euclidean bình phương từng hiệu, nên một chỉ số lệch nhiều chi phối cả khoảng cách; p = 3 còn mạnh hơn. Manhattan cộng thẳng. Đây là giải thích theo cơ chế; căn cứ chọn là điểm kiểm định chéo.
+- **Vì sao k = 15?** k = 5, 11, 15 có điểm gần bằng nhau, k = 15 có chênh lệch train–kiểm định nhỏ nhất (mục 6.3). Từ k = 21, điểm bắt đầu giảm rõ.
+- **uniform hay distance?** uniform cho mỗi láng giềng một phiếu; distance cho trọng số 1/khoảng cách. Nhóm loại distance vì điểm train luôn 100% (mục 9).
+- **Ưu điểm:** dễ giải thích, không cần học trọng số, thêm mẫu là dùng được. **Nhược điểm:** phải giữ toàn bộ mẫu train, nhạy với thang đo, coi 7 chỉ số quan trọng như nhau.
+
+### 7.3. Gaussian Naive Bayes
+
+**Nguyên lý:** với mỗi cây, học trung bình μ và phương sai σ² của từng chỉ số. Khi dự đoán, tính xem mẫu mới "khớp" với phân bố chuẩn của cây nào nhất. Mô hình giả định 7 chỉ số độc lập với nhau khi đã biết cây, nên các mức khớp được nhân lại; lấy logarit thì thành phép cộng:
+
+```text
+điểm(cây) = ln P(cây) + Σ ln N(xⱼ; μⱼ, σⱼ²)
+ln N(x; μ, σ²) = −½ · [ ln(2πσ²) + (x − μ)²/σ² ]
+```
+
+**Ví dụ trên A.** Mỗi cây có 80/1.760 mẫu train nên ln P(cây) = ln(1/22) = −3,091. Xét lượng mưa 200 mm:
+
+| | μ | σ | (x − μ)/σ | ln N |
+|---|---|---|---|---|
+| jute | 175,81 | 15,06 | 1,61 | −4,921 |
+| rice | 237,18 | 34,67 | −1,07 | −5,040 |
+
+Cộng đủ 7 chỉ số và ln P: jute **−21,48**, rice **−22,40**; cây đứng thứ ba là coffee, −34,77. jute cao hơn nên Gaussian NB cũng chọn jute. Đổi ra xác suất: chênh 0,92 tức jute có khả năng gấp e^0,92 ≈ 2,5 lần rice, khoảng 72% so với 28%.
+
+(Ví dụ tính ở thang gốc cho dễ theo dõi. StandardScaler cộng cùng một hằng số vào điểm của mọi cây nên thứ hạng giữ nguyên.)
+
+- **Siêu tham số:** `var_smoothing` cộng một lượng rất nhỏ vào phương sai để phép chia ổn định. Ba giá trị đã thử cho điểm bằng nhau, notebook lấy giá trị đầu tiên, 1e-11.
+- **Ưu điểm:** học rất nhanh, ít tham số, hợp làm mốc so sánh. **Nhược điểm:** kém khi chỉ số trong lớp lệch khỏi phân bố chuẩn, như lượng mưa của B.
+
+### 7.4. Decision Tree
+
+**Nguyên lý:** cây đặt lần lượt các câu hỏi "chỉ số ≤ ngưỡng?". Ở mỗi nút, thuật toán thử các ngưỡng và chọn phép chia làm **độ hỗn tạp Gini** giảm nhiều nhất. Gini = 1 − Σp², bằng 0 khi nút chỉ còn một loại cây.
+
+**Ví dụ phép chia đầu tiên của cây trên A:** lượng mưa ≤ 30,18 mm?
+
+1. Nút gốc có 22 lớp bằng nhau: Gini = 1 − 22 × (1/22)² = **0,9545**.
+2. Nhánh "đúng" có 80 mẫu, toàn muskmelon: Gini = 0.
+3. Nhánh "sai" có 1.680 mẫu của 21 lớp bằng nhau: Gini = 1 − 1/21 = 0,9524.
+4. Gini sau khi chia: (80 × 0 + 1.680 × 0,9524) / 1.760 = **0,9091**, giảm 0,0455.
+
+Đây là mức thấp nhất đạt được ở nút gốc. Vài phép chia khác cũng cho 0,9091, ví dụ K ≤ 65 hay P ≤ 107,5; thuật toán lấy một trong số đó.
+
+Mẫu ví dụ đi hết 10 câu hỏi. Câu cuối là "lượng mưa ≤ 199,962 mm?", mẫu có 200 mm nên rẽ sang nhánh chỉ gồm rice. Vì vậy cây dự đoán **rice**, khác KNN.
+
+- **Siêu tham số:** `max_depth` giới hạn số câu hỏi liên tiếp, `min_samples_leaf` là số mẫu tối thiểu ở lá. Độ sâu 5 quá nông: F1 kiểm định trên A chỉ 31,22%. Không giới hạn độ sâu thì trên B thấp hơn độ sâu 10 (83,89% so với 85,93%).
+- **Ưu điểm:** đọc được luật, không cần chuẩn hóa. **Nhược điểm:** dễ quá khớp, thay đổi nhỏ ở dữ liệu có thể đổi cả nhánh.
+
+### 7.5. Random Forest
+
+**Nguyên lý:** trồng 200 cây khác nhau rồi lấy trung bình xác suất. Các cây khác nhau nhờ hai nguồn ngẫu nhiên:
+
+1. **Bootstrap:** mỗi cây học trên một mẫu rút có hoàn lại, cùng cỡ với tập train. Mỗi lần rút chứa khoảng 63% số mẫu khác nhau.
+2. **Chọn đặc trưng ngẫu nhiên:** mỗi nút chỉ xét √7, làm tròn xuống còn 2 đặc trưng.
+
+Từng cây có thể sai ở chỗ khác nhau; lấy trung bình làm các sai lệch bù trừ cho nhau.
+
+**Ví dụ trên A:** với mẫu ví dụ, 101 cây chọn rice và 99 cây chọn jute; xác suất trung bình là rice 50,5%, jute 49,5%. Rừng chọn rice nhưng gần như ngang nhau.
+
+- **Siêu tham số:** 200 cây cố định; không giới hạn độ sâu và tối thiểu 1 mẫu/lá có điểm trung bình cao nhất (93,38%).
+- **Ưu điểm:** điểm cao nhất trên B. **Nhược điểm:** khó giải thích từng dự đoán, tệp nặng, ghi nhớ phần train (F1 train 100%).
+
+### 7.6. Một mẫu, bốn mô hình
+
+| Mô hình | Trên A | Căn cứ |
+|---|---|---|
+| KNN | jute | 11/15 láng giềng là jute |
+| Gaussian NB | jute | Điểm −21,48 so với −22,40 |
+| Decision Tree | rice | Lượng mưa 200 mm > 199,962 mm |
+| Random Forest | rice | 50,5% so với 49,5% |
+
+**Vì sao khác nhau?** Lượng mưa cao nhất của jute trong toàn bộ A là 199,8 mm, nên mẫu 200 mm nằm ngay ngoài mép jute. Xét riêng hai cây này thì phía đó chỉ còn rice.
+
+- **Hai mô hình cây** đặt ngưỡng trên từng chỉ số, nên tận dụng được mốc này.
+- **KNN** chỉ đo độ gần. Trong tập train của A, đoạn 180–200 mm có 36 mẫu jute và 17 mẫu rice, đoạn 200–220 mm có 9 mẫu rice và không có jute. Mẫu 200 mm ở sát đám jute dày hơn, sáu chỉ số còn lại của hai cây lại gần giống nhau, nên phần lớn láng giềng là jute.
+
+Kết quả của hai mô hình cây ở đây cũng mong manh: mẫu chỉ vượt ngưỡng 0,04 mm, giảm lượng mưa còn 199,9 mm thì cả hai chuyển sang jute.
+
+Trong 3 lỗi **rice → jute** trên tập test, một mẫu có đúng tình huống này: lượng mưa 200,83 mm, nhãn thật rice, KNN đoán jute, còn Decision Tree và Random Forest đoán đúng. Hai mẫu kia có lượng mưa 192,32 và 186,75 mm, nằm trong đoạn chung của hai cây.
+
+> **Nếu giảng viên hỏi "vậy đáp án nào đúng?":** mẫu do nhóm đặt ra nên không có nhãn thật để chấm. Kết luận về chất lượng phải dựa vào tập test, nơi KNN đúng 432/440 và Random Forest đúng 437/440.
+
+<details>
+<summary><b>Tự kiểm lại ví dụ KNN bằng mã</b> (chạy sau đoạn <a href="#s0-khởi-tạo-chạy-đầu-tiên">S0</a>, đặt <code>BO = "a"</code>)</summary>
+
+```python
+mau = pd.Series({"N": 85, "P": 40, "K": 40, "temperature": 26, "humidity": 80, "ph": 6.5, "rainfall": 200}, dtype=float)
+lo, hi = X_train.min(), X_train.max()
+hieu = ((X_train - mau) / (hi - lo)).abs()          # hiệu của từng chỉ số sau MinMax
+d = hieu.sum(axis=1).sort_values(kind="stable")      # khoảng cách Manhattan
+gan = d.index[:15]                                   # đổi 15 thành k khác để xem phiếu đổi
+print(pd.DataFrame({"khoang_cach": d[:15].round(4), "cay": y_train[gan]}))
+print(y_train[gan].value_counts())
+print(hieu.loc[gan[0]].round(4))                     # hiệu của láng giềng gần nhất
+```
+
+</details>
 
 ---
 
@@ -581,32 +831,38 @@ Nếu bước 4 ra **sai** (trên B khoảng 1/6 số mẫu): dùng luôn để 
 
 ## 14. Kiến thức nền cần nắm
 
-Mỗi mục là "đủ để trả lời vấn đáp"; chi tiết hơn ở Chương 1–2 của báo cáo.
+Nguyên lý và ví dụ của **KNN, Gaussian NB, Decision Tree, Random Forest** ở [mục 7](#7-các-mô-hình-và-lưới-tham-số); cách huấn luyện ở mục 6.4. Mục này gồm các khái niệm dùng chung. Chi tiết hơn ở Chương 1–2 của báo cáo.
 
-**KNN (K-Nearest Neighbors).** Lúc `fit`, KNN chỉ lưu và sắp xếp dữ liệu train. Khi dự đoán: tính khoảng cách từ mẫu mới tới các mẫu train → lấy k mẫu gần nhất → bỏ phiếu. Điểm của lớp c = số phiếu của c / tổng số phiếu.
-- **k nhỏ** nhạy với nhiễu, dễ quá khớp. **k lớn** làm ranh giới lớp mờ đi, dễ dưới khớp. Trên B, k = 1 chênh 23,96 điểm giữa train và kiểm định, k = 31 chỉ còn 3,45 điểm nhưng điểm kiểm định giảm còn 76,70%.
-- **uniform**: mỗi láng giềng 1 phiếu. **distance**: trọng số 1/khoảng cách, láng giềng gần nặng hơn.
-- **Khoảng cách Minkowski** bậc p: d(x, z) = (Σ|xⱼ − zⱼ|ᵖ)^(1/p). p = 1 là **Manhattan** (tổng chênh lệch tuyệt đối), p = 2 là **Euclidean**.
-- **Độ phức tạp:** brute tốn O(n·d) cho mỗi mẫu. KD-Tree chia không gian thành cây nhị phân để bỏ qua vùng xa, hiệu quả khi số chiều thấp như 7.
+**k nhỏ và k lớn.** k nhỏ nhạy với nhiễu, dễ quá khớp. k lớn làm ranh giới lớp mờ đi, dễ dưới khớp. Trên B, k = 1 chênh 23,96 điểm giữa train và kiểm định, k = 31 chỉ còn 3,45 điểm nhưng điểm kiểm định giảm còn 76,70%.
 
-**Phiếu tự bầu.** Khi chấm lại phần train, mỗi mẫu cách chính nó 0 đơn vị nên luôn là láng giềng gần nhất và tự bầu cho mình. Với k = 1 hoặc trọng số theo khoảng cách, điểm train luôn 100%. Với bỏ phiếu đồng đều, phiếu này chiếm 1/k.
+**Khoảng cách Minkowski** bậc p: d(x, z) = (Σ|xⱼ − zⱼ|ᵖ)^(1/p). p = 1 là **Manhattan**, p = 2 là **Euclidean**. Ví dụ hai hiệu 0,3 và 0,4: Manhattan = 0,7; Euclidean = √(0,09 + 0,16) = 0,5.
+
+**Chi phí tìm láng giềng.** Brute tính khoảng cách tới mọi mẫu, tốn O(n·d) cho mỗi lần dự đoán. KD-Tree chia không gian thành cây nhị phân để bỏ qua vùng xa, hiệu quả khi số chiều thấp như 7.
+
+**Phiếu tự bầu.** Khi chấm lại phần train, mỗi mẫu cách chính nó 0 đơn vị nên luôn là láng giềng gần nhất và tự bầu cho mình. Với k = 1 hoặc trọng số theo khoảng cách, điểm train luôn 100% (trừ khi có mẫu trùng đầu vào khác nhãn). Với bỏ phiếu đồng đều, phiếu này chiếm 1/k. Ví dụ minh họa với k = 15: một mẫu có 14 láng giềng khác, 7 cùng lớp và 7 thuộc một lớp khác. Tính cả phiếu của mình thì thắng 8–7; bỏ đi thì hòa 7–7.
 
 **Chuẩn hóa thang đo.** KNN cộng chênh lệch của các đặc trưng, nên đặc trưng có số lớn lấn át đặc trưng số nhỏ. Trên tập train B ở thang gốc, riêng lượng mưa chiếm khoảng 75% khoảng cách Manhattan.
-- **StandardScaler (z-score):** (x − μ)/σ → mọi cột có trung bình 0, độ lệch chuẩn 1.
 - **MinMaxScaler:** (x − min)/(max − min) → về [0, 1].
-- Điểm kiểm định cao nhất trên B: MinMaxScaler 78,53%, StandardScaler 77,13%, thang gốc 72,57%.
+- **StandardScaler (z-score):** (x − μ)/σ → mọi cột có trung bình 0, độ lệch chuẩn 1.
+- Ví dụ pH 6,5 trên B: MinMax cho (6,5 − 5,5)/(8 − 5,5) = 0,4.
+- Điểm kiểm định cao nhất trên B trong 72 cấu hình được xét: MinMaxScaler 78,53% (k = 15), StandardScaler 77,13% (k = 15), thang gốc 72,57% (k = 5). Bảng ở mục 7.2 giữ k = 15 nên thang gốc là 71,70%.
+- Mẫu mới nằm ngoài khoảng train sẽ cho giá trị ngoài [0, 1]; demo vẫn dự đoán và hiện cảnh báo.
 
-**Gaussian Naive Bayes.** Dùng định lý Bayes, giả định các đặc trưng độc lập có điều kiện theo lớp; mỗi đặc trưng trong mỗi lớp là một phân bố chuẩn. `var_smoothing` cộng một lượng nhỏ vào phương sai để phép tính ổn định.
-
-**Decision Tree / Random Forest.** Cây chia dữ liệu theo ngưỡng để giảm độ hỗn tạp Gini = 1 − Σp_c². Cây sâu dễ quá khớp. Random Forest gồm 200 cây, mỗi cây học trên mẫu bootstrap và tập con đặc trưng ngẫu nhiên, rồi lấy trung bình xác suất → ổn định hơn một cây.
-
-**Kiểm định chéo 5 fold.** Chia tập train thành 5 phần; lần lượt học trên 4, kiểm định trên 1; báo cáo trung bình ± SD. Dùng để **chọn cấu hình**. Phân tầng giữ tỷ lệ các lớp ở mỗi fold gần với toàn tập.
+**Kiểm định chéo 5 fold.** Chia tập train thành 5 phần; lần lượt học trên 4, kiểm định trên 1; báo cáo trung bình ± SD. Dùng để **chọn cấu hình**. Phân tầng giữ tỷ lệ các lớp ở mỗi fold gần với toàn tập. Ví dụ tính tay ở mục 6.3.
 
 **Rò rỉ dữ liệu.** Thông tin của phần kiểm định hoặc tập test lọt vào bước học, làm điểm bị thổi phồng. Ví dụ: tính min/max trên toàn bộ dữ liệu trước khi chia. Phòng tránh bằng Pipeline và khảo sát chỉ trên tập train.
 
-**Chỉ số.** Accuracy = số đúng / tổng. Với lớp c: precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN). **F1 macro** = trung bình F1 các lớp. Ví dụ banana trên B: recall 97,5% (tìm được gần hết) nhưng precision 74,1% (nhiều mẫu coconut, papaya bị gán nhầm vào).
+**Chỉ số.** Accuracy = số đúng / tổng. Với lớp c: precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN). **F1 macro** = trung bình F1 các lớp. Tính tay cho KNN trên tập test:
 
-**Kiểm định McNemar.** So hai mô hình trên cùng tập test, chỉ nhìn các mẫu mà một mô hình đúng và mô hình kia sai. Nếu hai số này lệch nhau nhiều thì khác biệt khó do ngẫu nhiên. **Hiệu chỉnh Bonferroni:** làm nhiều phép so sánh thì phải siết ngưỡng, tương đương nhân p với số phép.
+| Lớp | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| rice (A) | 17 | 0 | 3 | 17/17 = 100% | 17/20 = 85,0% | 34/37 = 91,89% |
+| jute (A) | 20 | 3 | 0 | 20/23 = 87,0% | 20/20 = 100% | 40/43 = 93,02% |
+| banana (B) | 234 | 82 | 6 | 234/316 = 74,1% | 234/240 = 97,5% | 468/556 = 84,17% |
+
+Đọc dòng banana: tìm được gần hết banana thật (recall cao), nhưng nhiều mẫu coconut và papaya bị gán nhầm thành banana (precision thấp). Ba mẫu rice bị nhầm chính là ba FP của jute.
+
+**Kiểm định McNemar.** So **tỷ lệ đúng** (accuracy) của hai mô hình trên cùng tập test, không so F1 macro; chỉ nhìn các mẫu mà một mô hình đúng và mô hình kia sai. Ví dụ KNN và Gaussian NB trên A: có 6 mẫu như vậy, cả 6 đều do Gaussian NB đúng. Nếu hai mô hình ngang nhau, khả năng lệch hẳn về một phía như thế là p = 2 × (1/2)⁶ = 0,031. **Hiệu chỉnh Bonferroni:** làm 6 phép so sánh thì nhân p với 6, được 0,19 > 0,05, nên chưa đủ căn cứ kết luận khác biệt.
 
 **Mutual information (MI).** Đo mức phụ thuộc giữa một đặc trưng và nhãn, kể cả phi tuyến; bằng 0 khi độc lập. `SelectKBest` giữ 5 đặc trưng MI cao nhất, đặt trong Pipeline nên chọn lại ở từng fold.
 
@@ -641,7 +897,7 @@ Phân vai theo bảng phân công; **mỗi người phải trả lời được 
 
 ### 15.3. Mẹo khi trả lời
 
-- Trả lời theo khung: **kết luận → bằng chứng (số liệu, mục báo cáo) → giới hạn**. Ví dụ: "Trên B, KNN tốt hơn Gaussian NB (kết luận); cao hơn 3,59 điểm trên tập test, McNemar p < 0,001 (bằng chứng, mục 3.3.3); nhưng B là dữ liệu bán tổng hợp (giới hạn)."
+- Trả lời theo khung: **kết luận → bằng chứng (số liệu, mục báo cáo) → giới hạn**. Ví dụ: "Trên B, KNN tốt hơn Gaussian NB (kết luận); F1 macro cao hơn 3,59 điểm trên tập test, tỷ lệ đúng 83,40% so với 78,22% với McNemar p < 0,001 (bằng chứng, mục 3.3.3); nhưng B là dữ liệu bán tổng hợp (giới hạn)."
 - Không biết thì nói rõ phần đã kiểm chứng và phần chưa; **không bịa số liệu**.
 - Luôn phân biệt **kiểm định chéo** (chọn cấu hình) và **test** (đối chiếu cuối); **số phiếu** khác **xác suất**.
 - Khi giảng viên chỉ vào một hình: nói trục là gì, điểm nào cao nhất, thấp nhất, rút ra kết luận gì.
@@ -665,7 +921,7 @@ KNN là đối tượng nghiên cứu, và demo cần chỉ ra căn cứ của t
 <details>
 <summary><b>3. KNN có vượt mô hình cơ sở không?</b></summary>
 
-Trên B có: cao hơn Gaussian NB 3,59 điểm F1 macro, McNemar p < 0,001, vẫn có ý nghĩa sau hiệu chỉnh. Trên A không: thấp hơn 1,38 điểm, tương ứng 6 mẫu test; khác biệt mất ý nghĩa sau hiệu chỉnh Bonferroni.
+Trên B có: tỷ lệ đúng 83,40% so với 78,22% của Gaussian NB, McNemar p < 0,001, vẫn có ý nghĩa sau hiệu chỉnh; F1 macro cao hơn 3,59 điểm. Trên A không: thấp hơn 1,38 điểm, tương ứng 6 mẫu test; khác biệt mất ý nghĩa sau hiệu chỉnh Bonferroni.
 </details>
 
 <details>
@@ -690,6 +946,8 @@ KNN cộng chênh lệch các đặc trưng, nên đặc trưng có số lớn l
 <summary><b>7. k = 15 được chọn thế nào?</b></summary>
 
 Theo quy tắc hai bước. Trong 72 cấu hình, ba cấu hình có điểm trung bình kém mức cao nhất không quá 0,1 điểm: k = 5 (88,03%), k = 11 (88,00%), k = 15 (88,02%). Trong ba cấu hình này, k = 15 có chênh lệch train–kiểm định nhỏ nhất: 2,22 điểm, so với 2,79 và 4,31 (mục 3.4.2).
+
+**Nếu bị hỏi "tiêu chí này chỉ ưu tiên k lớn?":** Đúng, trong nhóm ba cấu hình đã ngang điểm. Chênh lệch nhỏ đi chủ yếu do phiếu tự bầu nhẹ hơn. Điểm kiểm định vẫn là điều kiện đầu tiên, nên k = 21 và k = 31 bị loại dù chênh lệch còn nhỏ hơn. Nhóm không kết luận k = 15 dự đoán tốt hơn k = 5.
 </details>
 
 <details>
