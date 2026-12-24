@@ -26,3 +26,7 @@
   - Đã kiểm: bản sao chỉ có các tệp tối thiểu (2,6 MB) mở không lỗi, tốn khoảng 184 MB RAM; "Mẫu ví dụ" ra 11/15 và 4/15 trên A, 8/15 và 7/15 trên B; bảy gói chính (không tính Jupyter, matplotlib, seaborn) có bản cài cho Linux.
   - Chưa kiểm: cài đủ `requirements.txt` trên máy chủ thật. Nếu lỗi ở Jupyter thì tách danh sách gói riêng cho web.
   - Tài liệu Streamlit: ứng dụng ngủ sau 12 giờ không có người vào, RAM từ 690 MB đến 2,7 GB (số tháng 2/2024).
+- 24/12/2026, Claude Code: người dùng đã đưa demo lên Streamlit Community Cloud. Sửa giao diện theo góp ý: mở trang thì ô nhập để trống, thêm nút **Gợi ý cây trồng** để chạy mô hình, hàng 15 phiếu, khung so với mẫu train của cây đứng đầu, tab danh sách cây; điện thoại giữ đúng thứ tự ô nhập. Mô hình và số liệu không đổi.
+  - Đã kiểm: sáu trường hợp ở Bảng 3.22 của báo cáo cho cùng kết quả, máy tính và điện thoại không tràn ngang.
+  - Khác báo cáo: các nút lấy mẫu chỉ điền số, cần bấm thêm **Gợi ý cây trồng**. Không sửa báo cáo vì đã chốt in.
+  - Bản trước: `backups/demo_giao_dien_20261224/`. Chờ người dùng đẩy `app.py`, `demo_core.py`, `README.md` lên GitHub.

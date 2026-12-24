@@ -146,6 +146,13 @@ def neighbors(run: DemoRun, sample: dict) -> pd.DataFrame:
     return table
 
 
+def crop_ranges(run: DemoRun, crop: str) -> pd.DataFrame:
+    """Khoảng phân vị 5%–95% của từng chỉ số trên các mẫu train thuộc một cây (chỉ để mô tả, KNN không dùng)."""
+    rows = run.data.loc[run.train_ids]
+    rows = rows.loc[rows["label"] == crop, FEATURES]
+    return rows.quantile([0.05, 0.95]).T.set_axis(["thap", "cao"], axis=1)
+
+
 def random_test_sample(run: DemoRun, rng: np.random.Generator) -> tuple[dict, str, int]:
     """Lấy ngẫu nhiên một bản ghi trong tập test (mô hình chưa học bản ghi này)."""
     rec = run.test.iloc[int(rng.integers(len(run.test)))]

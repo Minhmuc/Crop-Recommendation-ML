@@ -507,13 +507,17 @@ Trình duyệt mở `http://localhost:8501`. Ứng dụng **chỉ nạp mô hìn
 | Thành phần | Chức năng |
 |---|---|
 | **Bộ dữ liệu** | Chuyển giữa bộ A và B, mỗi bộ có mô hình riêng |
-| Tab **Gợi ý cây trồng** | Nhập 7 chỉ số (dấu ? cho biết khoảng trong tập train), hoặc bấm một trong ba nút: |
-| | • **Mẫu thật từ tập test**: lấy ngẫu nhiên một mẫu test, hiện kèm nhãn thật và đúng/sai |
+| Tab **Gợi ý cây trồng** | Mở trang thì bảy ô để trống, chữ mờ trong ô là khoảng của tập train. Tự nhập, hoặc điền nhanh bằng một trong ba nút: |
+| | • **Mẫu thật từ tập test**: lấy ngẫu nhiên một mẫu test; chạy xong hiện nhãn thật và đúng/sai |
 | | • **Ngẫu nhiên trong khoảng**: sinh từng giá trị trong khoảng min–max của tập train |
 | | • **Mẫu ví dụ**: N = 85, P = 40, K = 40, 26 °C, 80%, pH 6,5, 200 mm (cùng mẫu với notebook) |
+| | Nút **Gợi ý cây trồng**: chạy mô hình. Còn ô trống thì báo thiếu chỉ số nào. Đổi bộ dữ liệu hoặc điền mẫu khác thì kết quả cũ được xóa, bấm lại để chạy |
 | | Khung **Cây trồng được gợi ý**: tối đa 3 cây có phiếu, ghi số láng giềng bỏ phiếu. Cảnh báo khi giá trị ngoài khoảng tập train hoặc có nhãn đồng điểm |
+| | Khung **Các láng giềng bỏ phiếu thế nào?**: 15 vòng tròn xếp từ gần đến xa, màu viền theo cây |
+| | Khung **So với các mẫu … trong tập train**: giá trị đã nhập so với khoảng chứa 90% số mẫu của cây đứng đầu. Chỉ để tham khảo, KNN không dùng khung này để chọn cây |
 | | Khung **Láng giềng gần nhất trong tập train**: 15 láng giềng, khoảng cách và 7 chỉ số |
-| Tab **Thông tin mô hình** | Cấu hình KNN; F1 macro kiểm định chéo và test; bảng so với ba mô hình khác; cách đọc kết quả |
+| Tab **Thông tin mô hình** | Cấu hình KNN; F1 macro kiểm định chéo và test; biểu đồ và bảng so với ba mô hình khác; cách đọc kết quả |
+| Tab **Cây trồng trong dữ liệu** | Các cây mô hình gợi ý được và số mẫu của mỗi cây |
 
 **Tên cây:** demo hiện tên tiếng Việt, báo cáo dùng nhãn tiếng Anh gốc. Các cặp dễ quên: jute = Đay, blackgram = Đậu mười, mungbean = Đậu xanh, mothbeans = Đậu ô đầu, chickpea = Đậu gà, pigeonpeas = Đậu triều, kidneybeans = Đậu tây, lentil = Đậu lăng, muskmelon = Dưa lưới.
 
@@ -523,11 +527,11 @@ Trình duyệt mở `http://localhost:8501`. Ứng dụng **chỉ nạp mô hìn
 
 | Bước | Thao tác | Kết quả mong đợi | Nói gì |
 |---|---|---|---|
-| 1 | **Bộ A**, bấm **Mẫu ví dụ** | Đay 11/15, Lúa 4/15 | "Trong 15 láng giềng gần nhất có 11 mẫu jute và 4 mẫu rice. Đây cũng là cặp KNN hay nhầm nhất trên A." |
-| 2 | Cuộn xuống bảng láng giềng | 15 dòng | "KNN giải thích dự đoán bằng chính các mẫu này." |
-| 3 | Chuyển **Bộ B**, giữ nguyên số | Ngô 8/15, Lúa 7/15 | "Cùng đầu vào nhưng kết quả khác, vì B không có cây đay và lúa của B có lượng mưa cao hơn. Hai cây chênh một phiếu nên coi là gần ngang nhau." |
-| 4 | Bấm **Mẫu thật từ tập test** | Thẻ gợi ý kèm thông báo đúng hoặc sai | "Mô hình chưa học mẫu này. Trên B, KNN đúng 1.658/1.988 mẫu test." |
-| 5 | Về **Bộ A**, sửa **Lượng mưa** thành 900 | Cảnh báo ngoài khoảng [20,21; 298,56] | "Mô hình vẫn trả lời nhưng cảnh báo vì dữ liệu train không có vùng này." |
+| 1 | **Bộ A**, bấm **Mẫu ví dụ**, rồi **Gợi ý cây trồng** | Đay 11/15, Lúa 4/15 | "Trong 15 láng giềng gần nhất có 11 mẫu jute và 4 mẫu rice. Đây cũng là cặp KNN hay nhầm nhất trên A." |
+| 2 | Cuộn xuống hàng 15 vòng tròn và bảng láng giềng | 11 vòng Đay, 4 vòng Lúa; bảng 15 dòng | "KNN giải thích dự đoán bằng chính các mẫu này." |
+| 3 | Chuyển **Bộ B**, giữ nguyên số, bấm **Gợi ý cây trồng** | Ngô 8/15, Lúa 7/15 | "Cùng đầu vào nhưng kết quả khác, vì B không có cây đay và lúa của B có lượng mưa cao hơn. Hai cây chênh một phiếu nên coi là gần ngang nhau." |
+| 4 | Bấm **Mẫu thật từ tập test**, rồi **Gợi ý cây trồng** | Thẻ gợi ý kèm thông báo đúng hoặc sai | "Mô hình chưa học mẫu này. Trên B, KNN đúng 1.658/1.988 mẫu test." |
+| 5 | Về **Bộ A**, bấm **Mẫu ví dụ**, sửa **Lượng mưa** thành 900, bấm **Gợi ý cây trồng** | Cảnh báo ngoài khoảng [20,21; 298,56] | "Mô hình vẫn trả lời nhưng cảnh báo vì dữ liệu train không có vùng này." |
 | 6 | Mở tab **Thông tin mô hình** | k = 15, Manhattan, MinMaxScaler; bảng so sánh | "Hai bộ dùng chung cấu hình, huấn luyện riêng." |
 
 Nếu bước 4 ra **sai** (trên B khoảng 1/6 số mẫu): dùng luôn để nói về phân tích lỗi, ví dụ coconut–banana. **Phương án dự phòng:** chụp sẵn màn hình các bước trên.
