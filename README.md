@@ -3,9 +3,13 @@
 Đây là **tài liệu duy nhất cần đọc** để mọi thành viên hiểu dự án như nhau, tự chạy được notebook và demo, trình bày và bảo vệ được cả phần của mình lẫn phần của bạn cùng nhóm.
 
 - **Thành viên:** Nguyễn Quang Minh, Nông Hữu Thịnh
-- **Giáo viên hướng dẫn:** TS. Nguyễn Tuấn Anh
+- **Giảng viên hướng dẫn:** TS. Nguyễn Tuấn Anh
 - **Đề tài:** Khuyến nghị loại cây trồng phù hợp dựa trên đặc điểm thổ nhưỡng và khí hậu
-- **Sản phẩm nộp cho giảng viên:** báo cáo **`nhom08m.docx`** (60 trang, kèm `nhom08m.pdf`) – bản chốt ngày 23/11/2026. Notebook và demo được trình diễn trực tiếp ở buổi bảo vệ.
+- **Báo cáo:** `baocaoML-v1.docx`, kèm `baocaoML-v1.pdf` (83 trang; phần chính tr. 1–67)
+- **Kết quả dùng trong báo cáo:** lần chạy 09, `outputs/crop_a_09` và `outputs/crop_b_09`
+- **Thi kết thúc học phần:** 28/12/2026
+
+> **Chạy lại để đối chiếu kết quả?** Đi thẳng tới [mục 11](#11-cài-đặt-và-chạy-lại): lệnh cài đặt, cách chạy và bảng số cần khớp.
 
 ---
 
@@ -18,7 +22,7 @@
 | Cài đặt, chạy notebook, chạy demo | 11, 12 |
 | Nắm lý thuyết để vấn đáp | 14 |
 | Chuẩn bị buổi bảo vệ | 15, 16, 17, 20 |
-| Tra cứu file kết quả | 10 |
+| Tra cứu tệp kết quả | 10 |
 
 ## Mục lục
 
@@ -50,17 +54,25 @@
 ## 1. Tóm tắt trong một phút
 
 - **Đầu vào:** 7 chỉ số `N, P, K, temperature, humidity, ph, rainfall`. **Đầu ra:** tên cây trồng (`label`). Đây là bài toán **phân loại đa lớp có giám sát**.
-- **Hai bộ dữ liệu, thực nghiệm riêng, không gộp:** A có 2.200 mẫu, 22 lớp. B có 1.796 dòng, còn 1.693 mẫu sau khi loại 103 dòng trùng, 19 lớp.
-- **Vai trò các mô hình:** KNN là thuật toán chính. Gaussian Naive Bayes là **mô hình cơ sở (baseline)**. Decision Tree và Random Forest dùng để **so sánh**.
-- **Cách đánh giá:** chia train/test 80/20 **theo nhóm đầu vào**, kiểm định chéo 5 fold `StratifiedGroupKFold`. Chọn cấu hình theo **F1 macro kiểm định chéo**; tập test chỉ dùng để đối chiếu sau cùng.
-- **Cải tiến KNN:** dò 162 cấu hình, ablation 4 biến thể có chọn 5/7 đặc trưng bằng mutual information, learning curve, so sánh tốc độ brute/KD-Tree/Ball-Tree.
-- **Kết quả:** KNN_final đạt F1 macro test **0,97714 (A)** và **0,99760 (B)**. **KNN không vượt Gaussian NB** (thấp hơn trên A, bằng trên test B); báo cáo giải thích nguyên nhân ở mục 3.4.6.
-- **Tái lập:** notebook được chạy lại toàn bộ ngày 23/11/2026; mọi chỉ số CV và test trùng khớp lần trước.
-- **Kết luận có kiểm định:** trên A, KNN_final thấp hơn Gaussian NB ở cả 5/5 fold và trên test (McNemar p ≈ 0,008); trên B hai mô hình không phân biệt được.
-- **Sản phẩm:** notebook `crop.ipynb`, báo cáo `nhom08m.docx`, mô hình `knn_crop.joblib`, ứng dụng web Streamlit `app.py`.
+- **Hai bộ dữ liệu, thực nghiệm riêng, không gộp:** bộ A có 2.200 mẫu, 22 lớp, các lớp tách rõ. Bộ B (Karnataka, Ấn Độ) có 9.940 mẫu, 18 lớp, các lớp chồng lấn và lệch số mẫu.
+- **Vai trò các mô hình:** KNN là phương pháp chính. Gaussian Naive Bayes là **mô hình cơ sở (baseline)**. Decision Tree và Random Forest dùng để **đối chiếu**.
+- **Cách đánh giá:** chia tập train/test 80/20, kiểm định chéo 5 fold trên tập train. Mỗi mô hình dùng **một cấu hình chung cho hai bộ**, chọn bằng F1 macro kiểm định chéo trung bình của A và B. Tập test không tham gia bước chọn.
+- **Tối ưu KNN:** chấm 162 cấu hình, chọn trong 72 cấu hình bỏ phiếu đồng đều và k > 1. Kết quả: **k = 15, Manhattan, MinMaxScaler, bỏ phiếu đồng đều, đủ 7 đặc trưng**.
+- **Kết quả trên tập test:** KNN đạt F1 macro **98,16% trên A** (đúng 432/440) và **80,67% trên B** (đúng 1.658/1.988).
+- **So với baseline:** trên B, KNN cao hơn Gaussian NB 3,59 điểm phần trăm, có ý nghĩa thống kê (McNemar, p < 0,001). Trên A, KNN thấp hơn 1,38 điểm, khác biệt không còn ý nghĩa sau hiệu chỉnh Bonferroni.
+- **Mô hình tốt nhất trên B:** Random Forest (89,33%). KNN là đối tượng nghiên cứu của đề tài và giải thích được dự đoán qua các mẫu láng giềng.
+- **Sản phẩm:** notebook `crop.ipynb`, báo cáo `baocaoML-v1.docx`, mô hình `knn_crop.joblib`, ứng dụng web Streamlit `app.py`.
 
 **Câu trả lời một dòng khi bị hỏi "dự án làm gì?":**
-> Dùng KNN gợi ý cây trồng từ 7 chỉ số đất và khí hậu. Nhóm đánh giá đúng phương pháp (chia theo nhóm, CV 5 fold, Pipeline) trên hai bộ dữ liệu, tối ưu KNN và chỉ ra vì sao KNN vẫn thua Gaussian NB.
+> Dùng KNN gợi ý cây trồng từ 7 chỉ số đất và khí hậu. Nhóm đánh giá trên một bộ dễ và một bộ khó, tối ưu KNN bằng kiểm định chéo, và chỉ ra KNN mạnh ở đâu, yếu ở đâu so với ba mô hình khác.
+
+**Sáu con số phải thuộc:**
+
+| | A | B |
+|---|---|---|
+| Số mẫu / số lớp | 2.200 / 22 | 9.940 / 18 |
+| KNN, F1 macro kiểm định chéo | 97,50 ± 0,95% | 78,53 ± 2,14% |
+| KNN, F1 macro trên tập test | 98,16% | 80,67% |
 
 ---
 
@@ -69,16 +81,16 @@
 | Mục | Nội dung |
 |---|---|
 | Loại bài toán | Phân loại đa lớp, học có giám sát |
-| Đơn vị quan sát | Một bản ghi gồm 7 chỉ số đất/khí hậu và một nhãn cây trồng |
-| Đầu vào | `N, P, K` (tỷ lệ dinh dưỡng đất, chưa rõ đơn vị), `temperature` (°C), `humidity` (%), `ph` (0–14), `rainfall` (mm) |
-| Đầu ra | Một nhãn cây trồng, kèm top-3 nhãn có điểm phiếu cao nhất |
+| Đơn vị quan sát | Một bản ghi gồm 7 chỉ số đất, khí hậu và một nhãn cây trồng |
+| Đầu vào | `N, P, K` (hàm lượng dinh dưỡng đất), `temperature` (°C), `humidity` (%), `ph` (0–14), `rainfall` (mm) |
+| Đầu ra | Một nhãn cây trồng, kèm top-3 nhãn có nhiều phiếu nhất |
 | Chỉ số chính | **F1 macro**: mỗi lớp có trọng số ngang nhau |
-| Chỉ số phụ | Accuracy, precision/recall macro, ma trận nhầm lẫn, chỉ số theo lớp |
+| Chỉ số phụ | Accuracy, precision macro, recall macro, ma trận nhầm lẫn, chỉ số theo lớp |
 | Mô hình cơ sở | Gaussian Naive Bayes |
 
-**Vì sao chọn F1 macro?** Bộ B có lớp rất ít mẫu (arecanut, groundnut, jackfruit, sugarcane chỉ có 5 mẫu test mỗi lớp). Accuracy vẫn có thể cao dù mô hình đoán sai gần hết một lớp nhỏ, còn F1 macro bị kéo xuống ngay.
+**Vì sao chọn F1 macro?** Bộ B lệch lớp: coconut và banana có 1.200 mẫu, kidneybeans và mothbeans chỉ 200. Accuracy bị các lớp lớn chi phối, còn F1 macro tính mọi lớp ngang nhau nên lộ ra lớp nhỏ bị dự đoán kém. Với KNN trên test B, Accuracy là 83,40% còn F1 macro là 80,67%.
 
-**Phạm vi:** bài toán học máy trên dữ liệu công khai, chưa phải công cụ tư vấn canh tác thật. Dữ liệu không có địa điểm, thời gian hay đơn vị đo N, P, K.
+**Phạm vi:** bài toán học máy trên dữ liệu công khai, chưa phải công cụ tư vấn canh tác. Hai bộ không đại diện cho điều kiện Việt Nam.
 
 ---
 
@@ -86,34 +98,27 @@
 
 ### Sản phẩm chính
 
-| File / thư mục | Nội dung |
+| Tệp / thư mục | Nội dung |
 |---|---|
-| `nhom08m.docx`, `nhom08m.pdf` | **Báo cáo cuối – bản nộp** theo mẫu ICTU (60 trang) |
-| `crop.ipynb` | **Notebook chính**: dữ liệu → khảo sát → huấn luyện → cải tiến → đánh giá → lưu mô hình → demo top-3 |
+| `baocaoML-v1.docx`, `baocaoML-v1.pdf` | **Báo cáo cuối – bản in** theo mẫu ICTU |
+| `crop.ipynb` | **Notebook chính** (213 ô, 144 ô mã): dữ liệu → khảo sát → huấn luyện → tối ưu → đánh giá → lưu mô hình → gợi ý top-3 |
 | `app.py` | Giao diện web Streamlit |
 | `demo_core.py` | Phần xử lý của demo: nạp mô hình, kiểm tra đầu vào, top-3, láng giềng, sinh mẫu |
 | `.streamlit/config.toml` | Màu và font của demo |
-| `data/crop_data1.csv`, `data/crop_data2.csv` | Dữ liệu A và B ([mô tả chi tiết](data/README.md)) |
-| `outputs/crop_a_02`, `outputs/crop_b_02` | **Kết quả chuẩn dùng trong báo cáo**: CSV, hình, mô hình |
+| `data/crop_data1.csv` | Dữ liệu bộ A |
+| `data/karnataka_crop_dataset_V2.csv` | Dữ liệu bộ B ([mô tả chi tiết cả hai bộ](data/README.md)) |
+| `outputs/crop_a_09`, `outputs/crop_b_09` | **Kết quả dùng trong báo cáo**: CSV, hình, mô hình |
 | `requirements.txt` | Thư viện và phiên bản |
-| `docs/meta-prompt/` | Bản yêu cầu cho giai đoạn hoàn thiện (`hoan_thien_du_an.md`) và giao diện demo (`demo_phong_cach_nong_trai.md`) |
-| `docs/hinh_bao_cao/` | Ảnh chụp demo (Hình 3.14, 3.15) và Hình 3.10 vẽ lại từ `knn_cv.csv` (`knn_factors_A_v2.png`) |
-| `.claude/skills/lanh-dao-sub-agent/` | Skill điều phối sub agent rà soát độc lập (đã dùng để rà soát báo cáo) |
-| `tieuchicham.docx` | Tiêu chí chấm của học phần |
-| `nhom08/Template_DA_KLTN_ICTU/` | Mẫu trình bày ICTU |
+| `docs/hinh_bao_cao/nhom08ML/`, `docs/scripts_bao_cao/nhom08ML/` | Hình của báo cáo (có tệp `.drawio`) và script dựng hình, dựng báo cáo |
 
-### Tài liệu cũ hoặc phụ (không dùng khi trình bày)
+### Tài liệu cũ hoặc phụ (không lấy số liệu)
 
-| File | Ghi chú |
+| Tệp | Ghi chú |
 |---|---|
-| `Crop recommendation final.ipynb`, `crop recommendation model` | Notebook tiếng Anh và mô hình của giai đoạn đầu, đã được `crop.ipynb` thay thế |
-| `nhom 08.docx`, `nhom 08.pdf` | Bản báo cáo trước lần rà soát bằng sub agent (58 trang), giữ để đối chiếu |
-| `dangbaocao.docx`, `dangbaocao1.docx`, `mau.docx`, `mauBC.docx` | Bản nháp và mẫu báo cáo cũ |
-| `HUONG_DAN_HAI_NGUON_DU_LIEU.md`, `pom.md`, `promptbangiao.md` | Ghi chép quá trình làm; một số đoạn đã cũ |
-| `backups/` | Bản sao lưu báo cáo trước mỗi lần sửa lớn |
-| `crop_ml_crop_a_02.zip`, `crop_ml_crop_b_02.zip` | Gói nén thư mục kết quả do notebook tạo ở mục 20 |
-
-> `.gitignore` hiện **không** loại trừ `data/*.csv`, `outputs/` hay hai file `crop_ml_crop_*_02.zip` (chỉ loại `backups/`, `.venv/`, `data/*.zip` và vài file nháp). Sau khi commit, bản clone từ Git sẽ có sẵn dữ liệu và kết quả chuẩn. Nếu dùng bản sao không có `outputs/`, giải nén hai file `crop_ml_crop_*_02.zip` vào thư mục dự án (bên trong đã có đường dẫn `outputs/crop_*_02`).
+| `nhom08ML.docx`, `nhom08ML.pdf`, `mau*.docx` | Bản báo cáo trước `baocaoML-v1` và tệp mẫu |
+| `data/crop_data2.csv` | Dữ liệu của giai đoạn trước, giữ để đối chiếu |
+| `crop_ml_crop_a_10.zip`, `crop_ml_crop_b_10.zip` | Lần thử bộ B với 22 cây (18 cây chung và 4 cây rút ngẫu nhiên). Nhóm không chọn, xem [câu 5](#16-câu-hỏi-vấn-đáp-thường-gặp) |
+| `backups/` | Bản sao lưu trên máy, không đưa lên Git |
 
 ---
 
@@ -121,74 +126,75 @@
 
 ### 4.1. Nguồn
 
-Cả hai CSV được tải từ [kho KRUTHIKTR, thư mục Datasets](https://github.com/KRUTHIKTR/Crop-Recommendation-System-Using-Machine-Learning/tree/main/Datasets) (giấy phép MIT của kho). SHA-256 được ghi trong `config.json` và notebook kiểm tra lại mỗi lần chạy. Bộ A trùng mô tả với [Crop Recommendation Dataset trên Kaggle](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset). Quy trình thu thập và gán nhãn của bộ B chưa rõ.
+| | Bộ A | Bộ B |
+|---|---|---|
+| Tệp | `crop_data1.csv` | `karnataka_crop_dataset_V2.csv` |
+| Nơi tải | [GitHub KRUTHIKTR](https://github.com/KRUTHIKTR/Crop-Recommendation-System-Using-Machine-Learning/tree/main/Datasets) | [Kaggle, R Megha Ganesh](https://www.kaggle.com/datasets/rmeghaganesh/karnataka-crop-dataset-for-ml-models) |
+| Giấy phép | MIT | CC BY-SA 4.0 |
+| Bản chất | Trùng mô tả với [Crop Recommendation Dataset trên Kaggle](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset) | **Dữ liệu bán tổng hợp** cho bang Karnataka, theo mô tả của tác giả |
+
+SHA-256 của hai tệp được ghi trong `config.json` và `data/README.md`.
 
 ### 4.2. Kích thước và chất lượng
 
-| Bộ | File | Dòng gốc | Ô thiếu | Dòng không hợp lệ | Trùng hoàn toàn | Sau loại trùng | Số lớp | Train / Test |
+| Bộ | Mẫu trong tệp gốc | Mẫu sử dụng | Số lớp | Ô thiếu | Dòng không hợp lệ | Dòng trùng | Mẫu mỗi lớp | Train / Test |
 |---|---|---|---|---|---|---|---|---|
-| A | `crop_data1.csv` | 2.200 | 0 | 0 | 0 | 2.200 | 22 | 1.760 / 440 |
-| B | `crop_data2.csv` | 1.796 | 0 | 0 | 103 | 1.693 | 19 | 1.354 / 339 |
+| A | 2.200 (22 cây) | 2.200 | 22 | 0 | 0 | 0 | 100 | 1.760 / 440 |
+| B | 21.960 (39 cây) | 9.940 | 18 | 0 | 0 | 0 | 200–1.200 | 7.952 / 1.988 |
 
-"Dòng không hợp lệ" gồm: giá trị không hữu hạn, N/P/K/rainfall âm, humidity ngoài [0, 100], ph ngoài [0, 14] (hàm `invalid_rows`, notebook mục 3).
+"Dòng không hợp lệ" gồm: giá trị không hữu hạn, N/P/K/rainfall âm, humidity ngoài [0, 100], ph ngoài [0, 14].
 
-- **A** cân bằng: 100 mẫu mỗi lớp (80 train, 20 test).
-- **B** lệch: rice 139, soyabeans 130, maize 119, banana 106, mười một lớp 100, jackfruit/sugarcane/groundnut 25, arecanut 24.
+- **A** cân bằng: 80 mẫu train và 20 mẫu test mỗi lớp.
+- **B** lệch: coconut và banana 1.200, mango 1.140, maize 960, papaya 840, pigeonpeas 680, coffee 600, cotton 520, rice 440, chickpea 320, năm lớp 280 (blackgram, grapes, mungbean, pomegranate, watermelon), muskmelon 240, kidneybeans và mothbeans 200.
 
-### 4.3. Nhãn
+### 4.3. Vì sao bộ B giữ 18 cây?
 
-- **A (22):** apple, banana, blackgram, chickpea, coconut, coffee, cotton, grapes, jute, kidneybeans, lentil, maize, mango, mothbeans, mungbean, muskmelon, orange, papaya, pigeonpeas, pomegranate, rice, watermelon.
-- **B (19):** apple, arecanut, banana, beans, coffee, cotton, cowpeas, grapes, groundnut, groundnuts, jackfruit, maize, mango, orange, peas, rice, soyabeans, sugarcane, watermelon.
+Tệp gốc của B có 39 cây và 11 cột đầu vào. Nhóm giữ **7 chỉ số giống A** và **18 cây có mặt trong cả hai bộ**, để hai thực nghiệm có cùng đầu vào và cùng nhóm cây trồng. Tiêu chí chỉ dựa vào tên cột và tên cây, áp dụng trước khi huấn luyện.
 
-Nhãn được bỏ khoảng trắng và chuyển chữ thường (`Arecanut` → `arecanut`). **Không gộp `groundnut` với `groundnuts`**: groundnuts có cùng đầu vào với lớp mothbeans của A ở cả 100 nhóm, còn groundnut là 25 dòng chỉ có ở B.
+- 4 cây của A không có trong B: apple, jute, lentil, orange.
+- 4 cột của B không đưa vào mô hình: loại đất, mùa vụ, huyện, vùng. Cột huyện chỉ dùng cho phép kiểm tra theo huyện (mục 8.7).
+- Hai bộ huấn luyện và chấm riêng nên **không cần bằng số lớp**.
 
 ### 4.4. Vì sao không gộp hai bộ?
 
-Notebook mục 3 nối tạm A và B chỉ để kiểm tra:
-
-- **1.494 nhóm đầu vào xuất hiện ở cả hai nguồn** (cùng 7 giá trị sau làm tròn 6 chữ số).
-- **498 nhóm cùng đầu vào nhưng mang nhiều nhãn** (1.043 dòng).
-
-- 1.494 nhóm chung tương ứng **88% số mẫu B** sau loại trùng; 498 nhóm khác nhãn đều thuộc **5 cặp nhãn đổi tên**: kidneybeans–beans, mungbean–cowpeas, mothbeans–groundnuts, chickpea–soyabeans, pigeonpeas–peas.
-- B **không có** jute, lentil, blackgram – các lớp liên quan 8/10 lỗi của KNN trên test A.
-
-Gộp lại thì cùng một đầu vào có hai đáp án, và cùng một bản ghi có thể nằm cả ở train lẫn test. Vì vậy hai bộ được thực nghiệm riêng. **Hệ quả:** B gần như một tập con của A với hệ nhãn khác; kết quả A và B không phải hai bằng chứng độc lập, và B "dễ" hơn một phần vì thiếu các cặp lớp hay nhầm (ví dụ một bản ghi maize nằm trong test của cả hai bộ và KNN đều đoán thành cotton).
+Hai bộ không có mẫu nào trùng nhau, nhưng mô tả điều kiện khác nhau dưới cùng một tên cây. Trung vị lượng mưa của rice trên tập train là 233,4 mm ở A và 643,9 mm ở B. Lượng mưa của B ghi theo mùa vụ, còn A không nêu kỳ tích lũy. Gộp lại sẽ trộn hai cách ghi số liệu. Vì vậy mỗi bộ có một mô hình riêng.
 
 ### 4.5. Nhận xét khảo sát quan trọng
 
-- **K** có một nhóm giá trị rất cao (khoảng 200) thuộc **apple và grapes**; IQR gắn cờ 160 giá trị K (9,09% train A, 11,82% train B) nhưng **được giữ** vì là đặc điểm thật của lớp.
-- **P và K** tương quan Pearson 0,736 (A) và 0,803 (B); vẫn giữ cả hai để mô hình tự đánh giá.
-- **rainfall** có đuôi lệch phải (trung bình > trung vị); tương quan thấp với các đầu vào khác nên mang thông tin riêng.
-- **pH** tập trung 6–7, miền giá trị hẹp so với K và rainfall → ảnh hưởng lớn tới cách chuẩn hóa cho KNN.
-- **maize và mungbean** chồng lấn trên K; phải kết hợp nhiều đặc trưng mới phân biệt được.
+- **B khó hơn A vì các lớp chồng lấn.** Hai lớp gọi là giao nhau khi khoảng min–max của chúng có phần chung ở cả 7 đặc trưng, tính trên toàn bộ mẫu. B có 22/153 cặp như vậy (14,38%), A chỉ có 4/231 cặp (1,73%).
+- **Ba nhóm khó của B:** banana–coconut–papaya; blackgram–mungbean–chickpea–pigeonpeas; muskmelon–watermelon.
+- **K cao là đặc điểm thật.** Trên A, IQR gắn cờ 160 giá trị K (9,09% tập train), đều thuộc apple và grapes. Nhóm giữ lại vì chính các giá trị này giúp tách hai lớp.
+- **Tương quan cao nhất:** P–K trên A (0,736), N–K trên B (0,788).
+- **Thang đo rất khác nhau.** Trên B, pH nằm trong 5,5–8,0 còn lượng mưa trải tới 3.676 mm, nên KNN cần chuẩn hóa.
+- **Cấu trúc của B:** 9.940 mẫu thuộc 242 tổ hợp cây–huyện–mùa vụ. Khi chia ngẫu nhiên, mọi mẫu test đều có mẫu cùng tổ hợp trong tập train.
 
 ---
 
 ## 5. Quy trình tổng thể và notebook
 
 ```text
-Đọc A, B ─► Chuẩn hóa cột/nhãn ─► Kiểm tra chất lượng & chồng lặp ─► Chọn 1 bộ (DATA_MODE), loại trùng
-   ─► Chia train/test theo nhóm (80/20) ─► Tạo 5 fold trên train
-   ─► Khảo sát dữ liệu (chỉ trên train)
-   ─► KNN minh họa ─► GridSearch KNN (162 cấu hình) ─► GNB / DT / RF
-   ─► Ablation 4 biến thể + mutual information ─► Learning curve ─► Benchmark tìm láng giềng
-   ─► Chốt mô hình bằng CV (ghi selection.json) ─► MỞ TEST một lần ─► Phân tích lỗi
-   ─► Lưu knn_crop.joblib ─► Nạp lại & kiểm tra ─► Demo top-3 ─► Đối chiếu A/B ─► Đóng gói
+Đọc A, B ─► Lọc B còn 18 cây, 7 đầu vào ─► Kiểm tra chất lượng, loại trùng ─► Chọn bộ (DATA_MODE)
+   ─► Chia tập train/test (80/20) ─► Tạo 5 fold trên tập train
+   ─► Khảo sát dữ liệu (chỉ trên tập train)
+   ─► Chấm lưới KNN trên CẢ HAI bộ ─► Chọn một cấu hình chung ─► GNB / DT / RF theo cùng cách
+   ─► So bốn biến thể KNN + mutual information ─► Đường cong học tập ─► So cách tìm láng giềng
+   ─► Chốt mô hình (ghi selection.json) ─► ĐÁNH GIÁ TEST ─► Phân tích lỗi
+   ─► Lưu knn_crop.joblib ─► Nạp lại, kiểm tra ─► Gợi ý top-3 ─► Đối chiếu A/B ─► Đóng gói
 ```
 
 | Giai đoạn | Mục notebook | Nội dung |
 |---|---|---|
-| 1. Bài toán và dữ liệu | 1–3 | Phát biểu bài toán; cấu hình (`DATA_MODE`, `RUN_VERSION`, seed…); đọc A/B, chuẩn hóa, kiểm tra thiếu/miền giá trị/trùng/chồng lặp; chọn bộ và loại trùng |
-| | 4 | Chia train/test theo nhóm, tạo 5 fold, lưu `split.json` |
-| | 5 | Khảo sát **chỉ trên train**: thống kê, histogram, tương quan, boxplot, IQR, minh họa StandardScaler |
+| 1. Bài toán và dữ liệu | 1–3 | Phát biểu bài toán; cấu hình (`DATA_MODE`, `RUN_VERSION`, seed…); đọc A/B, lọc B, kiểm tra thiếu, miền giá trị, trùng, dòng sao chép có chỉnh số |
+| | 4 | Chia tập train/test theo nhóm, tạo 5 fold, lưu `split.json` |
+| | 5 | Khảo sát **chỉ trên tập train**: thống kê, histogram, tương quan, boxplot, IQR |
 | 2. Xây dựng và so sánh | 6 | KNN minh họa: tự đếm phiếu 5 láng giềng và đối chiếu với `predict_proba` |
-| | 7–8 | Pipeline + GridSearchCV 162 cấu hình KNN; đọc điểm CV, so sánh train và validation |
+| | 7–8 | Chấm 162 cấu hình KNN trên hai bộ, chọn theo quy tắc hai bước; xem chênh lệch train–kiểm định theo k |
 | | 9 | Gaussian NB, Decision Tree, Random Forest trên cùng các fold |
-| 3. Cải tiến bằng CV | 10 | Ablation 4 biến thể và mutual information |
-| | 11 | Learning curve; benchmark brute / KD-Tree / Ball-Tree |
-| | 12 | Tổng hợp CV, chốt mô hình, ghi `selection.json` |
+| 3. Tối ưu và lựa chọn | 10 | Bốn biến thể KNN và mutual information |
+| | 11 | Đường cong học tập; so sánh brute / KD-Tree / Ball-Tree |
+| | 12 | Tổng hợp kiểm định chéo, ghi `selection.json`; kiểm định theo huyện trên B |
 | 4. Đánh giá và sử dụng | 13–14 | Đánh giá test, ma trận nhầm lẫn, phân tích lỗi |
-| | 15–17 | Lưu Pipeline, nạp lại, so khớp dự đoán, kiểm tra đầu vào sai, demo top-3 |
+| | 15–17 | Lưu Pipeline, nạp lại, so khớp dự đoán, kiểm tra đầu vào sai, gợi ý top-3 |
 | 5. Tổng hợp | 18–21 | Đối chiếu hai bộ, bảng cho báo cáo, đóng gói zip, tài liệu tham khảo |
 
 ---
@@ -200,139 +206,181 @@ Gộp lại thì cùng một đầu vào có hai đáp án, và cùng một bả
 | Tham số | Giá trị |
 |---|---|
 | `SEED` | 42 |
-| `TEST_SIZE` | 0,20 (tính theo nhóm) |
+| `TEST_SIZE` | 0,20 |
 | `N_SPLITS` | 5 |
 | `N_JOBS` | 1 (để kết quả lặp lại được) |
 | `GROUP_DECIMALS` | 6 |
 | `K_VALUES` | 1, 3, 5, 7, 9, 11, 15, 21, 31 |
 | `SELECTED_FEATURE_COUNT` | 5 |
-| `SCORING` | accuracy, f1_macro (refit theo f1_macro) |
+| `GAP_TOLERANCE` | 0,001 (0,1 điểm phần trăm) |
+| `SCORING` | accuracy, precision macro, recall macro, F1 macro |
 
-### 6.2. Chia dữ liệu theo nhóm
+### 6.2. Chia dữ liệu
 
-1. Làm tròn 7 đặc trưng đến 6 chữ số; các dòng cùng giá trị thuộc **một nhóm** (`_group`).
-2. `train_test_split` trên **danh sách nhóm**, phân tầng theo nhãn, 20% nhóm làm test.
-3. Trên train, `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` tạo 5 fold; không nhóm nào nằm cả ở phần học lẫn phần kiểm định.
-4. Notebook dùng `assert` kiểm tra: train/test không chung nhóm, mọi fold đủ lớp, k lớn nhất (31) không vượt số mẫu học.
+1. Làm tròn 7 đặc trưng đến 6 chữ số; các dòng cùng giá trị thuộc **một nhóm**.
+2. Chia theo nhóm, phân tầng theo nhãn, 20% làm tập test.
+3. Trên tập train, `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` tạo 5 fold dùng chung cho mọi mô hình.
+4. Notebook tự kiểm tra: tập train và tập test không chung nhóm, mọi fold đủ lớp.
 
-Kích thước fold: A có 1.408 học / 352 kiểm định; B có 1.083–1.084 học / 270–271 kiểm định.
+Kích thước mỗi fold: A có 1.408 mẫu train / 352 mẫu kiểm định; B có 6.361–6.362 / 1.590–1.591.
 
-**Vì sao chia theo nhóm?** Hai bản ghi giống hệt nhau rơi vào hai phía train/test thì KNN chỉ cần "nhớ" là đoán đúng → điểm test bị thổi phồng.
+**Lưu ý trung thực:** trên hai bộ này mỗi nhóm chỉ có một dòng, nên chia theo nhóm tương đương chia phân tầng theo dòng. Bước này là **biện pháp phòng ngừa** khi dữ liệu có bản ghi lặp (báo cáo mục 2.2.4).
 
-**Lưu ý trung thực:** sau khi loại trùng, mỗi nhóm chỉ còn 1 dòng (A 2.200/2.200, B 1.693/1.693), nên trên dữ liệu này chia theo nhóm cho kết quả tương đương chia phân tầng theo dòng. Bước này được giữ như **biện pháp phòng ngừa** (báo cáo mục 2.2.4).
+### 6.3. Chọn cấu hình: một cấu hình chung cho hai bộ
 
-### 6.3. Chống rò rỉ và chống "nhìn test"
+Điểm của một cấu hình = trung bình cộng F1 macro kiểm định chéo trên A và trên B.
 
-- Scaler và bộ chọn đặc trưng nằm **trong `Pipeline`**, được fit lại trên phần học của từng fold.
-- EDA chỉ làm trên train.
-- `guard_training` **chặn huấn luyện lại** khi đã có `comparison.csv` hoặc `test_predictions.csv` (test đã mở).
-- `selection.json` được ghi **trước** khi đánh giá test; ô đánh giá test kiểm tra lựa chọn không bị đổi.
-- Mọi mô hình dùng **cùng 5 fold** (`cv_splits`) → so sánh công bằng.
+- **Ba mô hình đối chiếu:** lấy cấu hình điểm cao nhất.
+- **KNN, quy tắc hai bước:**
+  1. Trong 72 cấu hình được xét (bỏ phiếu đồng đều, k > 1), giữ các cấu hình kém mức cao nhất không quá 0,1 điểm phần trăm.
+  2. Trong nhóm đó, lấy cấu hình có **chênh lệch train–kiểm định nhỏ nhất**.
 
-### 6.4. Chỉ số
+Áp dụng: có ba cấu hình trong ngưỡng, đều dùng Manhattan và MinMaxScaler.
 
-Kiểm định chéo báo cáo dạng **trung bình ± độ lệch chuẩn qua 5 fold** (ddof=0 theo GridSearchCV). Trên test: Accuracy, F1 macro, precision/recall macro, `classification_report` theo lớp và ma trận nhầm lẫn.
+| k | Điểm trung bình A và B (%) | Chênh lệch train–kiểm định (điểm %) | |
+|---|---|---|---|
+| 5 | 88,03 | 4,31 | Điểm cao nhất |
+| 11 | 88,00 | 2,79 | |
+| **15** | **88,02** | **2,22** | **Được chọn** |
+
+Tự kiểm tra quy tắc này bằng đoạn mã [S10](#s10-tự-áp-dụng-quy-tắc-chọn-k--15-không-huấn-luyện), không cần huấn luyện.
+
+### 6.4. Chống rò rỉ và chống "nhìn test"
+
+- Bộ chuẩn hóa và bộ chọn đặc trưng nằm **trong `Pipeline`**, chỉ học từ phần train của từng fold.
+- Khảo sát dữ liệu chỉ làm trên tập train.
+- `guard_training` **chặn huấn luyện lại** khi đã có `comparison.csv` hoặc `test_predictions.csv`.
+- `selection.json` được ghi **trước** khi đánh giá test.
+- **Giới hạn cần nói thật:** các mẫu của A và B đã được xem trong quá trình phát triển, nên tập test không phải dữ liệu hoàn toàn mới. Ngưỡng 0,1 điểm cũng được đặt khi đã biết điểm của lưới (báo cáo mục 3.6.2).
 
 ---
 
 ## 7. Các mô hình và lưới tham số
 
-| Mô hình | Vai trò | Lưới tham số | Số cấu hình |
-|---|---|---|---|
-| KNN | Mô hình chính | `scale` ∈ {giữ nguyên, StandardScaler, MinMaxScaler} × `k` ∈ 9 giá trị × `weights` ∈ {uniform, distance} × `metric` ∈ {euclidean, manhattan, minkowski p=3} | 162 |
-| Gaussian NB | Mô hình cơ sở | StandardScaler + `var_smoothing` ∈ {1e-11, 1e-9, 1e-7} | 3 |
-| Decision Tree | So sánh | `max_depth` ∈ {None, 5, 10} × `min_samples_leaf` ∈ {1, 3} | 6 |
-| Random Forest | So sánh | 200 cây; `max_depth` ∈ {None, 10} × `min_samples_leaf` ∈ {1, 2} | 4 |
-| KNN_final | Biến thể KNN chọn bằng CV | 4 biến thể ablation (mục 8.3) | 4 |
+| Mô hình | Vai trò | Lưới tham số | Số cấu hình | Được chọn |
+|---|---|---|---|---|
+| KNN | Phương pháp chính | thang đo ∈ {giữ gốc, StandardScaler, MinMaxScaler} × 9 giá trị k × trọng số ∈ {uniform, distance} × khoảng cách ∈ {Euclidean, Manhattan, Minkowski p = 3} | 162 (xét 72) | k = 15, Manhattan, MinMaxScaler, uniform |
+| Gaussian NB | Mô hình cơ sở | StandardScaler + `var_smoothing` ∈ {1e-11, 1e-9, 1e-7} | 3 | 1e-11 |
+| Decision Tree | Đối chiếu | `max_depth` ∈ {None, 5, 10} × `min_samples_leaf` ∈ {1, 3} | 6 | độ sâu 10, tối thiểu 1 mẫu/lá |
+| Random Forest | Đối chiếu | 200 cây; `max_depth` ∈ {None, 10} × `min_samples_leaf` ∈ {1, 2} | 4 | không giới hạn độ sâu, tối thiểu 1 mẫu/lá |
 
-Cấu hình KNN **ban đầu** (`start`, notebook mục 6): StandardScaler, k = 5, Euclidean, uniform, đủ 7 đặc trưng.
+- KNN tìm láng giềng bằng **KD-Tree**, cố định cho mọi cấu hình.
+- Cấu hình KNN **ban đầu** (Ban đầu-7): StandardScaler, k = 5, Euclidean, uniform, đủ 7 đặc trưng.
+- Trong tệp kết quả, `KNN_final` là biến thể KNN cuối. Vì biến thể được chọn là `tuned_7`, `KNN_final` **trùng hoàn toàn** với `KNN`; báo cáo và demo chỉ gọi là KNN.
 
 ---
 
 ## 8. Kết quả
 
-Toàn bộ số liệu lấy từ `outputs/crop_a_02` và `outputs/crop_b_02`.
+Toàn bộ số liệu lấy từ `outputs/crop_a_09` và `outputs/crop_b_09`.
 
-### 8.1. Cấu hình KNN được chọn
+### 8.1. So sánh mô hình
 
-| | A | B |
-|---|---|---|
-| k | 3 | 5 |
-| Khoảng cách | Manhattan | Euclidean |
-| Trọng số | distance | uniform |
-| Thang đo | Giữ nguyên | MinMaxScaler |
-| Số đặc trưng | 7 | 7 |
-
-### 8.2. So sánh mô hình
-
-**Kiểm định chéo (F1 macro, trung bình ± SD):**
+**Kiểm định chéo (F1 macro, trung bình ± SD, %):**
 
 | Mô hình | A | B |
 |---|---|---|
-| KNN | 0,98366 ± 0,00111 | 0,99566 ± 0,00462 |
-| Gaussian NB | 0,99372 ± 0,00451 | **0,99940 ± 0,00121** |
-| Decision Tree | 0,98748 ± 0,00686 | 0,98417 ± 0,01165 |
-| Random Forest | **0,99428 ± 0,00508** | 0,99818 ± 0,00365 |
+| **KNN** | 97,50 ± 0,95 | 78,53 ± 2,14 |
+| Gaussian NB | 99,37 ± 0,45 | 76,66 ± 1,17 |
+| Decision Tree | 97,85 ± 0,51 | 85,93 ± 0,68 |
+| Random Forest | **99,42 ± 0,40** | **87,34 ± 0,48** |
 
-**Test:**
+**Tập test:**
 
-| Mô hình | A: F1 macro | A: đúng | B: F1 macro | B: đúng |
+| Mô hình | A: Accuracy (%) | A: F1 macro (%) | A: đúng | B: Accuracy (%) | B: F1 macro (%) | B: đúng |
+|---|---|---|---|---|---|---|
+| **KNN** | 98,18 | 98,16 | 432/440 | 83,40 | 80,67 | 1.658/1.988 |
+| Gaussian NB | 99,55 | **99,54** | 438/440 | 78,22 | 77,08 | 1.555/1.988 |
+| Decision Tree | 96,36 | 96,39 | 424/440 | 89,69 | 87,20 | 1.783/1.988 |
+| Random Forest | 99,32 | 99,32 | 437/440 | 91,50 | **89,33** | 1.819/1.988 |
+
+**Kiểm định McNemar của KNN với từng mô hình trên tập test:**
+
+| So với | A: chỉ KNN đúng / chỉ mô hình kia đúng | p | B: chỉ KNN đúng / chỉ mô hình kia đúng | p |
 |---|---|---|---|---|
-| KNN | 0,97714 | 430/440 | 0,99760 | 338/339 |
-| Gaussian NB | **0,99544** | 438/440 | 0,99760 | 338/339 |
-| Decision Tree | 0,97942 | 431/440 | 0,94745 | 334/339 |
-| Random Forest | 0,99318 | 437/440 | **1,00000** | 339/339 |
+| Gaussian NB | 0 / 6 | 0,031 | 235 / 132 | < 0,001 |
+| Decision Tree | 13 / 5 | 0,096 | 85 / 210 | < 0,001 |
+| Random Forest | 2 / 7 | 0,18 | 41 / 202 | < 0,001 |
 
-Tham số tốt nhất: Gaussian NB `var_smoothing = 1e-11` (cả hai bộ); Decision Tree `max_depth = None, min_samples_leaf = 1` (cả hai bộ); Random Forest `max_depth = 10` (A) / `None` (B), `min_samples_leaf = 1`.
+Có sáu phép so sánh nên phải hiệu chỉnh Bonferroni (nhân p với 6). Ba khác biệt trên B vẫn có ý nghĩa ở mức 0,05; khác biệt với Gaussian NB trên A thì không (0,031 × 6 ≈ 0,19).
 
-### 8.3. Ablation (đóng góp của từng thay đổi)
+### 8.2. Chênh lệch train–kiểm định (dấu hiệu quá khớp)
 
-| Biến thể | Ý nghĩa | A: F1 CV | B: F1 CV |
+| Mô hình | A: train → kiểm định (%) | Chênh | B: train → kiểm định (%) | Chênh |
+|---|---|---|---|---|
+| **KNN** | 97,90 → 97,50 | 0,40 | 82,58 → 78,53 | 4,05 |
+| Gaussian NB | 99,47 → 99,37 | 0,10 | 77,44 → 76,66 | 0,78 |
+| Decision Tree | 98,76 → 97,85 | 0,91 | 90,21 → 85,93 | 4,28 |
+| Random Forest | 100,00 → 99,42 | 0,58 | 100,00 → 87,34 | 12,66 |
+
+### 8.3. KNN trước và sau tối ưu
+
+| Cấu hình | A: kiểm định (%) | A: chênh | B: kiểm định (%) | B: chênh | B: train sau khi bỏ phiếu tự bầu (%) |
+|---|---|---|---|---|---|
+| Ban đầu: k = 5, Euclidean, StandardScaler | 97,03 ± 1,07 | 1,08 | 74,44 ± 1,20 | 9,05 | 74,14 |
+| Điểm cao nhất: k = 5, Manhattan, MinMaxScaler | 98,06 ± 0,54 | 0,72 | 78,00 ± 1,26 | 7,91 | 77,78 |
+| **Được chọn: k = 15, Manhattan, MinMaxScaler** | 97,50 ± 0,95 | 0,40 | 78,53 ± 2,14 | 4,05 | 78,43 |
+
+- So với ban đầu, F1 kiểm định tăng **0,47 điểm trên A** và **4,08 điểm trên B**.
+- Mức tăng chủ yếu nhờ **Manhattan và MinMaxScaler** (+1,03 điểm trên A, +3,56 điểm trên B khi giữ k = 5).
+- Tăng k từ 5 lên 15 làm A giảm 0,56 điểm, B tăng 0,52 điểm. Trung bình gần như giữ nguyên, còn chênh lệch train–kiểm định thu hẹp.
+
+### 8.4. Bốn biến thể: tối ưu cấu hình và chọn đặc trưng
+
+| Tên trong báo cáo | Tên trong CSV | A: F1 kiểm định (%) | B: F1 kiểm định (%) |
 |---|---|---|---|
-| `start_7` | Cấu hình ban đầu, 7 đặc trưng | 0,97031 ± 0,01070 | 0,95742 ± 0,02636 |
-| `tuned_7` | Cấu hình tối ưu, 7 đặc trưng | **0,98366 ± 0,00111** | **0,99566 ± 0,00462** |
-| `start_5` | Ban đầu + chọn 5 đặc trưng bằng MI | 0,96509 ± 0,01100 | 0,99365 ± 0,00542 |
-| `tuned_5` | Tối ưu + chọn 5 đặc trưng bằng MI | 0,97788 ± 0,00474 | 0,99346 ± 0,00580 |
+| Ban đầu-7 | `start_7` | 97,03 ± 1,07 | 74,44 ± 1,20 |
+| **Điều chỉnh-7** | `tuned_7` | **97,50 ± 0,95** | **78,53 ± 2,14** |
+| Ban đầu-5 | `start_5` | 96,51 ± 1,10 | 75,89 ± 0,68 |
+| Điều chỉnh-5 | `tuned_5` | 97,14 ± 0,66 | 76,97 ± 0,69 |
 
 | Thay đổi | A (điểm %) | B (điểm %) |
 |---|---|---|
-| Tối ưu cấu hình (`start_7 → tuned_7`) | +1,33 | +3,82 |
-| Chọn đặc trưng, giữ cấu hình ban đầu (`start_7 → start_5`) | −0,52 | +3,62 |
-| Chọn đặc trưng, giữ cấu hình tối ưu (`tuned_7 → tuned_5`) | −0,58 | −0,22 |
+| Tối ưu cấu hình, giữ 7 đặc trưng | +0,47 | +4,08 |
+| Chọn 5 đặc trưng, giữ cấu hình ban đầu | −0,52 | +1,44 |
+| Chọn 5 đặc trưng, giữ cấu hình tối ưu | −0,37 | −1,56 |
 
-**Kết luận:** tối ưu cấu hình là cải tiến hiệu quả nhất; chọn đặc trưng chỉ có ích với cấu hình ban đầu trên B. **KNN_final = `tuned_7` ở cả hai bộ.** Chọn đặc trưng còn làm thời gian fit mỗi fold tăng từ khoảng 0,003 giây lên 0,07–0,11 giây.
+**Kết luận:** tối ưu cấu hình đóng góp nhiều nhất. Với cấu hình tối ưu, bỏ bớt đặc trưng làm giảm điểm trên cả hai bộ, nên KNN giữ đủ 7 đặc trưng.
 
-**Cần nói rõ khi bảo vệ:** `start_7` là một trong 162 cấu hình của lưới và `tuned_7` là cấu hình tốt nhất trên **chính 5 fold này**, nên mức tăng +1,33 / +3,82 không thể âm và có phần lạc quan; đánh giá chặt hơn cần nested CV. `tuned_5` dùng lại siêu tham số của 7 đặc trưng, chưa tối ưu lại. Bề mặt điểm khá phẳng: trên B uniform và distance hòa tuyệt đối (0,99566), có 17 cấu hình khác cách cấu hình được chọn ≤ 0,002.
-
-### 8.4. Mutual information (trên train)
+### 8.5. Mutual information (trên tập train)
 
 | Đặc trưng | A (hạng) | B (hạng) |
 |---|---|---|
-| humidity | 1,732 (1) | 1,699 (2) |
-| K | 1,652 (2) | 1,733 (1) |
-| rainfall | 1,633 (3) | 1,429 (3) |
-| P | 1,320 (4) | 1,386 (4) |
-| N | 1,002 (5) | 1,091 (5) |
-| temperature | 0,996 (6) | 1,000 (6) |
-| ph | 0,709 (7) | 0,637 (7) |
+| humidity | 1,732 (1) | 1,029 (3) |
+| K | 1,652 (2) | 1,474 (1) |
+| rainfall | 1,633 (3) | 0,509 (5) |
+| P | 1,320 (4) | 0,590 (4) |
+| N | 1,002 (5) | 1,286 (2) |
+| temperature | 0,996 (6) | 0,413 (6) |
+| ph | 0,709 (7) | 0,338 (7) |
 
-### 8.5. Learning curve của KNN_final
+### 8.6. Đường cong học tập và tốc độ tìm láng giềng
 
-| Bộ | Số mẫu học mỗi fold | F1 kiểm định |
+| Bộ | Số mẫu train mỗi fold | F1 macro kiểm định (%) |
 |---|---|---|
-| A | 352 → 704 → 1.056 → 1.408 | 0,95633 → 0,97284 → 0,98075 → 0,98366 |
-| B | 270 → 541 → 812 → 1.083 | 0,85795 → 0,96204 → 0,99038 → 0,99566 |
+| A | 352 → 704 → 1.056 → 1.408 | 92,75 → 95,76 → 96,79 → 97,50 |
+| B | 1.590 → 3.181 → 4.771 → 6.362 | 70,86 → 75,32 → 77,37 → 78,53 |
 
-Trên B điểm tăng mạnh khi thêm dữ liệu và hai đường train/kiểm định gần trùng ở cuối → hạn chế chính là **thiếu mẫu cho lớp nhỏ**, không phải quá khớp.
+Trên B, điểm kiểm định vẫn tăng khi thêm mẫu, nhưng điểm train chỉ đạt 82,58%. Thêm mẫu cùng loại khó đưa B lên gần A; mô hình cần thêm đặc trưng.
 
-### 8.6. Tốc độ tìm láng giềng (lần chạy 23/11/2026)
+KD-Tree truy vấn nhanh nhất: 67,42 ms cho 1.590 mẫu của B, so với 101,91 ms của brute. Ba cách tìm cho **cùng nhãn dự đoán**.
 
-KD-Tree truy vấn nhanh nhất ở cả hai bộ (A: 0,0045 ms/mẫu so với 0,0116 ms/mẫu của brute) nhưng fit chậm hơn; ba cách cho **cùng nhãn dự đoán (100%)**. Thời gian chỉ vài mili giây nên mô hình giữ `brute`.
+### 8.7. Phân tích lỗi và kiểm tra theo huyện
 
-### 8.7. Phân tích lỗi
+- **A:** KNN sai 8/440 mẫu, trong đó 3 mẫu **rice → jute**. Hai lớp này có khoảng N, P, K gần trùng nhau.
+- **B:** KNN sai 330/1.988 mẫu. **91,82% lỗi** thuộc 22 cặp lớp giao nhau ở cả 7 đặc trưng. Nhiều nhất là coconut → banana (44), papaya → banana (38), muskmelon → watermelon (23), mungbean → blackgram (20).
+- **70 mẫu test của B bị cả bốn mô hình dự đoán sai**, nên 7 đặc trưng chưa đủ để tách những mẫu này.
 
-- **A:** KNN sai 10/440. 4 mẫu **rice → jute**, 1 jute → rice; còn lại ở maize, pigeonpeas, mothbeans, lentil. Một mẫu rice bị **cả 4 mô hình** đoán thành jute → vùng chồng lấn thật giữa hai lớp.
-- **B:** KNN sai 1 mẫu (maize → cotton). Decision Tree sai 4 jackfruit → arecanut, recall jackfruit chỉ 0,20 dù Accuracy vẫn 98,53%.
+**Chia fold theo huyện trên B** (phần kiểm định chỉ gồm huyện chưa gặp):
+
+| Mô hình | F1 macro, chia ngẫu nhiên (%) | F1 macro, chia theo huyện (%) |
+|---|---|---|
+| KNN | 78,56 | **73,98** |
+| Gaussian NB | 76,76 | 71,50 |
+| Decision Tree | 85,97 | 81,19 |
+| Random Forest | 87,39 | 84,05 |
+
+Con số 73,98% sát hơn với tình huống dùng mô hình ở một huyện mới. Cột "chia ngẫu nhiên" lệch nhẹ so với bảng 8.1 vì tính trên dự đoán gộp của năm fold.
 
 ---
 
@@ -340,43 +388,44 @@ KD-Tree truy vấn nhanh nhất ở cả hai bộ (A: 0,0045 ms/mẫu so với 0
 
 | Hiện tượng | Giải thích |
 |---|---|
-| **KNN A đạt F1 = 1,0 trên tập học** | `weights="distance"`: chấm lại một mẫu train thì chính nó là láng giềng ở khoảng cách 0, trọng số gần như vô hạn → luôn đúng. Điểm tập học **không mang thông tin**; đọc CV 0,98366 và test 0,97714. B dùng `uniform` nên tập học chỉ 0,99604. |
-| **Decision Tree 1,0 trên tập học** | Cây không giới hạn độ sâu khớp hoàn toàn tập học → **quá khớp thật**: B chỉ còn CV 0,98417 ± 0,01165, test 0,94745. |
-| **Random Forest 1,0 trên test B** | Test nhỏ, một số lớp chỉ 5 mẫu; trong CV có fold chỉ đạt 0,99089. Không có nghĩa là hoàn hảo. |
-| **Demo hiện "Lúa 100%"** | Là **tỷ lệ phiếu**: cả 5 láng giềng đều là rice. Không phải xác suất trồng thành công. |
-| **KNN thua Gaussian NB** | Trên A khác biệt **có ý nghĩa**: thấp hơn ở 5/5 fold, McNemar trên test p ≈ 0,008 (8 mẫu chỉ NB đúng, 0 mẫu chỉ KNN đúng); trên B không phân biệt được. Lý do: trong từng lớp các đặc trưng gần như **độc lập** (\|r\| trung bình 0,085 trên train A) – đúng giả định của Naive Bayes; NB học phương sai riêng cho từng đặc trưng trong từng lớp, KNN dùng một khoảng cách chung → khó tách rice–jute. **Lưu ý:** phân bố trong lớp *không* phải hình chuông (kurtosis ≈ −1,2, gần phân bố đều), nên đừng nói "vì dữ liệu Gaussian". KNN vẫn được giữ cho demo vì đề tài nghiên cứu KNN và KNN giải thích được qua láng giềng. |
-| **Có rò rỉ dữ liệu không?** | Không: chia theo nhóm, B đã loại trùng, Pipeline fit theo fold. Nếu rò rỉ, CV và test cũng phải ≈ 1, trong khi KNN A chỉ 0,977–0,984. |
-| **Chạy lại có ra số khác không?** | Không. Notebook được chạy lại toàn bộ ngày 23/11/2026 (lần chạy 02, revision 7): **mọi chỉ số CV và test trùng khớp** lần trước; chỉ thời gian đo (Bảng 3.15) thay đổi theo máy. Báo cáo ghi ở mục 3.1.3. |
+| **KNN trên B chênh 4,05 điểm giữa train và kiểm định** | Phần lớn do **phiếu tự bầu**: khi chấm lại phần train, mỗi mẫu là láng giềng gần nhất của chính nó nên có sẵn 1/15 phiếu đúng. Bỏ phiếu này, điểm train còn 78,43%, sát điểm kiểm định 78,53%. |
+| **k = 15 có "giảm quá khớp" không?** | Nói đúng là **thu hẹp chênh lệch train–kiểm định**. k lớn làm phiếu tự bầu nhẹ đi, nên điểm train sát chất lượng thực hơn. Mức tăng điểm dự đoán chủ yếu đến từ Manhattan và MinMaxScaler. |
+| **Độ lệch chuẩn của KNN trên B tăng từ 1,20 lên 2,14** | Đúng là đánh đổi. Báo cáo có nêu ở mục 3.4.2 và 3.4.4. |
+| **Có cấu hình KNN điểm cao hơn mà không chọn** | k = 11 với trọng số theo khoảng cách đạt trung bình 88,47%, hơn 0,45 điểm. Nhóm loại từ trước vì điểm train của kiểu trọng số này luôn 100%, không dùng được bước so chênh lệch. |
+| **Random Forest đạt 100% trên phần train** | Cây không giới hạn độ sâu ghi nhớ mẫu train. Mô hình quá khớp nhiều nhất trên B (chênh 12,66 điểm) nhưng điểm kiểm định vẫn cao nhất. |
+| **F1 trên test B cao hơn kiểm định chéo 2,14 điểm** | Mô hình cuối học trên toàn bộ tập train, nhiều hơn mỗi fold 25% số mẫu. Mức chênh cũng cùng cỡ với độ lệch chuẩn giữa các fold. |
+| **Demo hiện "Ngô 8/15"** | Là **số phiếu láng giềng**, không phải xác suất trồng thành công. |
+| **Điểm trên A cao, B thấp** | B có nhiều cặp lớp chồng lấn hơn (22 so với 4). Đây là khác biệt của dữ liệu; hai bộ dùng cùng quy trình và cùng cấu hình. |
+| **Có rò rỉ dữ liệu không?** | Bước chuẩn hóa và chọn đặc trưng nằm trong Pipeline, không có mẫu trùng giữa tập train và tập test. Riêng B có mẫu cùng huyện ở cả hai tập, nên nhóm kiểm tra thêm theo huyện và báo cáo con số 73,98%. |
 
 ---
 
 ## 10. Thư mục outputs
 
-Mỗi thư mục `outputs/crop_<a|b>_02` có cùng bộ file:
+Mỗi thư mục `outputs/crop_<a|b>_09` có cùng bộ tệp:
 
-| Nhóm | File | Nội dung |
+| Nhóm | Tệp | Nội dung |
 |---|---|---|
-| Hồ sơ chạy | `config.json` | Seed, tham số, phiên bản thư viện, SHA-256 dữ liệu, `revision` |
-| | `python_runtime.json` | Phiên bản Python (3.12.14) |
-| | `split.json` | `sample_id` của train/test, nhóm, các fold kiểm định, danh sách lớp |
-| | `selection.json` | Mô hình tốt nhất theo CV, biến thể KNN cuối, tham số; ghi **trước khi mở test** |
-| Dữ liệu | `dataset_used.csv` | Dữ liệu sau loại trùng; số thứ tự dòng chính là `sample_id` |
-| | `row_sources.csv`, `truoc_sau_bo_trung.csv`, `chat_luong_hai_nguon.csv` | Nguồn từng dòng, số mẫu trước/sau loại trùng, chất lượng hai nguồn |
-| | `chong_lap_hai_nguon.csv`, `xung_dot_nhan.csv` | Nhóm chung giữa A và B, nhóm mang nhiều nhãn |
-| Khảo sát | `thong_ke_train.csv`, `tuong_quan_train.csv`, `ngoai_lai_iqr_train.csv`, `chuan_hoa_truoc_sau.csv`, các hình `class_distribution.png`, `feature_*.png`, `features_by_crop.png` | Khảo sát trên train |
-| Huấn luyện | `*_search.joblib` | GridSearchCV đã fit, dùng khi `RESTORE_SEARCHES=True` |
-| | `*_cv_raw.csv`, `knn_cv.csv`, `cv_summary.csv`, `kich_thuoc_fold.csv` | Điểm từng fold, bảng tổng hợp |
-| | `knn_factors.png`, `knn_train_cv.png`, `models_train_cv.png` | Ảnh hưởng từng yếu tố KNN, so sánh train và CV |
-| Cải tiến | `knn_ablation*.csv/png`, `mutual_information_train.*`, `knn_learning_curve.*`, `neighbors_benchmark*.csv`, `knn_selected_folds.csv` | Ablation, MI, learning curve, benchmark |
-| Đánh giá | `comparison.csv` | **Bảng tổng hợp chính**: train, CV, test của 5 mô hình |
+| Hồ sơ chạy | `config.json`, `python_runtime.json` | Seed, tham số, quy tắc chọn, phiên bản thư viện và Python, SHA-256 dữ liệu |
+| | `split.json` | `sample_id` của tập train/test, các fold, danh sách lớp |
+| | `selection.json` | Mô hình tốt nhất theo kiểm định chéo, cấu hình KNN cuối; ghi **trước khi đánh giá test** |
+| Dữ liệu | `dataset_used.csv` | Dữ liệu đã dùng; số thứ tự dòng chính là `sample_id` |
+| | `loc_bo_b.csv`, `chat_luong_hai_nguon.csv`, `chong_lap_hai_nguon.csv`, `truoc_sau_bo_trung.csv`, `dong_sao_chep_da_bo.csv` | Bước lọc B, chất lượng, chồng lặp và loại trùng |
+| Khảo sát | `thong_ke_train.csv`, `tuong_quan_train.csv`, `ngoai_lai_iqr_train.csv`, `class_distribution.png`, `feature_*.png`, `features_by_crop.png` | Khảo sát trên tập train |
+| Huấn luyện | `knn_cv.csv` | Điểm của 162 cấu hình KNN trên bộ đang chạy |
+| | `*_cau_hinh_chung.csv` | Điểm từng cấu hình trên A, trên B và trung bình; căn cứ chọn cấu hình chung |
+| | `cv_summary.csv`, `*_cv_raw.csv`, `kich_thuoc_fold.csv` | Tổng hợp kiểm định chéo, điểm từng fold |
+| | `knn_qua_khop_theo_k.*`, `knn_truoc_sau_khac_phuc.csv` | Chênh lệch train–kiểm định theo k; ba mốc của KNN |
+| | `*_search.joblib` | Kết quả tìm kiếm lưới, dùng khi `RESTORE_SEARCHES = True` |
+| Tối ưu | `knn_ablation*`, `mutual_information_train.*`, `knn_learning_curve.*`, `neighbors_benchmark*.csv` | Bốn biến thể, mutual information, đường cong học tập, tốc độ tìm láng giềng |
+| Đánh giá | `comparison.csv` | **Bảng tổng hợp chính**: train, kiểm định chéo, test |
+| | `bon_chi_so_train_cv_test.csv` | Bốn chỉ số trên ba phần dữ liệu |
 | | `test_predictions.csv` | Dự đoán của mọi mô hình trên từng mẫu test |
-| | `*_classification_report.csv`, `*_confusion_matrix.png` | Chỉ số theo lớp, ma trận nhầm lẫn |
-| | `knn_errors*.csv`, `knn_confused_pairs.csv` (và bản `knn_final_*`) | Mẫu sai, cặp nhãn hay nhầm |
+| | `*_classification_report.csv`, `*_confusion_matrix.png`, `knn_confused_pairs.csv` | Chỉ số theo lớp, ma trận nhầm lẫn, cặp hay nhầm |
+| | `kiem_dinh_theo_huyen.csv` (chỉ B) | Kết quả khi chia fold theo huyện |
 | Mô hình | `knn_crop.joblib` | Gói mô hình cho demo |
-| | `inference-requirements.txt` | Thư viện tối thiểu để nạp mô hình |
-| Báo cáo | `bang_mo_hinh_bao_cao.csv`, `ket_qua_dataset_hien_co.*` (A), `doi_chieu_hai_dataset.*` (B) | Bảng, hình tổng hợp |
 
-**Cấu trúc `knn_crop.joblib`** (một `dict`): `schema_version` (= 1), `pipeline` (KNN_final đã fit trên toàn bộ train), `features` (thứ tự 7 đặc trưng), `classes`, `training_bounds` (min/max từng đặc trưng trên train), `config`, `selection`, `versions`.
+**Cấu trúc `knn_crop.joblib`** (một `dict`): `pipeline` (KNN đã fit trên toàn bộ tập train), `features` (thứ tự 7 đặc trưng), `classes`, `training_bounds` (min/max từng đặc trưng trên tập train), `config`, `selection`, `versions`.
 
 ---
 
@@ -384,10 +433,10 @@ Mỗi thư mục `outputs/crop_<a|b>_02` có cùng bộ file:
 
 ### 11.1. Cài đặt (một lần)
 
-Python 3.12. Mở PowerShell tại thư mục dự án:
+Cần **Python 3.12**. Mở PowerShell tại thư mục dự án:
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 ```
 
 ```powershell
@@ -395,31 +444,51 @@ python -m venv .venv
 ```
 
 Kiểm tra trước khi chạy:
-- `data/` có đủ hai CSV; thiếu thì notebook báo `FileNotFoundError` ngay ở mục 2.
-- Có `outputs/crop_a_02` và `outputs/crop_b_02` nếu muốn xem kết quả hoặc chạy demo.
+- `data/` có `crop_data1.csv` và `karnataka_crop_dataset_V2.csv`; thiếu thì notebook báo `FileNotFoundError` ngay ở mục 2.
+- `outputs/` có `crop_a_09` và `crop_b_09` nếu muốn xem kết quả hoặc chạy demo.
 
 ### 11.2. Chạy lại notebook
 
 1. Mở `crop.ipynb`, chọn kernel `.venv\Scripts\python.exe`.
-2. Sửa ô cấu hình ở mục 2:
+2. **Trước khi chạy ô nào**, sửa ô cấu hình ở mục 2:
 
    ```python
-   DATA_MODE = 'nguon_a'   # 'nguon_a' cho bộ A, 'nguon_b' cho bộ B
-   RUN_VERSION = '03'      # đặt số mới để không đụng kết quả chuẩn 02
+   DATA_MODE = 'nguon_a'   # chạy A trước, sau đó đổi thành 'nguon_b'
+   RUN_VERSION = '11'      # số mới, để không đụng kết quả lần 09
    ```
 
-3. Chạy lần lượt từ trên xuống; kết quả lưu ở `outputs/crop_<a|b>_<RUN_VERSION>`.
-4. Đổi `DATA_MODE` và chạy lại cho bộ còn lại.
-5. So `comparison.csv` của lần chạy mới với `outputs/crop_*_02/comparison.csv`: các chỉ số phải trùng khớp.
+3. Chọn **Run All**. Kết quả lưu ở `outputs/crop_a_11`.
+4. Khởi động lại kernel, đổi `DATA_MODE = 'nguon_b'`, giữ nguyên `RUN_VERSION`, chạy lại. Kết quả lưu ở `outputs/crop_b_11`.
+5. So `comparison.csv` với bảng ở mục 11.3.
 
-**Notebook cố ý báo lỗi** (cơ chế chống ghi đè) khi:
-- đã có `<model>_search.joblib` → không fit lại mô hình đó;
-- đã có `comparison.csv` hoặc `test_predictions.csv` → không huấn luyện/tuning thêm sau khi mở test;
-- đã có `knn_crop.joblib` hoặc file zip → không ghi đè.
+Thời gian đo trên máy Ryzen 7 5800H: khoảng **5 phút cho A, 11 phút cho B**.
 
-Gặp các lỗi này nghĩa là thư mục chạy đã có kết quả: đặt `RUN_VERSION` mới. **Không xóa hoặc sửa `outputs/crop_*_02`.** Khi kernel tắt giữa chừng, đặt `RESTORE_SEARCHES = True` ở mục 7 để nạp lại kết quả đã lưu.
+### 11.3. Kết quả phải khớp
 
-**Tái lập:** seed 42 và `n_jobs=1` cho kết quả lặp lại trên cùng phiên bản thư viện. Tập test A/B đã được xem trong các lần phát triển trước, nên chạy lại với cùng cách chia **không tạo ra test độc lập mới**.
+Cột `cv_f1_macro` và `test_f1_macro` trong `comparison.csv` (đơn vị trong tệp là 0–1, bảng dưới đã đổi sang %):
+
+| Mô hình | A: kiểm định | A: test | B: kiểm định | B: test |
+|---|---|---|---|---|
+| KNN | 97,50 | 98,16 | 78,53 | 80,67 |
+| Gaussian NB | 99,37 | 99,54 | 76,66 | 77,08 |
+| Decision Tree | 97,85 | 96,39 | 85,93 | 87,20 |
+| Random Forest | 99,42 | 99,32 | 87,34 | 89,33 |
+
+Seed 42 và `n_jobs = 1` cho kết quả lặp lại khi dùng đúng phiên bản trong `requirements.txt`. Chỉ thời gian đo thay đổi theo máy.
+
+### 11.4. Khi notebook báo lỗi
+
+Notebook **cố ý báo lỗi** để chống ghi đè:
+
+| Lỗi | Nguyên nhân | Cách xử lý |
+|---|---|---|
+| `Test đã được đánh giá…` | Thư mục đã có `comparison.csv` hoặc `test_predictions.csv` | Đặt `RUN_VERSION` mới, khởi động lại kernel |
+| `Đã có kết quả … nạp lại hoặc giữ riêng…` | Đã có `<model>_search.joblib` | Đặt `RUN_VERSION` mới, hoặc `RESTORE_SEARCHES = True` nếu kernel tắt giữa chừng |
+| `Thư mục đã có cấu hình khác…` | Đổi tham số nhưng dùng lại số cũ | Đặt `RUN_VERSION` mới |
+
+**Không xóa hoặc sửa `outputs/crop_*_09`**: demo và báo cáo dùng hai thư mục này.
+
+Trên Windows, log có thể hiện vài dòng `KeyError` của `resource_tracker` (joblib) khi dọn tệp tạm. Các dòng này không ảnh hưởng kết quả.
 
 ---
 
@@ -428,83 +497,81 @@ Gặp các lỗi này nghĩa là thư mục chạy đã có kết quả: đặt 
 ### 12.1. Chạy
 
 ```powershell
-.\.venv\Scripts\streamlit.exe run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Trình duyệt mở `http://localhost:8501`. Ứng dụng **chỉ nạp mô hình đã lưu**, không huấn luyện lại. Tắt bằng `Ctrl + C` trong cửa sổ PowerShell.
+Trình duyệt mở `http://localhost:8501`. Ứng dụng **chỉ nạp mô hình đã lưu** ở lần 09, không huấn luyện lại. Tắt bằng `Ctrl + C` trong cửa sổ PowerShell.
 
 ### 12.2. Giao diện
-
-Phong cách **sổ tay nông trại**: nền kem, xanh cỏ dịu, nâu gỗ, tiêu đề font Lora, chữ thân font Nunito.
 
 | Thành phần | Chức năng |
 |---|---|
 | **Bộ dữ liệu** | Chuyển giữa bộ A và B, mỗi bộ có mô hình riêng |
-| Tab **Gợi ý cây trồng** | Khung **Chỉ số đất và khí hậu**: nhập 7 chỉ số (dấu ? cho biết khoảng train), hoặc bấm: |
-| | • **Mẫu thật từ tập test**: lấy ngẫu nhiên một mẫu test, kết quả hiện kèm nhãn thật và đúng/sai |
-| | • **Ngẫu nhiên trong khoảng**: sinh từng giá trị ngẫu nhiên trong khoảng min–max của train |
-| | • **Mẫu ví dụ**: N=85, P=40, K=40, 26 °C, 80%, pH 6,5, 200 mm (cùng mẫu với notebook mục 17) |
-| | Khung **Cây trồng được gợi ý**: chỉ hiện cây có phiếu (tối đa 3); mỗi thẻ có biểu tượng, tên, hạng, thanh điểm phiếu; thẻ hạng 1 viền vàng. Cảnh báo khi giá trị ngoài khoảng train hoặc có nhãn đồng điểm |
-| | Khung **Láng giềng gần nhất trong tập train**: các láng giềng KNN dùng để bỏ phiếu, khoảng cách và 7 chỉ số |
-| Tab **Thông tin mô hình** | Cấu hình KNN_final; F1 macro CV/test, Accuracy, số mẫu test; bảng so sánh với Gaussian NB, Decision Tree, Random Forest; cách đọc kết quả |
+| Tab **Gợi ý cây trồng** | Nhập 7 chỉ số (dấu ? cho biết khoảng trong tập train), hoặc bấm một trong ba nút: |
+| | • **Mẫu thật từ tập test**: lấy ngẫu nhiên một mẫu test, hiện kèm nhãn thật và đúng/sai |
+| | • **Ngẫu nhiên trong khoảng**: sinh từng giá trị trong khoảng min–max của tập train |
+| | • **Mẫu ví dụ**: N = 85, P = 40, K = 40, 26 °C, 80%, pH 6,5, 200 mm (cùng mẫu với notebook) |
+| | Khung **Cây trồng được gợi ý**: tối đa 3 cây có phiếu, ghi số láng giềng bỏ phiếu. Cảnh báo khi giá trị ngoài khoảng tập train hoặc có nhãn đồng điểm |
+| | Khung **Láng giềng gần nhất trong tập train**: 15 láng giềng, khoảng cách và 7 chỉ số |
+| Tab **Thông tin mô hình** | Cấu hình KNN; F1 macro kiểm định chéo và test; bảng so với ba mô hình khác; cách đọc kết quả |
 
-**Kiểm tra đầu vào** (giống notebook mục 16): đủ 7 trường, số hữu hạn; N, P, K, rainfall không âm; humidity trong [0, 100], ph trong [0, 14]. Nhãn có điểm 0 không được hiện, nên số thẻ có thể ít hơn 3. Đổi bộ dữ liệu hoặc sửa tay một chỉ số thì thông báo nhãn thật của mẫu test cũ tự ẩn.
+**Tên cây:** demo hiện tên tiếng Việt, báo cáo dùng nhãn tiếng Anh gốc. Các cặp dễ quên: jute = Đay, blackgram = Đậu mười, mungbean = Đậu xanh, mothbeans = Đậu ô đầu, chickpea = Đậu gà, pigeonpeas = Đậu triều, kidneybeans = Đậu tây, lentil = Đậu lăng, muskmelon = Dưa lưới.
 
-### 12.3. Kịch bản demo 2 phút (đã chạy thử)
+**Kiểm tra đầu vào:** đủ 7 trường, số hữu hạn; N, P, K, rainfall không âm; humidity trong [0, 100], ph trong [0, 14].
+
+### 12.3. Kịch bản demo 2 phút
 
 | Bước | Thao tác | Kết quả mong đợi | Nói gì |
 |---|---|---|---|
-| 1 | Chọn **Bộ B**, bấm **Mẫu ví dụ** | Lúa, điểm phiếu 100% | "Cả 5 láng giềng gần nhất đều là rice, trùng notebook." |
-| 2 | Cuộn xuống bảng láng giềng | 5 dòng, đều là Lúa | "KNN giải thích được dự đoán bằng chính các mẫu train này." |
-| 3 | Chọn **Bộ A**, bấm **Mẫu thật từ tập test** | Thẻ gợi ý + thông báo xanh "dự đoán đúng" (đa số trường hợp) | "Mẫu này mô hình chưa từng học; KNN A đúng 430/440 mẫu test." |
-| 4 | Sửa **Lượng mưa** thành 900 | Cảnh báo vàng: ngoài khoảng train [20,21; 298,56] | "Mô hình vẫn trả lời nhưng cảnh báo vì đang ngoại suy." |
-| 5 | Mở tab **Thông tin mô hình** | Cấu hình k=3, Manhattan…; bảng so sánh | "Gaussian NB cao hơn; nhóm giải thích ở mục 3.4.6." |
+| 1 | **Bộ A**, bấm **Mẫu ví dụ** | Đay 11/15, Lúa 4/15 | "Trong 15 láng giềng gần nhất có 11 mẫu jute và 4 mẫu rice. Đây cũng là cặp KNN hay nhầm nhất trên A." |
+| 2 | Cuộn xuống bảng láng giềng | 15 dòng | "KNN giải thích dự đoán bằng chính các mẫu này." |
+| 3 | Chuyển **Bộ B**, giữ nguyên số | Ngô 8/15, Lúa 7/15 | "Cùng đầu vào nhưng kết quả khác, vì B không có cây đay và lúa của B có lượng mưa cao hơn. Hai cây chênh một phiếu nên coi là gần ngang nhau." |
+| 4 | Bấm **Mẫu thật từ tập test** | Thẻ gợi ý kèm thông báo đúng hoặc sai | "Mô hình chưa học mẫu này. Trên B, KNN đúng 1.658/1.988 mẫu test." |
+| 5 | Về **Bộ A**, sửa **Lượng mưa** thành 900 | Cảnh báo ngoài khoảng [20,21; 298,56] | "Mô hình vẫn trả lời nhưng cảnh báo vì dữ liệu train không có vùng này." |
+| 6 | Mở tab **Thông tin mô hình** | k = 15, Manhattan, MinMaxScaler; bảng so sánh | "Hai bộ dùng chung cấu hình, huấn luyện riêng." |
 
-Nếu bước 3 ra **sai** (hiếm, A sai 10/440): đó là cơ hội tốt để nói về phân tích lỗi, ví dụ cặp rice–jute.
+Nếu bước 4 ra **sai** (trên B khoảng 1/6 số mẫu): dùng luôn để nói về phân tích lỗi, ví dụ coconut–banana. **Phương án dự phòng:** chụp sẵn màn hình các bước trên.
 
 ---
 
 ## 13. Báo cáo
 
-`nhom08m.docx` (60 trang, kèm `nhom08m.pdf`) theo mẫu ICTU:
+`baocaoML-v1.docx` (kèm `baocaoML-v1.pdf`, 83 trang) theo mẫu ICTU:
 
-| Phần | Nội dung chính |
-|---|---|
-| Đầu báo cáo | Bìa, mục lục, phân công nhiệm vụ, danh mục từ viết tắt, danh mục hình, danh mục bảng |
-| Mở đầu | Lý do, mục tiêu, dữ liệu, bố cục |
-| Chương 1. Cơ sở lý thuyết | Học máy, dữ liệu và EDA, tiền xử lý, quá trình học và tổng quát hóa, quy trình học máy |
-| Chương 2. Phương pháp KNN | Phát biểu bài toán, dữ liệu, thuật toán KNN, các mô hình so sánh, quy trình huấn luyện |
-| Chương 3. Thử nghiệm và đánh giá | 3.1 điều kiện thực nghiệm · 3.2 khảo sát dữ liệu · 3.3 kết quả và lỗi · 3.4 cải tiến KNN · 3.5 lưu mô hình và demo |
-| Kết luận | Kết quả, hạn chế, hướng phát triển, việc sử dụng AI |
-| Tài liệu tham khảo | 14 nguồn |
-
-Bảng 3.1–3.17 và Hình 3.1–3.13 lấy từ `outputs/crop_*_02` (Hình 3.10 được vẽ lại từ `knn_cv.csv` để có nhãn trục). Hình 3.14–3.15 là ảnh chụp demo (`docs/hinh_bao_cao/`), Bảng 3.18 ghi kết quả chạy thử demo. Mọi bản trước khi sửa nằm trong `backups/`.
-
-**Bản `nhom08m` khác bản `nhom 08` ở đâu** (sau rà soát độc lập bằng 4 sub agent và một agent kiểm chứng):
-- Viết lại lý giải KNN thua NB (độc lập trong lớp thay vì "dữ liệu Gaussian"), thêm kiểm định McNemar và so sánh theo fold (mục 3.4.6).
-- Nói rõ ablation lạc quan, bề mặt điểm phẳng, B ⊂ A 88% với 5 cặp nhãn đổi tên, chia theo nhóm chỉ là phòng ngừa, learning curve 25% lấy mẫu không phân tầng.
-- Vẽ lại Hình 3.10, mọi bảng/hình được nhắc trong lời văn, tài liệu tham khảo đánh số theo thứ tự trích (không ghi ngày truy cập), bỏ MSE khỏi danh mục viết tắt, sửa các lỗi câu chữ.
+| Phần | Trang in | Nội dung chính |
+|---|---|---|
+| Đầu báo cáo | i–x | Lời cảm ơn, mục lục, phân công, danh mục, Mở đầu |
+| Chương 1 | 1–19 | Cơ sở lý thuyết: học máy, dữ liệu, tiền xử lý, tổng quát hóa, ba mô hình đối chiếu, đánh giá |
+| Chương 2 | 20–32 | Bài toán, dữ liệu, KNN, quy tắc chọn cấu hình, quy trình huấn luyện, thiết kế demo |
+| Chương 3 | 33–66 | Khảo sát dữ liệu, kết quả, phân tích lỗi, tối ưu KNN, demo, thảo luận và hạn chế |
+| Kết luận | 67 | Kết quả, hạn chế, hướng phát triển |
+| Tài liệu tham khảo | 68 | 13 nguồn |
+| Phụ lục A–C | 69–72 | Mã nguồn, khai báo AI, kết quả theo fold và theo lớp |
 
 **Bản đồ "tiêu chí chấm → nằm ở đâu trong báo cáo":**
 
-| Tiêu chí | Mục báo cáo |
-|---|---|
-| Phát biểu bài toán, mục tiêu – chỉ số | 2.1, Bảng 2.1 |
-| Nguồn, từ điển dữ liệu | 2.2.1–2.2.2, Bảng 2.2–2.3 |
-| EDA, quan hệ đặc trưng – nhãn | 3.2.1–3.2.3, Hình 3.1–3.7 |
-| Chất lượng dữ liệu, trước – sau | 3.2.4, Bảng 3.3–3.4 |
-| Chia dữ liệu, chống rò rỉ | 2.2.4, 3.1.1, Bảng 3.1 |
-| Thuật toán, baseline | 2.3–2.4, Bảng 2.4–2.5 |
-| CV, test, so sánh mô hình | 3.3.1–3.3.2, Bảng 3.5–3.7 |
-| Phân tích lỗi, quá khớp | 3.3.3, Hình 3.8–3.9, Bảng 3.8 |
-| Hạn chế – giải pháp | 3.4.1, Bảng 3.9 |
-| Tối ưu siêu tham số | 3.4.2, Bảng 3.10, Hình 3.10 |
-| Cải tiến đặc trưng, ablation | 3.4.3–3.4.4, Bảng 3.11–3.13, Hình 3.11–3.12 |
-| Learning curve, tổng quát hóa | 3.4.5–3.4.6, Bảng 3.14–3.16, Hình 3.13 |
-| Không vượt baseline – giải thích | 3.4.6 |
-| Demo | 3.5, Hình 3.14–3.15, Bảng 3.18 |
-| Tái lập, trung thực | 3.1.3 |
-| Sử dụng AI | Kết luận (đoạn cuối) |
+| Tiêu chí | Mục báo cáo | Trang |
+|---|---|---|
+| Phát biểu bài toán, mục tiêu – chỉ số | 2.1, Bảng 2.1 | 20–21 |
+| Nguồn, từ điển dữ liệu | 2.2.1–2.2.2, Bảng 2.2–2.3 | 21–22 |
+| Làm sạch, chống rò rỉ | 2.2.3–2.2.4 | 22–23 |
+| Nguyên lý KNN | 2.3.1–2.3.3 | 24–26 |
+| Quy tắc chọn cấu hình | 2.3.4, Bảng 2.4 | 27–28 |
+| Mô hình cơ sở và đối chiếu | 1.5, 2.4, Bảng 2.5 | 14–16, 28 |
+| Chia dữ liệu, môi trường, chạy lại | 3.1, Bảng 3.1 | 33–34 |
+| Khảo sát, chất lượng dữ liệu | 3.2, Hình 3.1–3.6, Bảng 3.2–3.4 | 34–40 |
+| Kiểm định chéo, quá khớp | 3.3.1–3.3.2, Bảng 3.5–3.8 | 40–44 |
+| Test, so với baseline, McNemar | 3.3.3, Bảng 3.9, Hình 3.7 | 44–46 |
+| So với nghiên cứu khác | 3.3.3, Bảng 3.10 | 46–47 |
+| Phân tích lỗi, kiểm tra theo huyện | 3.3.4, Bảng 3.11–3.12, Hình 3.8–3.9 | 47–50 |
+| Hạn chế ban đầu – giải pháp | 3.4.1, Bảng 3.13–3.14 | 50–52 |
+| Tối ưu siêu tham số | 3.4.2, Bảng 3.15–3.16, Hình 3.10–3.11 | 52–56 |
+| Chọn đặc trưng, đóng góp từng thay đổi | 3.4.3–3.4.4, Bảng 3.17–3.18 | 56–58 |
+| Đường cong học tập, tốc độ | 3.4.5, Bảng 3.19–3.20, Hình 3.12 | 58–60 |
+| Lựa chọn mô hình cuối | 3.4.6 | 60–61 |
+| Demo | 2.6, 3.5, Hình 3.13–3.14, Bảng 3.22 | 30–31, 61–64 |
+| Thảo luận, hạn chế | 3.6, Bảng 3.23 | 64–66 |
+| Sử dụng AI | Phụ lục B, Bảng B.1 | 70 |
 
 ---
 
@@ -512,32 +579,34 @@ Bảng 3.1–3.17 và Hình 3.1–3.13 lấy từ `outputs/crop_*_02` (Hình 3.1
 
 Mỗi mục là "đủ để trả lời vấn đáp"; chi tiết hơn ở Chương 1–2 của báo cáo.
 
-**KNN (K-Nearest Neighbors).** Không học tham số; lúc `fit` chỉ lưu dữ liệu train. Khi dự đoán: tính khoảng cách từ mẫu mới tới mọi mẫu train → lấy k mẫu gần nhất → bỏ phiếu. Điểm của lớp c = tổng trọng số láng giềng thuộc c / tổng trọng số; `predict_proba` trả về các điểm này.
-- **k nhỏ** nhạy với nhiễu; **k lớn** làm mờ ranh giới lớp, lớp nhỏ bị lấn át (B với k = 31 chỉ đạt 0,95629).
+**KNN (K-Nearest Neighbors).** Lúc `fit`, KNN chỉ lưu và sắp xếp dữ liệu train. Khi dự đoán: tính khoảng cách từ mẫu mới tới các mẫu train → lấy k mẫu gần nhất → bỏ phiếu. Điểm của lớp c = số phiếu của c / tổng số phiếu.
+- **k nhỏ** nhạy với nhiễu, dễ quá khớp. **k lớn** làm ranh giới lớp mờ đi, dễ dưới khớp. Trên B, k = 1 chênh 23,96 điểm giữa train và kiểm định, k = 31 chỉ còn 3,45 điểm nhưng điểm kiểm định giảm còn 76,70%.
 - **uniform**: mỗi láng giềng 1 phiếu. **distance**: trọng số 1/khoảng cách, láng giềng gần nặng hơn.
-- **Khoảng cách Minkowski** bậc p: d(x, z) = (Σ|xⱼ − zⱼ|ᵖ)^(1/p). p = 1 là **Manhattan**, p = 2 là **Euclidean**.
-- **Độ phức tạp:** fit gần như không tốn; dự đoán brute là O(n·d) cho mỗi mẫu. KD-Tree/Ball-Tree tăng tốc truy vấn khi số chiều thấp.
+- **Khoảng cách Minkowski** bậc p: d(x, z) = (Σ|xⱼ − zⱼ|ᵖ)^(1/p). p = 1 là **Manhattan** (tổng chênh lệch tuyệt đối), p = 2 là **Euclidean**.
+- **Độ phức tạp:** brute tốn O(n·d) cho mỗi mẫu. KD-Tree chia không gian thành cây nhị phân để bỏ qua vùng xa, hiệu quả khi số chiều thấp như 7.
 
-**Chuẩn hóa thang đo.** KNN tính khoảng cách trực tiếp nên đặc trưng có số lớn (rainfall, K) lấn át đặc trưng số nhỏ (ph).
-- **z-score (StandardScaler):** (x − μ)/σ → mọi cột trung bình 0, SD 1 → mọi đặc trưng ngang nhau.
-- **min–max (MinMaxScaler):** (x − min)/(max − min) → về [0, 1].
-- Ở dự án này StandardScaler **kém nhất** vì làm ph và temperature (ít thông tin nhất theo MI) nặng ngang K và rainfall.
+**Phiếu tự bầu.** Khi chấm lại phần train, mỗi mẫu cách chính nó 0 đơn vị nên luôn là láng giềng gần nhất và tự bầu cho mình. Với k = 1 hoặc trọng số theo khoảng cách, điểm train luôn 100%. Với bỏ phiếu đồng đều, phiếu này chiếm 1/k.
 
-**Gaussian Naive Bayes.** Dùng định lý Bayes, giả định các đặc trưng độc lập có điều kiện theo lớp; mỗi đặc trưng trong mỗi lớp là một phân bố chuẩn (học trung bình, phương sai). `var_smoothing` cộng thêm một lượng nhỏ vào phương sai để ổn định.
+**Chuẩn hóa thang đo.** KNN cộng chênh lệch của các đặc trưng, nên đặc trưng có số lớn lấn át đặc trưng số nhỏ. Trên tập train B ở thang gốc, riêng lượng mưa chiếm khoảng 75% khoảng cách Manhattan.
+- **StandardScaler (z-score):** (x − μ)/σ → mọi cột có trung bình 0, độ lệch chuẩn 1.
+- **MinMaxScaler:** (x − min)/(max − min) → về [0, 1].
+- Điểm kiểm định cao nhất trên B: MinMaxScaler 78,53%, StandardScaler 77,13%, thang gốc 72,57%.
 
-**Decision Tree / Random Forest.** Cây chia dữ liệu theo ngưỡng để giảm độ hỗn tạp Gini = 1 − Σp_c². Cây sâu dễ quá khớp. Random Forest = nhiều cây (200) học trên mẫu bootstrap và tập con đặc trưng ngẫu nhiên, bỏ phiếu → ổn định hơn một cây.
+**Gaussian Naive Bayes.** Dùng định lý Bayes, giả định các đặc trưng độc lập có điều kiện theo lớp; mỗi đặc trưng trong mỗi lớp là một phân bố chuẩn. `var_smoothing` cộng một lượng nhỏ vào phương sai để phép tính ổn định.
 
-**Kiểm định chéo (CV) 5 fold.** Chia train thành 5 phần; lần lượt học trên 4, kiểm định trên 1; báo cáo trung bình ± SD. Dùng để **chọn cấu hình**; test chỉ dùng một lần ở cuối. `StratifiedGroupKFold` = giữ tỷ lệ lớp + không tách một nhóm ra hai phía.
+**Decision Tree / Random Forest.** Cây chia dữ liệu theo ngưỡng để giảm độ hỗn tạp Gini = 1 − Σp_c². Cây sâu dễ quá khớp. Random Forest gồm 200 cây, mỗi cây học trên mẫu bootstrap và tập con đặc trưng ngẫu nhiên, rồi lấy trung bình xác suất → ổn định hơn một cây.
 
-**Rò rỉ dữ liệu.** Thông tin của dữ liệu kiểm định/test lọt vào bước học (ví dụ fit scaler trên toàn bộ dữ liệu trước khi chia, chọn đặc trưng bằng nhãn của toàn bộ dữ liệu, cùng bản ghi ở cả train và test) → điểm bị thổi phồng. Phòng tránh: Pipeline, chia theo nhóm, khảo sát trên train.
+**Kiểm định chéo 5 fold.** Chia tập train thành 5 phần; lần lượt học trên 4, kiểm định trên 1; báo cáo trung bình ± SD. Dùng để **chọn cấu hình**. Phân tầng giữ tỷ lệ các lớp ở mỗi fold gần với toàn tập.
 
-**Chỉ số.** Accuracy = số đúng / tổng. Với lớp c: precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN). **F1 macro** = trung bình F1 các lớp (mỗi lớp ngang nhau).
+**Rò rỉ dữ liệu.** Thông tin của phần kiểm định hoặc tập test lọt vào bước học, làm điểm bị thổi phồng. Ví dụ: tính min/max trên toàn bộ dữ liệu trước khi chia. Phòng tránh bằng Pipeline và khảo sát chỉ trên tập train.
 
-**Mutual information (MI).** Đo mức phụ thuộc giữa một đặc trưng và nhãn (kể cả phi tuyến); = 0 khi độc lập. `SelectKBest(mutual_info_classif, k=5)` giữ 5 đặc trưng MI cao nhất, đặt trong Pipeline nên fit lại theo fold.
+**Chỉ số.** Accuracy = số đúng / tổng. Với lớp c: precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN). **F1 macro** = trung bình F1 các lớp. Ví dụ banana trên B: recall 97,5% (tìm được gần hết) nhưng precision 74,1% (nhiều mẫu coconut, papaya bị gán nhầm vào).
 
-**Quá khớp / dưới khớp, learning curve.** Quá khớp: tốt trên tập học, kém trên kiểm định. Dưới khớp: kém cả hai. Learning curve vẽ điểm theo số mẫu học: hai đường cùng tăng và gần nhau như B → thiếu dữ liệu, không quá khớp.
+**Kiểm định McNemar.** So hai mô hình trên cùng tập test, chỉ nhìn các mẫu mà một mô hình đúng và mô hình kia sai. Nếu hai số này lệch nhau nhiều thì khác biệt khó do ngẫu nhiên. **Hiệu chỉnh Bonferroni:** làm nhiều phép so sánh thì phải siết ngưỡng, tương đương nhân p với số phép.
 
-**Ablation.** Bật/tắt từng thay đổi trên cùng fold, cùng chỉ số để đo đóng góp riêng của từng thay đổi.
+**Mutual information (MI).** Đo mức phụ thuộc giữa một đặc trưng và nhãn, kể cả phi tuyến; bằng 0 khi độc lập. `SelectKBest` giữ 5 đặc trưng MI cao nhất, đặt trong Pipeline nên chọn lại ở từng fold.
+
+**Quá khớp / dưới khớp.** Quá khớp: tốt trên phần train, kém trên phần kiểm định (Random Forest trên B chênh 12,66 điểm). Dưới khớp: kém ở cả hai (Gaussian NB trên B: train 77,44%, kiểm định 76,66%).
 
 ---
 
@@ -545,31 +614,33 @@ Mỗi mục là "đủ để trả lời vấn đáp"; chi tiết hơn ở Chư�
 
 ### 15.1. Cách giảng viên chấm (tóm tắt `tieuchicham.docx`, Bài thi kết thúc)
 
-- **Tiêu chí nhóm [N] 1–5:** hoàn thiện, quy trình đúng, chạy lại được, kết quả (vượt baseline hoặc giải thích), báo cáo. Giảng viên hỏi nhanh từng người; **điểm cá nhân = MIN(điểm nhóm, mức hiểu của chính bạn)** → sản phẩm tốt nhưng không giải thích được thì vẫn mất điểm.
-- **Tiêu chí cá nhân [CN] 6–10:** trình bày + demo, giải thích phương pháp **kể cả phần của thành viên kia**, phân tích kết quả và hạn chế, trả lời phản biện, thực hành tại chỗ trên mã của nhóm; đóng góp thể hiện qua bảng phân công và lịch sử commit/nhật ký.
-- **Liêm chính:** báo cáo đã ghi phạm vi dùng AI; mỗi người phải giải thích được mọi đoạn mã và nội dung đã nộp.
+- **Tiêu chí nhóm [N] 1–5:** hoàn thiện, quy trình đúng, chạy lại được, kết quả, báo cáo. Giảng viên hỏi nhanh từng người; **điểm cá nhân = MIN(điểm nhóm, mức hiểu của chính bạn)**.
+- **Tiêu chí 3:** giảng viên **chạy lại trước buổi bảo vệ**. Không chạy được hoặc kết quả khác xa báo cáo thì tiêu chí 3 tối đa 0,25 và tiêu chí 4 tối đa 0,5.
+- **Tiêu chí cá nhân [CN] 6–10:** trình bày và demo, giải thích phương pháp **kể cả phần của thành viên kia**, phân tích kết quả và hạn chế, trả lời phản biện, thực hành tại chỗ trên mã của nhóm.
+- **Liêm chính:** báo cáo ghi phạm vi dùng AI ở Bảng B.1; mỗi người phải giải thích được mọi đoạn mã và nội dung đã nộp.
 
 ### 15.2. Kịch bản trình bày 10 phút
 
-Phân vai theo bảng phân công; nhóm có thể đổi người nhưng **mỗi người phải trả lời được toàn bộ**.
+Phân vai theo bảng phân công; **mỗi người phải trả lời được toàn bộ**.
 
 | Thời gian | Người | Nội dung | Điểm nhấn / số liệu nên nói |
 |---|---|---|---|
-| 0:00–1:30 | Minh | Bài toán, mục tiêu, chỉ số | Phân loại 7 đầu vào → nhãn; KNN chính, Gaussian NB cơ sở; F1 macro vì B lệch lớp |
-| 1:30–4:00 | Thịnh | Dữ liệu và khảo sát | A 2.200/22 lớp, B 1.796 → 1.693 (103 trùng); 1.494 nhóm chung, 498 nhóm khác nhãn → không gộp; K cao của apple/grapes được giữ dù IQR gắn cờ |
-| 4:00–6:30 | Minh | Quy trình và kết quả | Chia theo nhóm, 5 fold, Pipeline; 162 cấu hình; KNN CV 0,98366 / 0,99566, test 0,97714 / 0,99760; so với NB |
-| 6:30–7:30 | Thịnh | Phân tích lỗi | rice → jute 4 mẫu (một mẫu cả 4 mô hình sai); DT B jackfruit recall 0,20 dù Accuracy 98,53% |
-| 7:30–8:30 | Minh | Cải tiến và chọn mô hình | Ablation: tối ưu cấu hình +1,33 / +3,82; MI chỉ có ích với cấu hình ban đầu B; KNN_final = tuned_7; vì sao thua NB |
-| 8:30–10:00 | Thịnh | Demo + giới hạn | Kịch bản 12.3 (bước 1, 3, 4); giới hạn: B chưa rõ nguồn gốc nhãn, A/B chồng lặp, test đã xem, thiếu địa điểm/đơn vị |
+| 0:00–1:00 | Minh | Bài toán, mục tiêu, chỉ số | 7 đầu vào → tên cây; KNN chính, Gaussian NB cơ sở; F1 macro vì B lệch lớp |
+| 1:00–3:00 | Thịnh | Dữ liệu và khảo sát | A 2.200 mẫu, 22 lớp, tách rõ; B 9.940 mẫu, 18 cây chung với A, bán tổng hợp; cặp lớp giao nhau 4/231 so với 22/153 |
+| 3:00–5:00 | Minh | Quy trình và quy tắc chọn | 5 fold, Pipeline, một cấu hình chung; 162 cấu hình, xét 72; quy tắc hai bước → k = 15 |
+| 5:00–6:30 | Minh | Kết quả | Test 98,16% trên A, 80,67% trên B; hơn Gaussian NB 3,59 điểm trên B; Random Forest cao nhất trên B |
+| 6:30–7:30 | Thịnh | Phân tích lỗi | rice → jute trên A; coconut, papaya → banana trên B; 91,82% lỗi nằm ở các cặp giao nhau |
+| 7:30–8:15 | Minh | Đóng góp của tối ưu | +0,47 / +4,08 điểm, chủ yếu nhờ Manhattan và MinMaxScaler; k = 15 thu hẹp chênh lệch từ 7,91 xuống 4,05 |
+| 8:15–10:00 | Thịnh | Demo và giới hạn | Kịch bản 12.3 bước 1, 3, 5; giới hạn: B bán tổng hợp, huyện mới còn 73,98%, mẫu test đã từng xem |
 
-**Bản rút gọn 5 phút:** 0:00–1:00 bài toán (Minh) → 1:00–2:00 dữ liệu và lý do không gộp (Thịnh) → 2:00–3:30 quy trình + bảng kết quả + so baseline (Minh) → 3:30–5:00 demo bước 1 và 3 (Thịnh).
+**Bản rút gọn 5 phút:** 0:00–0:45 bài toán (Minh) → 0:45–1:45 hai bộ dữ liệu (Thịnh) → 1:45–3:30 quy tắc chọn, bảng kết quả (Minh) → 3:30–5:00 demo bước 1 và 3, một câu về giới hạn (Thịnh).
 
 ### 15.3. Mẹo khi trả lời
 
-- Trả lời theo khung: **kết luận → bằng chứng (số liệu, mục báo cáo) → giới hạn**. Ví dụ: "KNN thua NB (kết luận); A thấp hơn 1,01 điểm CV, 1,83 điểm test (bằng chứng, mục 3.4.6); đây là giải thích dựa trên cơ chế, chưa có thí nghiệm riêng (giới hạn)."
+- Trả lời theo khung: **kết luận → bằng chứng (số liệu, mục báo cáo) → giới hạn**. Ví dụ: "Trên B, KNN tốt hơn Gaussian NB (kết luận); cao hơn 3,59 điểm trên tập test, McNemar p < 0,001 (bằng chứng, mục 3.3.3); nhưng B là dữ liệu bán tổng hợp (giới hạn)."
 - Không biết thì nói rõ phần đã kiểm chứng và phần chưa; **không bịa số liệu**.
-- Luôn phân biệt **CV** (chọn mô hình) và **test** (đối chiếu cuối); **điểm phiếu** khác **xác suất**.
-- Khi giảng viên chỉ vào một hình: nói trục là gì, điểm nào cao nhất/thấp nhất, kết luận gì.
+- Luôn phân biệt **kiểm định chéo** (chọn cấu hình) và **test** (đối chiếu cuối); **số phiếu** khác **xác suất**.
+- Khi giảng viên chỉ vào một hình: nói trục là gì, điểm nào cao nhất, thấp nhất, rút ra kết luận gì.
 
 ---
 
@@ -578,144 +649,180 @@ Phân vai theo bảng phân công; nhóm có thể đổi người nhưng **mỗ
 <details>
 <summary><b>1. Vì sao chọn KNN?</b></summary>
 
-Đề tài nghiên cứu KNN. Dữ liệu nhỏ (≈ 2.000 mẫu), 7 đặc trưng số, nên KNN chạy nhanh và giải thích được dự đoán qua các mẫu train cụ thể. KNN không giả định dạng phân bố. Đây là lựa chọn để nghiên cứu, không khẳng định KNN tốt nhất (mục 2.3.1).
+Đề tài nghiên cứu KNN. Bảy đầu vào đều là số, dữ liệu cỡ vài nghìn mẫu, và mỗi dự đoán giải thích được bằng các mẫu láng giềng cụ thể. Nhóm không khẳng định KNN tốt nhất (mục 2.3.1).
 </details>
 
 <details>
-<summary><b>2. KNN thua baseline, dự án có thất bại không?</b></summary>
+<summary><b>2. Random Forest tốt hơn trên B, sao vẫn dùng KNN?</b></summary>
 
-Không. Tiêu chí chấm chấp nhận khi giải thích được lý do. Báo cáo thừa nhận khác biệt trên A có ý nghĩa (5/5 fold, McNemar p ≈ 0,008) và nêu ba nguyên nhân (mục 3.4.6): trong từng lớp các đặc trưng gần như độc lập (đúng giả định Naive Bayes); KNN dùng một khoảng cách chung cho mọi lớp; có mẫu khó cả 4 mô hình cùng sai. Nếu chỉ cần độ chính xác thì nên dùng Gaussian NB, báo cáo nói rõ.
+KNN là đối tượng nghiên cứu, và demo cần chỉ ra căn cứ của từng gợi ý. Nếu chỉ ưu tiên độ chính xác, báo cáo ghi rõ nên chọn Random Forest: 89,33% so với 80,67% trên test B (mục 3.4.6).
 </details>
 
 <details>
-<summary><b>2b. Dữ liệu có phải phân bố Gaussian không?</b></summary>
+<summary><b>3. KNN có vượt mô hình cơ sở không?</b></summary>
 
-Không. Trong từng lớp, độ nhọn dư (kurtosis) có trung vị khoảng −1,2 ở cả 7 đặc trưng, gần phân bố đều. Gaussian NB vẫn tốt vì giả định *độc lập có điều kiện* gần đúng và việc học trung bình, phương sai riêng từng lớp đủ để tách lớp.
+Trên B có: cao hơn Gaussian NB 3,59 điểm F1 macro, McNemar p < 0,001, vẫn có ý nghĩa sau hiệu chỉnh. Trên A không: thấp hơn 1,38 điểm, tương ứng 6 mẫu test; khác biệt mất ý nghĩa sau hiệu chỉnh Bonferroni.
 </details>
 
 <details>
-<summary><b>3. Vì sao không chọn mô hình theo điểm test?</b></summary>
+<summary><b>4. Vì sao Gaussian NB rất tốt trên A nhưng kém trên B?</b></summary>
 
-Chọn theo test thì test không còn là dữ liệu "chưa thấy" → điểm lạc quan. Vì vậy chọn theo CV, ghi `selection.json` trước khi mở test, và notebook chặn huấn luyện lại sau khi mở test.
+Trên A các lớp tách rõ nên trung bình và phương sai của từng lớp gần đủ để phân biệt. Trên B, lượng mưa trong từng lớp lệch phải (hệ số bất đối xứng trung bình 1,41, so với −0,01 trên A), trái với giả định phân bố chuẩn, và các lớp chồng lấn nhiều. Đây là giải thích theo cơ chế, chưa có thí nghiệm riêng (mục 3.6.1).
 </details>
 
 <details>
-<summary><b>4. Vì sao chia theo nhóm, không chia ngẫu nhiên từng dòng?</b></summary>
+<summary><b>5. A có 22 cây, vì sao B chỉ có 18?</b></summary>
 
-Có các đầu vào giống nhau (đặc biệt ở B). Chia từng dòng thì bản sao có thể nằm ở cả train và test, KNN chỉ cần nhớ → rò rỉ. Nhóm = các dòng cùng 7 giá trị sau làm tròn 6 chữ số (mục 2.2.4). Trả lời trung thực nếu bị hỏi thêm: sau khi loại trùng mỗi nhóm chỉ còn 1 dòng, nên trên dữ liệu này nó tương đương chia phân tầng thường; nhóm giữ như biện pháp phòng ngừa.
+Nhóm giữ các cây có mặt trong cả hai bộ để hai thực nghiệm cùng đầu vào và cùng nhóm cây trồng. Hai bộ huấn luyện riêng nên không cần bằng số lớp. Nhóm đã thử thêm 4 cây rút ngẫu nhiên cho đủ 22 (arecanut, bajra, sesame, sunflower): cấu hình KNN được chọn và thứ hạng bốn mô hình không đổi, F1 test của KNN trên B là 77,98%.
 </details>
 
 <details>
-<summary><b>5. Vì sao không gộp A và B cho nhiều dữ liệu hơn?</b></summary>
+<summary><b>6. Vì sao phải chuẩn hóa? Vì sao MinMaxScaler?</b></summary>
 
-1.494 nhóm đầu vào xuất hiện ở cả hai, 498 nhóm mang nhãn khác nhau; hệ nhãn cũng khác (groundnut/groundnuts). Gộp tạo mâu thuẫn nhãn và rò rỉ train–test (mục 3.2.4).
+KNN cộng chênh lệch các đặc trưng, nên đặc trưng có số lớn lấn át. Trên B ở thang gốc, riêng lượng mưa chiếm khoảng 75% khoảng cách Manhattan. MinMaxScaler được chọn bằng kiểm định chéo: điểm cao nhất trên B là 78,53%, so với 77,13% của StandardScaler và 72,57% khi giữ thang gốc (Bảng 3.15).
 </details>
 
 <details>
-<summary><b>6. Vì sao giữ các giá trị K bị IQR gắn cờ là ngoại lai?</b></summary>
+<summary><b>7. k = 15 được chọn thế nào?</b></summary>
 
-Nhóm K ≈ 200 thuộc apple và grapes – là đặc điểm thật giúp phân biệt lớp, không phải lỗi đo. IQR chỉ đánh dấu "hiếm" về thống kê, không chứng minh sai (mục 3.2.3–3.2.4).
+Theo quy tắc hai bước. Trong 72 cấu hình, ba cấu hình có điểm trung bình kém mức cao nhất không quá 0,1 điểm: k = 5 (88,03%), k = 11 (88,00%), k = 15 (88,02%). Trong ba cấu hình này, k = 15 có chênh lệch train–kiểm định nhỏ nhất: 2,22 điểm, so với 2,79 và 4,31 (mục 3.4.2).
 </details>
 
 <details>
-<summary><b>7. Vì sao đặt scaler trong Pipeline?</b></summary>
+<summary><b>8. k = 15 làm A giảm 0,56 điểm và độ lệch chuẩn trên B tăng, sao vẫn chọn?</b></summary>
 
-Fit scaler trên toàn bộ train trước khi chia fold thì min/max hoặc trung bình của phần kiểm định lọt vào bước học. Pipeline fit lại scaler trên phần học của từng fold.
+So với k = 5, trung bình hai bộ gần như bằng nhau (88,02 và 88,03%), còn chênh lệch trên B giảm từ 7,91 xuống 4,05 điểm. Quy tắc áp dụng chung cho hai bộ, không chọn riêng cho từng bộ. Độ lệch chuẩn trên B tăng từ 1,26 lên 2,14% là đánh đổi có thật và báo cáo có nêu.
 </details>
 
 <details>
-<summary><b>8. Vì sao StandardScaler lại cho điểm thấp nhất?</b></summary>
+<summary><b>9. Ngưỡng 0,1 điểm lấy từ đâu? Đổi ngưỡng có đổi kết quả không?</b></summary>
 
-Sau z-score, ph và temperature (MI thấp nhất) đóng góp vào khoảng cách ngang với K và rainfall. Giữ thang gốc hoặc MinMaxScaler thì ph (miền hẹp) đóng góp ít hơn (mục 3.4.2).
+Nhóm đặt mức này vì nhỏ hơn nhiều so với độ lệch chuẩn giữa các fold. Ngưỡng được đặt khi đã biết điểm của lưới, nên nhóm kiểm tra độ nhạy: mọi ngưỡng đã thử từ 0,05 đến 0,50 điểm đều cho k = 15; đến 0,7 điểm mới chuyển sang k = 21. Báo cáo nêu đây là một hạn chế.
 </details>
 
 <details>
-<summary><b>9. Vì sao A dùng Manhattan, B dùng Euclidean?</b></summary>
+<summary><b>10. KNN trên B có bị quá khớp không?</b></summary>
 
-GridSearch chọn theo F1 macro CV trên từng bộ. Trên A, Manhattan + thang gốc đạt 0,98366; trên B, Euclidean + MinMax đạt 0,99566. Khác biệt giữa các khoảng cách nhỏ (B: 0,99566 so với 0,99507) nên không khái quát "khoảng cách nào tốt hơn".
+Chênh lệch 4,05 điểm phần lớn do phiếu tự bầu. Bỏ phiếu này, điểm train còn 78,43%, sát điểm kiểm định 78,53% (Bảng 3.16). Điểm train chỉ 82,58% cho thấy vấn đề chính của KNN trên B là các lớp chồng lấn.
 </details>
 
 <details>
-<summary><b>10. k được chọn thế nào? k lớn thì sao?</b></summary>
+<summary><b>11. Vì sao loại trọng số theo khoảng cách vì train 100%, mà Random Forest train 100% vẫn giữ?</b></summary>
 
-Thử 9 giá trị k cùng thang đo, khoảng cách, trọng số (162 tổ hợp), chọn F1 macro CV cao nhất. k = 31 trên B chỉ còn 0,95629 vì lớp nhỏ chỉ ~19–20 mẫu train, vùng 31 láng giềng chứa nhiều lớp khác.
+Quy tắc chọn KNN cần so điểm train giữa các cấu hình; cấu hình luôn 100% thì bước này mất tác dụng. Nhóm chấp nhận mất 0,45 điểm. Random Forest là mô hình đối chiếu, chọn theo điểm kiểm định cao nhất, và báo cáo nêu rõ mô hình này ghi nhớ mẫu train.
 </details>
 
 <details>
-<summary><b>11. Mutual information là gì, sao không dùng tương quan Pearson?</b></summary>
+<summary><b>12. Vì sao dùng một cấu hình chung cho hai bộ?</b></summary>
 
-MI đo mức phụ thuộc đặc trưng – nhãn kể cả phi tuyến. Nhãn là biến danh nghĩa nên không tính Pearson trực tiếp với nhãn được. Bộ chọn MI đặt trong Pipeline.
+Để xem một cấu hình có dùng được trên cả bộ dễ và bộ khó, và để so sánh hai bộ trong cùng điều kiện. Cái giá: có mô hình không đạt điểm cao nhất trên từng bộ, ví dụ Decision Tree trên A giảm từ 98,75% xuống 97,85% ở kiểm định chéo vì dùng độ sâu 10.
 </details>
 
 <details>
-<summary><b>12. Chọn đặc trưng có giúp không?</b></summary>
+<summary><b>13. Vì sao không chọn mô hình theo điểm test?</b></summary>
 
-Chỉ giúp cấu hình ban đầu trên B (+3,62 điểm). Với cấu hình đã tối ưu, bỏ 2 đặc trưng làm giảm nhẹ ở cả hai bộ (−0,58 / −0,22) và tốn thời gian hơn → mô hình cuối giữ đủ 7 đặc trưng.
+Chọn theo test thì điểm test thiên về lạc quan. Nhóm chọn bằng kiểm định chéo, ghi `selection.json` trước khi đánh giá test, và notebook chặn huấn luyện lại sau đó.
 </details>
 
 <details>
-<summary><b>13. Learning curve cho biết gì?</b></summary>
+<summary><b>14. Điểm test có đáng tin hoàn toàn không?</b></summary>
 
-B: F1 kiểm định tăng từ 0,858 (270 mẫu) lên 0,996 (1.083 mẫu), hai đường gần trùng ở cuối → không quá khớp, hạn chế là thiếu dữ liệu lớp nhỏ; thêm dữ liệu có thể còn cải thiện. Lưu ý: ở mức 25%, tập con lấy ngẫu nhiên không phân tầng nên một fold thiếu hẳn một lớp và vài lớp ≤ 3 mẫu, nên 0,858 phản ánh cả ảnh hưởng của cách lấy mẫu.
+Có hai giới hạn. Các mẫu đã được xem trong quá trình phát triển nên điểm test có thể cao hơn hiệu quả thực. Trên B, mọi mẫu test đều có mẫu cùng cây, huyện, mùa vụ trong tập train; khi chia theo huyện, F1 của KNN còn 73,98% (mục 3.3.4).
 </details>
 
 <details>
-<summary><b>14. Vì sao test A thấp hơn CV?</b></summary>
+<summary><b>15. B là dữ liệu bán tổng hợp, kết quả có ý nghĩa gì?</b></summary>
 
-Test A 0,97714 thấp hơn CV 0,98366 khoảng 0,0065. Với 440 mẫu test, sai số chuẩn của Accuracy khoảng 0,007, nên chênh lệch này cùng cỡ với dao động do lấy mẫu (không so với SD qua fold). CV có thể hơi lạc quan vì cấu hình là cấu hình cao nhất trong 162 cấu hình trên cùng các fold (mục 3.4.6).
+Kết quả là bằng chứng về phương pháp: cách KNN và ba mô hình khác xử lý các lớp chồng lấn và lệch mẫu. Muốn dùng để tư vấn thật cần dữ liệu đo tại thực địa.
 </details>
 
 <details>
-<summary><b>15. F1 macro khác Accuracy thế nào?</b></summary>
+<summary><b>16. Vì sao không gộp A và B?</b></summary>
 
-Accuracy tính trên toàn bộ mẫu; F1 macro tính F1 từng lớp rồi lấy trung bình không trọng số. Decision Tree B: Accuracy 98,53% nhưng F1 macro chỉ 0,94745 vì jackfruit đúng 1/5.
+Cùng tên cây nhưng hai nguồn ghi điều kiện khác nhau: trung vị lượng mưa của rice là 233,4 mm ở A và 643,9 mm ở B. Gộp lại sẽ trộn hai cách ghi số liệu (mục 2.2.2, 3.2.3).
 </details>
 
 <details>
-<summary><b>16. Điểm 1,0 trên tập học của KNN có phải quá khớp?</b></summary>
+<summary><b>17. Vì sao giữ các giá trị bị IQR gắn cờ là ngoại lai?</b></summary>
 
-Không hẳn. Với `weights="distance"`, mẫu train tự là láng giềng ở khoảng cách 0 nên luôn đúng; điểm này không mang thông tin. Đọc CV và test.
+Trên A, 160 giá trị K bị gắn cờ đều thuộc apple và grapes, là đặc điểm giúp nhận ra hai lớp này. Trên B, 818 giá trị lượng mưa bị gắn cờ đều thuộc mùa mưa Kharif. IQR chỉ cho biết "hiếm", không chứng minh đo sai (mục 3.2.4).
 </details>
 
 <details>
-<summary><b>17. Brute, KD-Tree, Ball-Tree khác nhau ra sao?</b></summary>
+<summary><b>18. Vì sao đặt bộ chuẩn hóa trong Pipeline?</b></summary>
 
-Brute tính khoảng cách tới mọi mẫu; KD-Tree/Ball-Tree dựng cây để bỏ qua vùng xa. Cùng kết quả (khớp 100%), chỉ khác tốc độ; dữ liệu nhỏ nên chênh vài mili giây.
+Nếu tính min/max trên toàn bộ tập train trước khi chia fold, thông tin của phần kiểm định lọt vào bước học. Pipeline tính lại min/max trên phần train của từng fold.
 </details>
 
 <details>
-<summary><b>18. Kết quả có tái lập được không?</b></summary>
+<summary><b>19. Chọn đặc trưng có giúp không?</b></summary>
 
-Có. Seed 42, `n_jobs=1`, phiên bản thư viện ghi trong `config.json`. Chạy lại toàn bộ ngày 23/11/2026 cho chỉ số trùng khớp; chỉ thời gian đo thay đổi (mục 3.1.3).
+Chỉ giúp cấu hình ban đầu trên B (+1,44 điểm). Với cấu hình tối ưu, bỏ 2 đặc trưng làm giảm 0,37 điểm trên A và 1,56 điểm trên B, nên mô hình giữ đủ 7 đặc trưng (Bảng 3.18).
 </details>
 
 <details>
-<summary><b>19. Ý nghĩa thực tế của kết quả?</b></summary>
+<summary><b>20. Mutual information khác tương quan Pearson thế nào?</b></summary>
 
-Trong phạm vi dữ liệu đã có, 7 chỉ số phân biệt rất tốt các loại cây (F1 > 0,97). Nhưng dữ liệu không có địa điểm, mùa vụ, đơn vị N/P/K, nguồn B chưa rõ → chưa dùng để tư vấn canh tác thật; cần dữ liệu thực địa Việt Nam và chuyên gia kiểm chứng.
+Pearson đo liên hệ tuyến tính giữa hai biến số. Nhãn cây trồng là biến danh nghĩa nên không tính Pearson với nhãn được. MI đo mức phụ thuộc với nhãn, kể cả phi tuyến.
 </details>
 
 <details>
-<summary><b>20. Nếu dữ liệu có giá trị thiếu thì làm gì?</b></summary>
+<summary><b>21. Đường cong học tập cho biết gì?</b></summary>
 
-Dữ liệu hiện không thiếu (0 ô). Nếu có: đặt `SimpleImputer` (trung vị cho biến số có giá trị cực đoan) **trong Pipeline** trước scaler để fit theo fold, tránh rò rỉ. Xem đoạn mã S7 ở mục 17.
+Trên B, F1 kiểm định tăng từ 70,86% (1.590 mẫu) lên 78,53% (6.362 mẫu) và vẫn đang tăng, nên thêm dữ liệu còn giúp. Nhưng điểm train ở mức đầy đủ chỉ 82,58%, nên cần thêm đặc trưng như loại đất, mùa vụ để tách các lớp chồng lấn.
 </details>
 
 <details>
-<summary><b>21. Nhóm dùng AI thế nào?</b></summary>
+<summary><b>22. KNN hay nhầm cây nào, vì sao?</b></summary>
 
-AI hỗ trợ soạn và rà soát mã notebook, demo, biên tập báo cáo. Sinh viên tự chạy notebook, lưu output, đối chiếu số liệu với CSV và chịu trách nhiệm giải thích. Báo cáo ghi ở đoạn cuối Kết luận.
+Trên A: rice thành jute (3 mẫu), hai lớp có N, P, K gần trùng nhau, lượng mưa chỉ tách được một phần. Trên B: coconut và papaya thành banana (44 và 38 mẫu), nhất là khi K từ 150 trở lên, vùng mà ba lớp giao nhau. KNN cộng chênh lệch của 7 đặc trưng với trọng số như nhau nên khó tách ở vùng này.
+</details>
+
+<details>
+<summary><b>23. Brute, KD-Tree, Ball-Tree khác nhau ra sao?</b></summary>
+
+Brute tính khoảng cách tới mọi mẫu. KD-Tree và Ball-Tree dựng cây để bỏ qua vùng xa. Ba cách cho cùng nhãn dự đoán, chỉ khác tốc độ; KD-Tree nhanh nhất trên cả hai bộ nên được dùng.
+</details>
+
+<details>
+<summary><b>24. Kết quả có tái lập được không?</b></summary>
+
+Có. Seed 42, `n_jobs = 1`, phiên bản thư viện ghi trong `config.json`. Khi tính lại độc lập theo cách chia đã lưu, mọi chỉ số kiểm định chéo và test đều trùng khớp; chỉ thời gian đo thay đổi (mục 3.1.2).
+</details>
+
+<details>
+<summary><b>25. Kết quả so với nghiên cứu khác?</b></summary>
+
+Trên bộ A, Accuracy của KNN là 98,18%, nằm giữa hai mức 97,72% và 98,41% (trước và sau tinh chỉnh) của Mancer và cộng sự. Cách chia và lưới tham số khác nhau nên chỉ so tương đối (Bảng 3.10).
+</details>
+
+<details>
+<summary><b>26. Nếu dữ liệu có giá trị thiếu thì làm gì?</b></summary>
+
+Dữ liệu hiện không thiếu ô nào. Nếu có: đặt `SimpleImputer` **trong Pipeline**, trước bộ chuẩn hóa, để chỉ học từ phần train của từng fold. Xem đoạn mã S7 ở mục 17.
+</details>
+
+<details>
+<summary><b>27. Nhóm sẽ phát triển tiếp thế nào?</b></summary>
+
+Thu thập dữ liệu thực địa phù hợp Việt Nam và đánh giá trên tập test mới; thêm loại đất, mùa vụ; học trọng số đặc trưng cho KNN; kiểm định chéo lồng nhau và lặp với nhiều seed.
+</details>
+
+<details>
+<summary><b>28. Nhóm dùng AI thế nào?</b></summary>
+
+Trả lời theo Bảng B.1 của báo cáo và [mục 22](#22-sử-dụng-ai), nói đúng phần AI đã làm và phần nhóm quyết định.
 </details>
 
 ---
 
 ## 17. Luyện thực hành tại chỗ
 
-Giảng viên có thể yêu cầu trong 10–15 phút: đổi một siêu tham số, thêm một chỉ số, thay thuật toán, đổi khoảng tìm kiếm, vẽ đường cong kiểm định, thống kê/vẽ lại một đặc trưng, đổi cách điền khuyết.
+Giảng viên có thể yêu cầu trong 10–15 phút: đổi một siêu tham số, thêm một chỉ số, thay thuật toán, đổi khoảng tìm kiếm, vẽ đường cong kiểm định, thống kê hoặc vẽ lại một đặc trưng, đổi cách điền khuyết.
 
-**Chuẩn bị:** tạo notebook mới `thuc_hanh.ipynb` **trong thư mục dự án**, chọn kernel `.venv`. Các đoạn mã dưới đây **không cần chạy lại `crop.ipynb`** và **không ghi gì vào `outputs/`**: chúng dựng lại đúng tập train/test và 5 fold đã dùng từ file đã lưu.
+**Chuẩn bị:** tạo notebook mới `thuc_hanh.ipynb` **trong thư mục dự án**, chọn kernel `.venv`. Các đoạn mã dưới đây **không cần chạy lại `crop.ipynb`** và **không ghi gì vào `outputs/`**: chúng dựng lại đúng tập train/test và 5 fold từ tệp đã lưu.
 
-> Trạng thái kiểm chứng: đoạn **S0, S8, S9** đã chạy thử trên cả hai bộ (S0 dựng đúng kích thước 5 fold như `kich_thuoc_fold.csv`; S8–S9 cho đúng 430/440 và 338/339). Các đoạn có huấn luyện (S1–S7) **chưa được chạy thử** – hãy tự chạy một lần trước buổi bảo vệ.
+> **Đã kiểm chứng (23/12/2026):** cả S0–S10 chạy không lỗi trên hai bộ bằng Python 3.12 và đúng phiên bản trong `requirements.txt`. S1 cho lại đúng 97,50 ± 0,95 và 78,53 ± 2,14; S9 cho đúng 432/440 và 1.658/1.988. Đoạn lâu nhất (S3, S5 trên B) mất khoảng 15–20 giây.
 
 ### S0. Khởi tạo (chạy đầu tiên)
 
@@ -728,7 +835,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path.cwd()          # notebook phải mở trong thư mục dự án
 BO = "b"                   # "a" hoặc "b"
-RUN = ROOT / "outputs" / f"crop_{BO}_02"
+RUN = ROOT / "outputs" / f"crop_{BO}_09"
 
 FEATURES = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 TARGET = "label"
@@ -751,12 +858,10 @@ for val_ids in split["cv_validation_sample_ids"]:
     cv_splits.append((fit, val))
 
 print("Train:", X_train.shape, "| Test:", X_test.shape)
-print("Fold (học, kiểm định):", [(len(f), len(v)) for f, v in cv_splits])
+print("Fold (train, kiểm định):", [(len(f), len(v)) for f, v in cv_splits])
 ```
 
-Kết quả đúng: A → `(1760, 7)`, `(440, 7)`, mỗi fold `(1408, 352)`; B → `(1354, 7)`, `(339, 7)`, fold `(1083–1084, 270–271)`.
-
-**Tự kiểm tra:** chạy S1 với đúng cấu hình KNN_final (B: MinMaxScaler, k = 5, euclidean, uniform; A: bỏ scaler bằng `("scale", "passthrough")`, k = 3, manhattan, distance) phải ra F1 CV **0,99566 ± 0,00462** (B) / **0,98366 ± 0,00111** (A).
+Kết quả đúng: A → `(1760, 7)`, `(440, 7)`, mỗi fold `(1408, 352)`; B → `(7952, 7)`, `(1988, 7)`, mỗi fold khoảng `(6362, 1590)`.
 
 ### S1. Đổi siêu tham số KNN và chạy kiểm định chéo
 
@@ -768,15 +873,15 @@ from sklearn.model_selection import cross_validate
 
 model = Pipeline([
     ("scale", MinMaxScaler()),            # thử StandardScaler() hoặc "passthrough"
-    ("knn", KNeighborsClassifier(n_neighbors=7, metric="euclidean", weights="uniform")),
+    ("knn", KNeighborsClassifier(n_neighbors=15, metric="manhattan", weights="uniform")),
 ])
 r = cross_validate(model, X_train, y_train, cv=cv_splits, scoring=SCORING, return_train_score=True)
-print(f"F1 macro CV : {r['test_f1_macro'].mean():.5f} ± {r['test_f1_macro'].std():.5f}")
-print(f"Accuracy CV : {r['test_accuracy'].mean():.5f} ± {r['test_accuracy'].std():.5f}")
-print(f"F1 tập học  : {r['train_f1_macro'].mean():.5f}")
+print(f"F1 kiểm định : {100*r['test_f1_macro'].mean():.2f} ± {100*r['test_f1_macro'].std():.2f}")
+print(f"Accuracy     : {100*r['test_accuracy'].mean():.2f} ± {100*r['test_accuracy'].std():.2f}")
+print(f"F1 phần train: {100*r['train_f1_macro'].mean():.2f}")
 ```
 
-Đọc kết quả: so với KNN_final (mục 8.1); chênh lệch nhỏ hơn SD thì chưa đủ kết luận tốt hơn.
+Để nguyên cấu hình trên, kết quả phải là **97,50 ± 0,95** (A) hoặc **78,53 ± 2,14** (B). Sau đó đổi `n_neighbors`, `metric` hoặc bộ chuẩn hóa theo yêu cầu. Khi đọc kết quả: chênh lệch nhỏ hơn độ lệch chuẩn thì chưa đủ căn cứ để nói tốt hơn.
 
 ### S2. Thêm chỉ số đánh giá
 
@@ -788,11 +893,11 @@ scoring2 = {
 }
 r = cross_validate(model, X_train, y_train, cv=cv_splits, scoring=scoring2)
 for name in scoring2:
-    s = r[f"test_{name}"]
-    print(f"{name:18s} {s.mean():.5f} ± {s.std():.5f}")
+    s = 100 * r[f"test_{name}"]
+    print(f"{name:18s} {s.mean():.2f} ± {s.std():.2f}")
 ```
 
-`balanced_accuracy` = trung bình recall các lớp (hữu ích khi lệch lớp); `f1_weighted` lấy trọng số theo số mẫu lớp.
+`balanced_accuracy` là trung bình recall các lớp, hữu ích khi lệch lớp; `f1_weighted` lấy trọng số theo số mẫu lớp.
 
 ### S3. Thay thuật toán
 
@@ -809,30 +914,34 @@ models = {
 }
 for name, m in models.items():
     r = cross_validate(m, X_train, y_train, cv=cv_splits, scoring=SCORING)
-    print(f"{name:20s} F1 CV {r['test_f1_macro'].mean():.5f} ± {r['test_f1_macro'].std():.5f}")
+    print(f"{name:20s} F1 kiểm định {100*r['test_f1_macro'].mean():.2f} ± {100*r['test_f1_macro'].std():.2f}")
 ```
 
-Lưu ý: mô hình dựa trên khoảng cách/hệ số (LogReg, SVC) cần scaler trong Pipeline; mô hình cây thì không.
+Kết quả tham khảo (A / B): Logistic Regression 96,87 / 72,32; SVC 98,00 / 77,68; Extra Trees 99,20 / 85,17.
+
+Mô hình dựa trên khoảng cách hoặc hệ số (Logistic Regression, SVC) cần chuẩn hóa trong Pipeline; mô hình cây thì không.
 
 ### S4. Đổi khoảng tìm kiếm siêu tham số (GridSearchCV)
 
 ```python
 from sklearn.model_selection import GridSearchCV
 
-pipe = Pipeline([("scale", MinMaxScaler()), ("knn", KNeighborsClassifier(algorithm="brute"))])
+pipe = Pipeline([("scale", MinMaxScaler()), ("knn", KNeighborsClassifier(algorithm="kd_tree"))])
 grid = {
-    "knn__n_neighbors": [2, 4, 6, 8, 10],
+    "knn__n_neighbors": [10, 13, 15, 17, 20],
     "knn__weights": ["uniform", "distance"],
     "knn__metric": ["euclidean", "manhattan"],
 }
 gs = GridSearchCV(pipe, grid, scoring=SCORING, refit="f1_macro", cv=cv_splits, n_jobs=1)
 gs.fit(X_train, y_train)
-print("Tốt nhất:", gs.best_params_, f"F1 CV = {gs.best_score_:.5f}")
+print("Điểm cao nhất:", gs.best_params_, f"F1 kiểm định = {100*gs.best_score_:.2f}")
 res = pd.DataFrame(gs.cv_results_)[["params", "mean_test_f1_macro", "std_test_f1_macro", "rank_test_f1_macro"]]
 res.sort_values("rank_test_f1_macro").head(10)
 ```
 
-Nguyên tắc cần nói: chỉ dùng CV trên train để chọn, **không** dùng test.
+Nguyên tắc cần nói: chỉ dùng kiểm định chéo trên tập train để chọn, **không** dùng tập test. Đoạn này chọn riêng cho một bộ và lấy điểm cao nhất; quy trình của báo cáo lấy trung bình hai bộ rồi áp dụng quy tắc hai bước (S10).
+
+**Nếu thầy hỏi "sao không chọn cấu hình này?":** S4 ra điểm cao nhất là k = 13, trọng số theo khoảng cách trên A (98,00%) và k = 20, trọng số theo khoảng cách trên B (79,08%), nhỉnh hơn cấu hình của báo cáo khoảng 0,5 điểm. Lý do: kiểu trọng số này luôn cho điểm train 100% nên bị loại từ trước (câu 11), và mỗi bộ ra một k khác nhau trong khi nhóm cần một cấu hình chung (câu 12).
 
 ### S5. Vẽ đường cong kiểm định theo k
 
@@ -840,16 +949,17 @@ Nguyên tắc cần nói: chỉ dùng CV trên train để chọn, **không** d�
 from sklearn.model_selection import validation_curve
 
 ks = [1, 3, 5, 7, 9, 11, 15, 21, 31]
-pipe = Pipeline([("scale", MinMaxScaler()), ("knn", KNeighborsClassifier())])
+pipe = Pipeline([("scale", MinMaxScaler()), ("knn", KNeighborsClassifier(metric="manhattan"))])
 tr, va = validation_curve(pipe, X_train, y_train, param_name="knn__n_neighbors",
                           param_range=ks, cv=cv_splits, scoring="f1_macro")
-plt.errorbar(ks, va.mean(axis=1), yerr=va.std(axis=1), marker="o", capsize=3, label="Kiểm định (± SD)")
-plt.plot(ks, tr.mean(axis=1), marker="s", label="Tập học")
-plt.xlabel("Số láng giềng k"); plt.ylabel("F1 macro")
-plt.title(f"Đường cong kiểm định theo k – bộ {BO.upper()}"); plt.legend(); plt.grid(alpha=.3); plt.show()
+tr, va = 100 * tr, 100 * va
+plt.errorbar(ks, va.mean(axis=1), yerr=va.std(axis=1), marker="o", capsize=3, label="Phần kiểm định (± SD)")
+plt.plot(ks, tr.mean(axis=1), marker="s", label="Phần train")
+plt.xlabel("Số láng giềng k"); plt.ylabel("F1 macro (%)")
+plt.title(f"F1 macro theo k – bộ {BO.upper()}"); plt.legend(); plt.grid(alpha=.3); plt.show()
 ```
 
-Đọc: k nào cao nhất; khoảng cách giữa hai đường (lớn → quá khớp); k tăng thì điểm giảm do lớp nhỏ bị lấn át.
+Đọc hình: k = 1 có điểm train 100% vì mỗi mẫu tự bầu cho mình; k tăng thì hai đường sát lại; k quá lớn thì điểm kiểm định giảm.
 
 ### S6. Thống kê và vẽ lại một đặc trưng
 
@@ -878,13 +988,13 @@ for strategy in ["mean", "median", "most_frequent"]:
     pipe = Pipeline([
         ("impute", SimpleImputer(strategy=strategy)),           # fit theo từng fold → không rò rỉ
         ("scale", MinMaxScaler()),
-        ("knn", KNeighborsClassifier(n_neighbors=5)),
+        ("knn", KNeighborsClassifier(n_neighbors=15, metric="manhattan")),
     ])
     r = cross_validate(pipe, X_miss, y_train, cv=cv_splits, scoring="f1_macro")
-    print(f"{strategy:14s} F1 CV {r['test_score'].mean():.5f} ± {r['test_score'].std():.5f}")
+    print(f"{strategy:14s} F1 kiểm định {100*r['test_score'].mean():.2f} ± {100*r['test_score'].std():.2f}")
 ```
 
-Dữ liệu thật không thiếu ô nào; đoạn này chỉ để minh họa cách đặt bộ điền khuyết đúng chỗ.
+Dữ liệu thật không thiếu ô nào; đoạn này minh họa cách đặt bước điền khuyết đúng chỗ.
 
 ### S8. Xem láng giềng của một mẫu test (dùng mô hình đã lưu)
 
@@ -896,24 +1006,22 @@ i = 0                                   # đổi chỉ số mẫu test
 x = X_test.iloc[[i]]
 print("Nhãn thật:", y_test.iloc[i], "| Dự đoán:", pipe.predict(x)[0])
 
-z = x
-for name in ("scale", "select"):
-    step = pipe.named_steps.get(name)
-    if step is not None and not isinstance(step, str):
-        z = step.transform(z)
-knn = pipe.named_steps["knn"]
-z = np.asarray(z, dtype=float)
-if hasattr(knn, "feature_names_in_"):
-    z = pd.DataFrame(z, columns=knn.feature_names_in_)
-dist, idx = knn.kneighbors(z)
-X_train.iloc[idx[0]].assign(label=y_train.iloc[idx[0]].values, khoang_cach=dist[0])
+z = pipe[:-1].transform(x)              # mọi bước trước KNN
+dist, idx = pipe[-1].kneighbors(z)
+lang_gieng = X_train.iloc[idx[0]].assign(label=y_train.iloc[idx[0]].values, khoang_cach=dist[0])
+print(lang_gieng["label"].value_counts())   # số phiếu mỗi cây
+lang_gieng
 ```
+
+Với `i = 0`: trên A, mẫu rice được 8 phiếu rice, 7 phiếu jute (đúng sát nút); trên B, mẫu mungbean bị đoán thành blackgram với 10/15 phiếu. Hai ví dụ này minh họa đúng các cặp hay nhầm.
 
 ### S9. Báo cáo theo lớp và ma trận nhầm lẫn của mô hình đã lưu
 
 ```python
+import joblib
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay
 
+pipe = joblib.load(RUN / "knn_crop.joblib")["pipeline"]
 pred = pipe.predict(X_test)
 print(classification_report(y_test, pred, digits=4, zero_division=0))
 print("Số mẫu đúng:", int((pred == y_test.values).sum()), "/", len(y_test))
@@ -921,55 +1029,77 @@ ConfusionMatrixDisplay.from_predictions(y_test, pred, xticks_rotation=90, colorb
 plt.gcf().set_size_inches(9, 9); plt.show()
 ```
 
-Kết quả đúng: A 430/440, B 338/339.
+Kết quả đúng: A 432/440, B 1658/1988.
 
-**Lỗi hay gặp:** `FileNotFoundError` → notebook không mở trong thư mục dự án (sửa `ROOT`); `NameError` → chưa chạy S0 hoặc chưa chạy đoạn định nghĩa `model`/`pipe`; tên tham số Pipeline phải có tiền tố bước (`knn__n_neighbors`, không phải `n_neighbors`).
+### S10. Tự áp dụng quy tắc chọn k = 15 (không huấn luyện)
+
+```python
+luoi = pd.read_csv(RUN / "KNN_cau_hinh_chung.csv")       # 162 cấu hình, điểm trên A, trên B và trung bình
+xet = luoi[luoi["duoc_xet"]]                             # bỏ phiếu đồng đều, k > 1
+print("Được xét:", len(xet), "/", len(luoi))
+
+NGUONG = 0.001                                           # 0,1 điểm phần trăm; thử đổi 0.0005, 0.005
+cao_nhat = xet["cv_f1_trung_binh"].max()
+gan_bang = xet[xet["cv_f1_trung_binh"] >= cao_nhat - NGUONG]
+print(gan_bang[["cau_hinh", "cv_f1_trung_binh", "chenh_trung_binh"]].to_string(index=False))
+print("Chọn:", gan_bang.loc[gan_bang["chenh_trung_binh"].idxmin(), "cau_hinh"])
+```
+
+Kết quả đúng: 72/162 cấu hình được xét, 3 cấu hình gần bằng nhau, chọn k = 15, Manhattan, MinMaxScaler.
+
+**Lỗi hay gặp:** `FileNotFoundError` → notebook không mở trong thư mục dự án (sửa `ROOT`); `NameError` → chưa chạy S0 hoặc S1; tên tham số trong Pipeline phải có tiền tố bước (`knn__n_neighbors`, không phải `n_neighbors`).
 
 ---
 
 ## 18. Giới hạn và hướng phát triển
 
-**Giới hạn:**
-- Chưa rõ quy trình thu thập và gán nhãn của bộ B.
-- B có 88% mẫu trùng đầu vào với A, khác A chủ yếu ở 5 cặp nhãn đổi tên → không phải hai bằng chứng độc lập.
-- Không có địa điểm, thời điểm, đơn vị đo N/P/K; không suy ra điều kiện Việt Nam.
-- Tập test đã được xem trong các lần phát triển trước; một số lớp B chỉ có 5 mẫu test.
-- Kiểm định thống kê mới làm cho một số cặp mô hình (McNemar trên test, so sánh theo fold), chưa lặp với nhiều seed.
-- Mức tăng của bước tối ưu cấu hình được đo trên chính các fold dùng để chọn (chưa có nested CV).
+**Giới hạn** (báo cáo mục 3.6.2):
+- B là dữ liệu bán tổng hợp. Mọi mẫu test của B có mẫu cùng cây, huyện, mùa vụ trong tập train; chia theo huyện thì F1 macro của KNN còn 73,98%.
+- A thiếu địa điểm, thời điểm, đơn vị đo N/P/K; B chỉ mô tả bang Karnataka. Chưa suy ra được cho điều kiện Việt Nam.
+- Các mẫu của A và B đã được xem trong quá trình phát triển, nên điểm test có thể cao hơn hiệu quả thực.
+- Ngưỡng 0,1 điểm của quy tắc chọn được đặt khi đã biết điểm của lưới; các ngưỡng đã thử từ 0,05 đến 0,50 cho cùng lựa chọn.
+- Mức tăng 0,47 và 4,08 điểm được đo trên chính các fold dùng để chọn, nên là ước lượng lạc quan.
+- Chỉ dùng một seed (42). Kiểm định McNemar mới làm giữa KNN và ba mô hình còn lại.
 - Điểm top-3 là tỷ lệ phiếu, chưa hiệu chỉnh thành xác suất.
 
-**Hướng phát triển:** thu thập dữ liệu thực địa có địa điểm, mùa vụ, đơn vị đo và đánh giá trên tập test mới; lặp CV với nhiều seed và kiểm định thống kê; học trọng số đặc trưng cho khoảng cách KNN; hiệu chỉnh điểm thành xác suất; đối chiếu với chuyên gia nông nghiệp.
+**Hướng phát triển:** thu thập dữ liệu thực địa có địa điểm, mùa vụ, đơn vị đo và đánh giá trên tập test mới; đưa thêm loại đất, mùa vụ; học trọng số đặc trưng cho khoảng cách KNN; kiểm định chéo lồng nhau, lặp với nhiều seed; hiệu chỉnh điểm thành xác suất; đối chiếu với chuyên gia nông nghiệp.
 
 ---
 
 ## 19. Phân công
 
-| Thành viên | Nhiệm vụ chính |
+| Thành viên | Nhiệm vụ |
 |---|---|
-| Nguyễn Quang Minh | Phát biểu bài toán và chỉ số đánh giá; xây dựng Pipeline KNN và kiểm định chéo; cài đặt Gaussian NB, Decision Tree, Random Forest; tổng hợp kết quả A/B |
-| Nông Hữu Thịnh | Thu thập dữ liệu, kiểm tra nguồn và bản ghi trùng; khảo sát phân bố và quan hệ đặc trưng; phân tích ma trận nhầm lẫn và lỗi theo lớp; biên tập cơ sở lý thuyết và mô tả dữ liệu |
-| Cả hai | Tổng hợp kết quả A/B và rà soát báo cáo |
+| Nguyễn Quang Minh | Xác định bài toán, mục tiêu và chỉ số đánh giá; xây dựng Pipeline KNN, các mô hình so sánh và kiểm định chéo; tối ưu KNN (cấu hình, chọn đặc trưng, đường cong học tập) |
+| Nông Hữu Thịnh | Thu thập, kiểm tra và khảo sát dữ liệu; phân tích ma trận nhầm lẫn và lỗi theo lớp; xây dựng chương trình minh họa |
+| Cả hai | Tìm hiểu cơ sở lý thuyết; viết báo cáo |
 
-Bảng chi tiết ở phần "Phân công nhiệm vụ" của báo cáo.
+Bảng chi tiết ở phần "Phân công nhiệm vụ" của báo cáo (tr. v–vi).
 
 ---
 
 ## 20. Checklist trước buổi bảo vệ
 
 **Báo cáo**
-- [ ] In `nhom08m.pdf` (60 trang); kiểm tra trang trống bất thường trước khi in quyển.
+- [ ] Cập nhật dòng Codex ở Bảng B.1 (tr. 70), xuất lại PDF rồi in.
 - [ ] Hai thành viên ký cột "Chữ ký" ở bảng phân công.
+- [ ] Mỗi người đọc hết báo cáo ít nhất một lần.
+
+**Bản nộp để giảng viên chạy lại**
+- [ ] Có đủ `README.md`, `requirements.txt`, `crop.ipynb`, `app.py`, `demo_core.py`, `.streamlit/`.
+- [ ] Có `data/crop_data1.csv`, `data/karnataka_crop_dataset_V2.csv`, `data/README.md`.
+- [ ] Có `outputs/crop_a_09`, `outputs/crop_b_09` (demo cần hai thư mục này).
 
 **Máy trình diễn**
-- [ ] `.venv` đã cài đủ thư viện (`pip install -r requirements.txt`).
-- [ ] Có `data/` và `outputs/crop_a_02`, `outputs/crop_b_02`.
-- [ ] Chạy thử `streamlit run app.py`, đi hết kịch bản 12.3.
+- [ ] `.venv` ở thư mục dự án đã cài đủ thư viện theo mục 11.1 (máy của Minh: xong 24/12/2026).
+- [ ] Chạy thử demo, đi hết kịch bản 12.3; chụp màn hình dự phòng.
 - [ ] Mở sẵn `crop.ipynb` (đã có output) và `thuc_hanh.ipynb` đã chạy S0.
-- [ ] Đã tự chạy S1–S7 ít nhất một lần, ghi lại thời gian chạy.
+- [ ] Mỗi người tự gõ và chạy S1–S10 ít nhất một lần.
+- [ ] Sạc máy, tắt cập nhật Windows. Demo và notebook chạy được khi không có mạng (riêng font chữ của demo tải từ mạng).
 
 **Kiến thức (mỗi người)**
 - [ ] Đọc mục 1, 8, 9, 14, 16.
-- [ ] Nói được 6 con số chính: CV và test KNN của A, B; NB tương ứng; số mẫu A/B.
+- [ ] Thuộc sáu con số ở mục 1 và giải thích được quy tắc chọn k = 15.
 - [ ] Giải thích được phần của thành viên còn lại.
 - [ ] Tập trình bày theo kịch bản 15.2, bấm giờ.
 
@@ -979,25 +1109,35 @@ Bảng chi tiết ở phần "Phân công nhiệm vụ" của báo cáo.
 
 | Thuật ngữ | Nghĩa |
 |---|---|
-| Baseline (mô hình cơ sở) | Mô hình đơn giản làm mốc so sánh – ở đây là Gaussian NB |
-| CV (kiểm định chéo) | Chia train thành 5 phần; lần lượt học trên 4, kiểm định trên 1 |
-| Fold | Một lượt chia trong kiểm định chéo |
-| Pipeline | Chuỗi bước biến đổi + mô hình, fit cùng nhau trong từng fold |
-| GridSearchCV | Thử mọi tổ hợp tham số, chọn tổ hợp có điểm CV cao nhất |
-| Ablation | Bật/tắt từng thay đổi để đo đóng góp riêng |
+| Baseline (mô hình cơ sở) | Mô hình đơn giản làm mốc so sánh, ở đây là Gaussian NB |
+| Kiểm định chéo (CV) | Chia tập train thành 5 phần; lần lượt học trên 4, kiểm định trên 1 |
+| Fold | Một lượt chia trong kiểm định chéo, gồm phần train và phần kiểm định |
+| Tập test | 20% dữ liệu giữ riêng, chỉ dùng để đối chiếu cuối |
+| Pipeline | Chuỗi bước biến đổi và mô hình, fit cùng nhau trong từng fold |
+| Siêu tham số | Giá trị chọn trước khi học, ví dụ k; khác với tham số học từ dữ liệu |
+| GridSearchCV | Thử mọi tổ hợp siêu tham số bằng kiểm định chéo |
+| Điểm phần trăm | Hiệu của hai tỷ lệ phần trăm: từ 77,08% lên 80,67% là tăng 3,59 điểm |
+| Phiếu tự bầu | Phiếu mỗi mẫu train tự cho mình khi chấm lại phần train |
 | Mutual information (MI) | Mức thông tin một đặc trưng cung cấp về nhãn |
-| Learning curve | Điểm mô hình theo số mẫu học |
-| Validation curve | Điểm mô hình theo giá trị một siêu tham số |
-| Rò rỉ dữ liệu (leakage) | Thông tin kiểm định/test lọt vào bước học, làm điểm bị thổi phồng |
-| Quá khớp (overfitting) | Học thuộc tập học, kém trên dữ liệu mới |
-| `weights="distance"` | Láng giềng càng gần, phiếu càng nặng |
-| Điểm phiếu top-3 | Tỷ lệ (có trọng số) láng giềng thuộc mỗi nhãn |
-| SD (ddof) | Độ lệch chuẩn; ddof=0 chia cho n (CV), ddof=1 chia cho n−1 (Bảng 3.2) |
+| Đường cong học tập | Điểm mô hình theo số mẫu train |
+| Đường cong kiểm định | Điểm mô hình theo giá trị một siêu tham số |
+| Rò rỉ dữ liệu | Thông tin phần kiểm định hoặc tập test lọt vào bước học |
+| Quá khớp / dưới khớp | Tốt trên phần train, kém trên dữ liệu mới / kém ở cả hai |
+| McNemar, Bonferroni | Kiểm định so hai mô hình trên cùng tập test / hiệu chỉnh khi so nhiều cặp |
+| Dữ liệu bán tổng hợp | Dữ liệu sinh ra một phần dựa trên thông tin thực, không đo trực tiếp toàn bộ |
+| SD | Độ lệch chuẩn giữa 5 fold |
 
-Danh mục từ viết tắt đầy đủ ở đầu báo cáo.
+Danh mục từ viết tắt đầy đủ ở đầu báo cáo (tr. vii).
 
 ---
 
 ## 22. Sử dụng AI
 
-Công cụ AI hỗ trợ soạn và rà soát mã notebook, ứng dụng demo, tài liệu và biên tập báo cáo. Sinh viên tự chạy notebook, lưu output và chịu trách nhiệm giải thích mã cùng kết quả. Mọi số liệu trong báo cáo và tài liệu này được đối chiếu với các file CSV trong `outputs/crop_*_02`.
+Khai báo đầy đủ ở **Phụ lục B, Bảng B.1** của báo cáo. Tóm tắt:
+
+| Công cụ | Phạm vi sử dụng |
+|---|---|
+| Claude (Anthropic) | Viết và sửa mã notebook, ứng dụng minh họa theo yêu cầu của nhóm; chạy notebook theo cấu hình và quy tắc do nhóm chốt; tính lại chỉ số để đối chiếu; vẽ biểu đồ; soạn nháp, biên tập báo cáo và tài liệu này |
+| Codex (OpenAI) | Rà soát, biên tập câu văn và đề mục; đối chiếu số liệu, kiểm tra bản in |
+
+**Phần nhóm quyết định:** bài toán, phương pháp chính và các mô hình so sánh; hai bộ dữ liệu và 18 cây của B; dùng một cấu hình chung; quy tắc chọn KNN; giữ hay bỏ từng đoạn mã và văn bản. Nhóm chịu trách nhiệm về toàn bộ nội dung và giải thích được mã đã nộp.

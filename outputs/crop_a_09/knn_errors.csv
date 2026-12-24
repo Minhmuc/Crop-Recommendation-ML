@@ -1,0 +1,9 @@
+sample_id,N,P,K,temperature,humidity,ph,rainfall,true_label,pred_KNN,pred_GaussianNB,pred_DecisionTree,pred_RandomForest,pred_KNN_final,is_error
+42,83.0,60.0,36.0,25.59704938,80.14509262,6.903985986,200.834898,rice,jute,jute,rice,rice,jute,True
+73,78.0,43.0,42.0,21.32376327,83.00320459,7.283736617000001,192.3197536,rice,jute,rice,jute,rice,jute,True
+83,67.0,43.0,39.0,26.04371967,84.96907151,5.9999690260000005,186.7536773,rice,jute,jute,jute,jute,jute,True
+140,99.0,56.0,17.0,24.10859207,73.13112261,6.234330356,71.07562236,maize,cotton,maize,jute,maize,cotton,True
+408,35.0,58.0,20.0,29.38538562,63.47742011,5.761702519,90.05422663,pigeonpeas,blackgram,pigeonpeas,pigeonpeas,pigeonpeas,blackgram,True
+482,5.0,68.0,20.0,19.04380471,33.10695144,6.12166671,155.3705624,pigeonpeas,kidneybeans,pigeonpeas,pigeonpeas,pigeonpeas,kidneybeans,True
+505,32.0,43.0,22.0,31.99928579,54.1077461,5.270749441,71.6266696,mothbeans,mango,mothbeans,mothbeans,mothbeans,mango,True
+570,23.0,58.0,19.0,24.17093241,58.25204566,5.243634848999999,59.18953429,mothbeans,lentil,mothbeans,mothbeans,mothbeans,lentil,True

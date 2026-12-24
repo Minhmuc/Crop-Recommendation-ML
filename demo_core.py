@@ -1,6 +1,6 @@
 """Phần xử lý cho ứng dụng minh họa (không phụ thuộc Streamlit).
 
-Chỉ nạp mô hình và kết quả đã lưu trong outputs/crop_{a,b}_02.
+Chỉ nạp mô hình và kết quả đã lưu trong outputs/crop_{a,b}_09.
 Không huấn luyện lại mô hình.
 """
 from __future__ import annotations
@@ -14,11 +14,12 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-RUN_VERSION = "02"
+RUN_VERSION = "09"
 RUNS = {
     "A": ROOT / "outputs" / f"crop_a_{RUN_VERSION}",
     "B": ROOT / "outputs" / f"crop_b_{RUN_VERSION}",
 }
+DATASET_NAMES = {"A": "Bộ A · Crop Recommendation", "B": "Bộ B · Karnataka"}
 FEATURES = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 
 FEATURE_INFO = {
@@ -28,17 +29,17 @@ FEATURE_INFO = {
     "temperature": ("Nhiệt độ (°C)", "Nhiệt độ trung bình"),
     "humidity": ("Độ ẩm (%)", "Độ ẩm tương đối, 0–100"),
     "ph": ("pH đất", "Thang 0–14"),
-    "rainfall": ("Lượng mưa (mm)", "Kỳ tích lũy chưa rõ trong nguồn"),
+    "rainfall": ("Lượng mưa (mm)", "Bộ A: kỳ tích lũy chưa rõ; bộ B: lượng mưa theo mùa"),
 }
 
 CROP_VI = {
     "apple": ("Táo", "🍎"), "arecanut": ("Cau", "🌴"), "banana": ("Chuối", "🍌"),
-    "beans": ("Đậu", "🫘"), "blackgram": ("Đậu đen", "🫘"), "chickpea": ("Đậu gà", "🫘"),
+    "beans": ("Đậu", "🫘"), "blackgram": ("Đậu mười", "🫘"), "chickpea": ("Đậu gà", "🫘"),
     "coconut": ("Dừa", "🥥"), "coffee": ("Cà phê", "☕"), "cotton": ("Bông", "☁️"),
     "cowpeas": ("Đậu đũa", "🫛"), "grapes": ("Nho", "🍇"), "groundnut": ("Lạc (groundnut)", "🥜"),
     "groundnuts": ("Lạc (groundnuts)", "🥜"), "jackfruit": ("Mít", "🍈"), "jute": ("Đay", "🌿"),
     "kidneybeans": ("Đậu tây", "🫘"), "lentil": ("Đậu lăng", "🫘"), "maize": ("Ngô", "🌽"),
-    "mango": ("Xoài", "🥭"), "mothbeans": ("Đậu bướm", "🫘"), "mungbean": ("Đậu xanh", "🫛"),
+    "mango": ("Xoài", "🥭"), "mothbeans": ("Đậu ô đầu", "🫘"), "mungbean": ("Đậu xanh", "🫛"),
     "muskmelon": ("Dưa lưới", "🍈"), "orange": ("Cam", "🍊"), "papaya": ("Đu đủ", "🥭"),
     "peas": ("Đậu Hà Lan", "🫛"), "pigeonpeas": ("Đậu triều", "🫘"), "pomegranate": ("Lựu", "🍎"),
     "rice": ("Lúa", "🌾"), "soyabeans": ("Đậu tương", "🫘"), "sugarcane": ("Mía", "🎋"),
@@ -108,7 +109,7 @@ def validate_sample(sample: dict, features: list[str] = FEATURES) -> pd.DataFram
 
 
 def recommend(run: DemoRun, sample: dict, top: int = 3):
-    """Trả về (bảng top-k, danh sách ghi chú). Điểm là tỷ lệ phiếu KNN."""
+    """Trả về (bảng top-k, danh sách ghi chú). Điểm là tỷ lệ láng giềng bỏ phiếu cho mỗi cây."""
     row = validate_sample(sample)
     model = run.pipeline
     score = np.asarray(model.predict_proba(row)[0])
@@ -161,12 +162,15 @@ def random_uniform_sample(run: DemoRun, rng: np.random.Generator) -> dict:
 
 
 def metrics_table(run: DemoRun) -> pd.DataFrame:
-    names = {"KNN_final": "KNN (mô hình demo)", "GaussianNB": "Gaussian NB (cơ sở)",
+    names = {"KNN_final": "KNN (dùng trong ứng dụng)", "GaussianNB": "Gaussian NB (cơ sở)",
              "DecisionTree": "Decision Tree", "RandomForest": "Random Forest"}
     t = run.comparison.set_index("model").loc[list(names)]
     return pd.DataFrame({
         "Mô hình": [names[m] for m in t.index],
-        "F1 macro CV": [f"{a:.5f} ± {b:.5f}" for a, b in zip(t["cv_f1_macro"], t["cv_f1_sd"])],
-        "F1 macro test": t["test_f1_macro"].round(5).to_numpy(),
-        "Accuracy test": (100 * t["test_accuracy"]).round(2).to_numpy(),
+        "F1 train": (100 * t["train_f1_macro"]).to_numpy(),
+        "F1 kiểm định chéo": [f"{100 * a:.2f} ± {100 * b:.2f}%" for a, b in zip(t["cv_f1_macro"], t["cv_f1_sd"])],
+        "Accuracy test": (100 * t["test_accuracy"]).to_numpy(),
+        "Precision test": (100 * t["test_precision_macro"]).to_numpy(),
+        "Recall test": (100 * t["test_recall_macro"]).to_numpy(),
+        "F1 test": (100 * t["test_f1_macro"]).to_numpy(),
     })

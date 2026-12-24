@@ -1,7 +1,7 @@
 """Ứng dụng minh họa khuyến nghị cây trồng bằng KNN (nhóm 08).
 
 Chạy:  streamlit run app.py
-Ứng dụng chỉ nạp mô hình đã lưu trong outputs/crop_{a,b}_02/knn_crop.joblib, không huấn luyện lại.
+Ứng dụng chỉ nạp mô hình đã lưu trong outputs/crop_{a,b}_09/knn_crop.joblib, không huấn luyện lại.
 Màu và font ở .streamlit/config.toml (phong cách sổ tay nông trại); CSS dưới đây chỉ thêm nền thẻ.
 """
 from html import escape
@@ -43,7 +43,7 @@ EXAMPLE = {"N": 85.0, "P": 40.0, "K": 40.0, "temperature": 26.0,
 LIMITS = {  # (min, max, step, format)
     "N": (0.0, 300.0, 1.0, "%.0f"), "P": (0.0, 300.0, 1.0, "%.0f"), "K": (0.0, 300.0, 1.0, "%.0f"),
     "temperature": (-10.0, 60.0, 0.1, "%.2f"), "humidity": (0.0, 100.0, 0.5, "%.2f"),
-    "ph": (0.0, 14.0, 0.05, "%.2f"), "rainfall": (0.0, 1000.0, 1.0, "%.2f"),
+    "ph": (0.0, 14.0, 0.05, "%.2f"), "rainfall": (0.0, 5000.0, 1.0, "%.2f"),
 }
 ICONS = {"N": ":material/science:", "P": ":material/science:", "K": ":material/science:",
          "temperature": ":material/thermostat:", "humidity": ":material/humidity_percentage:",
@@ -59,6 +59,13 @@ def set_inputs(values: dict, truth: str | None = None) -> None:
 
 def clear_truth() -> None:
     st.session_state["truth"] = None
+
+
+def switch_dataset() -> None:
+    """Ghi lại giá trị ô nhập khi đổi bộ, để ô hiển thị đúng số mà mô hình đang dùng."""
+    for f in dc.FEATURES:
+        st.session_state[f"in_{f}"] = float(st.session_state[f"in_{f}"])
+    clear_truth()
 
 
 def fill_test(run: dc.DemoRun) -> None:
@@ -87,11 +94,11 @@ st.html(
 with st.container(horizontal=True, vertical_alignment="bottom", gap="medium"):
     dataset = st.segmented_control(
         "Bộ dữ liệu", ["A", "B"], default="A", required=True, key="dataset",
-        format_func=lambda x: f"Bộ {x}", on_change=clear_truth,
+        format_func=dc.DATASET_NAMES.get, on_change=switch_dataset,
     )
     run = get_run(dataset)
     n_rows = f"{len(run.data):,}".replace(",", ".")
-    st.caption(f"{n_rows} mẫu · {len(run.bundle['classes'])} loại cây · mỗi bộ có mô hình KNN riêng")
+    st.caption(f"{n_rows} mẫu · {len(run.bundle['classes'])} loại cây · hai bộ dùng chung cấu hình KNN, huấn luyện riêng")
 
 tab_rec, tab_model = st.tabs([":material/eco: Gợi ý cây trồng", ":material/insights: Thông tin mô hình"])
 
@@ -131,7 +138,7 @@ with tab_rec:
     voted = top3[top3["diem"] > 0]
     with st.container(border=True, key="panel_result"):
         st.subheader("Cây trồng được gợi ý", anchor=False)
-        st.caption(f"Tối đa 3 cây có điểm phiếu cao nhất từ {len(nb)} láng giềng gần nhất. "
+        st.caption(f"Tối đa 3 cây được bỏ phiếu nhiều nhất trong {len(nb)} láng giềng gần nhất. "
                    "Chỉ hiện cây có phiếu.")
         cards = st.columns(3)
         for rank, (col, row) in enumerate(zip(cards, voted.itertuples())):
@@ -143,7 +150,8 @@ with tab_rec:
                     st.badge("Phù hợp nhất", icon=":material/star:", color="orange")
                 else:
                     st.badge(f"Hạng {rank + 1}", color="gray")
-                st.progress(float(row.diem), text=f"Điểm phiếu {100 * row.diem:.0f}%")
+                votes = round(float(row.diem) * len(nb))
+                st.progress(float(row.diem), text=f"{votes}/{len(nb)} láng giềng bỏ phiếu")
 
         truth = st.session_state.get("truth")
         if truth:
@@ -164,8 +172,9 @@ with tab_rec:
             columns={"label": "Cây trồng", "khoang_cach": "Khoảng cách",
                      **{f: dc.FEATURE_INFO[f][0] for f in dc.FEATURES}})
         st.dataframe(
-            show, hide_index=True, alt="Các láng giềng gần nhất trong tập train và khoảng cách",
-            column_config={"Khoảng cách": st.column_config.NumberColumn(format="%.4f")},
+            show, hide_index=True,
+            column_config={"Cây trồng": st.column_config.TextColumn(width="medium"),
+                           "Khoảng cách": st.column_config.NumberColumn(format="%.4f")},
         )
 
 # ---------------------------------------------------------------- Tab 2: thông tin mô hình
@@ -175,7 +184,7 @@ with tab_model:
     scale_name = "Giữ thang gốc" if isinstance(scale, str) else type(scale).__name__
 
     with st.container(border=True, key="panel_config"):
-        st.subheader(f"Cấu hình KNN_final · bộ {dataset}", anchor=False)
+        st.subheader(f"Cấu hình KNN · bộ {dataset}", anchor=False)
         with st.container(horizontal=True):
             st.metric("Số láng giềng k", knn.n_neighbors, border=True)
             st.metric("Khoảng cách", knn.metric.capitalize(), border=True)
@@ -186,31 +195,34 @@ with tab_model:
     knn_row = m.iloc[0]
     cv = run.comparison.set_index("model").loc["KNN_final"]
     with st.container(border=True, key="panel_metrics"):
-        st.subheader("Kết quả đã lưu (lần chạy 02)", anchor=False)
+        st.subheader("Kết quả đã lưu (lần chạy 09)", anchor=False)
         with st.container(horizontal=True):
-            st.metric("F1 macro kiểm định chéo", f"{cv['cv_f1_macro']:.5f}", border=True,
-                      help=f"Trung bình 5 fold trên train, SD = {cv['cv_f1_sd']:.5f}")
-            st.metric("F1 macro test", f"{knn_row['F1 macro test']:.5f}", border=True)
+            st.metric("F1 macro kiểm định chéo", f"{100 * cv['cv_f1_macro']:.2f}%", border=True,
+                      help=f"Trung bình 5 fold trên train, SD = {100 * cv['cv_f1_sd']:.2f}%")
+            st.metric("F1 macro test", f"{knn_row['F1 test']:.2f}%", border=True)
             st.metric("Accuracy test", f"{knn_row['Accuracy test']:.2f}%", border=True)
             st.metric("Số mẫu test", f"{len(run.test)}", border=True)
         st.dataframe(
-            m, hide_index=True, alt=f"So sánh KNN với các mô hình khác trên bộ {dataset}",
-            column_config={"F1 macro test": st.column_config.NumberColumn(format="%.5f"),
-                           "Accuracy test": st.column_config.NumberColumn(format="%.2f%%")},
+            m, hide_index=True,
+            column_config={c: st.column_config.NumberColumn(format="%.2f%%")
+                           for c in ("F1 train", "Accuracy test", "Precision test", "Recall test", "F1 test")},
         )
-        st.caption("Gaussian NB (mô hình cơ sở) đạt điểm cao hơn hoặc bằng KNN. KNN được dùng cho demo "
-                   "vì có thể giải thích dự đoán qua các láng giềng cụ thể.")
+        nb_f1 = 100 * run.comparison.set_index("model").at["GaussianNB", "test_f1_macro"]
+        verdict = "cao hơn" if knn_row["F1 test"] > nb_f1 else "thấp hơn"
+        st.caption(f"Trên bộ {dataset}, F1 test của KNN {verdict} Gaussian NB (mô hình cơ sở) "
+                   f"{abs(knn_row['F1 test'] - nb_f1):.2f} điểm phần trăm. Precision, recall và F1 lấy trung bình macro. "
+                   "KNN được dùng cho demo vì có thể giải thích dự đoán qua các láng giềng cụ thể.")
 
     with st.container(border=True, key="panel_guide"):
         st.subheader("Cách đọc kết quả", anchor=False)
         st.markdown(
             """
-- **Điểm phiếu** là tỷ lệ phiếu (có trọng số) của các láng giềng gần nhất cho mỗi cây,
-  *không phải* xác suất canh tác thành công. Chỉ cây có phiếu mới được hiện.
+- **Số phiếu** cho biết bao nhiêu láng giềng gần nhất thuộc về mỗi cây, ví dụ 9/15.
+  Con số này *không phải* xác suất canh tác thành công. Chỉ cây có phiếu mới được hiện.
 - **Mẫu thật từ tập test** là bản ghi mô hình chưa học, nên có thể so dự đoán với nhãn thật.
 - **Ngẫu nhiên trong khoảng** sinh từng chỉ số độc lập; tổ hợp có thể không giống cây nào,
   khi đó gợi ý chỉ phản ánh mẫu train gần nhất.
-- **Giới hạn:** dữ liệu không có địa điểm, mùa vụ và đơn vị đo N, P, K; hồ sơ gán nhãn của bộ B
-  chưa rõ. Kết quả chỉ minh họa phương pháp, cần chuyên gia nông nghiệp kiểm chứng trước khi áp dụng.
+- **Giới hạn:** bộ A không ghi địa điểm, mùa vụ và đơn vị đo N, P, K; bộ B là dữ liệu bán tổng hợp
+  cho bang Karnataka, Ấn Độ. Không bộ nào đại diện cho điều kiện Việt Nam. Kết quả chỉ minh họa phương pháp, cần chuyên gia nông nghiệp kiểm chứng trước khi áp dụng.
 """
         )

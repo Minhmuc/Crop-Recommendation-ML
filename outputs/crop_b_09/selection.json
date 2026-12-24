@@ -1,0 +1,30 @@
+{
+  "best_model_by_cv": "RandomForest",
+  "demo_model": "KNN_final",
+  "criterion": "CV F1 macro trung bình của A và B",
+  "final_variant": "tuned_7",
+  "selected_features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "knn_params": "{'knn__metric': 'manhattan', 'knn__n_neighbors': 15, 'knn__weights': 'uniform', 'scale': MinMaxScaler()}",
+  "final_params": {
+    "scale": "MinMaxScaler",
+    "feature_count": 7,
+    "knn": {
+      "algorithm": "kd_tree",
+      "leaf_size": 30,
+      "metric": "manhattan",
+      "metric_params": null,
+      "n_jobs": 1,
+      "n_neighbors": 15,
+      "p": 2,
+      "weights": "uniform"
+    }
+  }
+}

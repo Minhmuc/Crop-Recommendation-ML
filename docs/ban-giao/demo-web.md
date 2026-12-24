@@ -1,0 +1,28 @@
+# Đưa demo lên web
+
+- **Cập nhật:** 24/12/2026 (Claude Code). **AI giữ:** chưa ai, chờ session mới.
+- **Mục tiêu:** ứng dụng Streamlit `app.py` chạy trên một địa chỉ web công khai, miễn phí, trước buổi thi 28/12/2026. Bản chạy trên máy vẫn là phương án dự phòng khi thi.
+
+## Hiện trạng
+- `app.py` (giao diện) và `demo_core.py` (xử lý) chạy đúng trên máy bằng `.venv`: `streamlit run app.py`. Python 3.12.10, `streamlit==1.58.0`.
+- Ứng dụng chỉ nạp kết quả đã lưu, không huấn luyện lại. Mỗi thư mục `outputs/crop_a_09`, `outputs/crop_b_09` cần đúng năm tệp: `knn_crop.joblib` (240 KB và 1,1 MB), `split.json`, `dataset_used.csv`, `test_predictions.csv`, `comparison.csv`. Giao diện dùng thêm `.streamlit/config.toml`.
+- Ứng dụng không đọc khóa hay biến môi trường nào.
+
+## Cần xử lý
+- Hai thư mục `outputs/crop_*_09` và bản mới của `app.py`, `demo_core.py`, `requirements.txt` chưa có trên GitHub. Dịch vụ web lấy mã từ GitHub nên phải có trước. **Người dùng tự commit và push**; AI chỉ liệt kê tệp cần đưa lên.
+- Cả hai thư mục nặng khoảng 79 MB, phần lớn là `RandomForest_search.joblib` (bộ B 60,6 MB). Demo không dùng các tệp `*_search.joblib`.
+- `requirements.txt` gồm cả JupyterLab, matplotlib, seaborn. Cân nhắc danh sách gói riêng cho web, giữ đúng phiên bản `scikit-learn==1.7.2`, `numpy==2.2.6`, `joblib==1.5.2` để nạp được mô hình.
+- Chọn dịch vụ (Streamlit Community Cloud, Render…): tra giới hạn bộ nhớ, chế độ ngủ và phiên bản Python hiện hành trước khi chốt. Tạo tài khoản và cấp quyền GitHub do người dùng làm.
+
+## Không làm
+- Không sửa báo cáo `baocaoML-v1`, không huấn luyện lại, không ghi đè `outputs/`.
+
+## Xong khi
+- Mở được địa chỉ web trên điện thoại, chọn được bộ A và B, "Mẫu ví dụ" trên B ra Ngô 8/15 và Lúa 7/15 như Hình 3.13 của báo cáo.
+
+## Lịch sử
+- 24/12/2026, Claude Code: lập tệp này, chưa làm gì với demo.
+- 24/12/2026, Claude Code: chọn Streamlit Community Cloud, hướng dẫn người dùng tự đưa lên. Tệp cần có trên GitHub: `app.py`, `demo_core.py`, `requirements.txt`, `.streamlit/config.toml`, `outputs/crop_a_09`, `outputs/crop_b_09` (trừ `*_search.joblib`). Python 3.12.
+  - Đã kiểm: bản sao chỉ có các tệp tối thiểu (2,6 MB) mở không lỗi, tốn khoảng 184 MB RAM; "Mẫu ví dụ" ra 11/15 và 4/15 trên A, 8/15 và 7/15 trên B; bảy gói chính (không tính Jupyter, matplotlib, seaborn) có bản cài cho Linux.
+  - Chưa kiểm: cài đủ `requirements.txt` trên máy chủ thật. Nếu lỗi ở Jupyter thì tách danh sách gói riêng cho web.
+  - Tài liệu Streamlit: ứng dụng ngủ sau 12 giờ không có người vào, RAM từ 690 MB đến 2,7 GB (số tháng 2/2024).

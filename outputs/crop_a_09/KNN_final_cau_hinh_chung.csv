@@ -1,0 +1,9 @@
+﻿cau_hinh,cv_f1_A,cv_sd_A,train_f1_A,cv_f1_B,cv_sd_B,train_f1_B,cv_f1_trung_binh,duoc_xet,chenh_A,chenh_B,chenh_trung_binh,gan_bang_cao_nhat,cv_cao_nhat,duoc_chon
+"{'knn': KNeighborsClassifier(algorithm='kd_tree', metric='euclidean'), 'scale': StandardScaler(), 'select': 'passthrough'}",0.9703124159436938,0.010700641843779848,0.9811585088107592,0.7444492008644545,0.0119669067701599,0.8349211195992916,0.8573808084040742,True,0.010846092867065393,0.09047191873483706,0.05065900580095123,False,False,False
+"{'knn': KNeighborsClassifier(algorithm='kd_tree', metric='manhattan', n_jobs=1,
+                     n_neighbors=15), 'scale': MinMaxScaler(), 'select': 'passthrough'}",0.9750475519402224,0.00945936102632712,0.9790193261919065,0.7852812312548096,0.021380312975234367,0.8257799270909043,0.880164391597516,True,0.003971774251684046,0.04049869583609467,0.022235235043889356,False,True,True
+"{'knn': KNeighborsClassifier(algorithm='kd_tree', metric='euclidean'), 'scale': StandardScaler(), 'select': SelectKBest(k=5,
+            score_func=functools.partial(<function mutual_info_classif>, random_state=42))}",0.9650934915997329,0.011002398515385894,0.9794094657483148,0.7588614425964925,0.006827730459654329,0.8398590163273753,0.8619774670981126,True,0.014315974148581878,0.08099757373088279,0.04765677393973233,False,False,False
+"{'knn': KNeighborsClassifier(algorithm='kd_tree', metric='manhattan', n_jobs=1,
+                     n_neighbors=15), 'scale': MinMaxScaler(), 'select': SelectKBest(k=5,
+            score_func=functools.partial(<function mutual_info_classif>, random_state=42))}",0.971355647763421,0.006624641107909169,0.9735718781868478,0.7696812110021904,0.006929225668509017,0.8090066796444704,0.8705184293828057,True,0.0022162304234267793,0.039325468642279926,0.020770849532853353,False,False,False

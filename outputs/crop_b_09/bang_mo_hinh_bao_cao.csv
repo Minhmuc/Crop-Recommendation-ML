@@ -1,0 +1,6 @@
+﻿model,vai_tro,CV Accuracy,CV F1 macro,Test Accuracy,Test F1 macro
+KNN,Mô hình chính,0.8231 ± 0.0192,0.7853 ± 0.0214,0.834,0.8067
+GaussianNB,Baseline,0.7855 ± 0.0120,0.7666 ± 0.0117,0.7822,0.7708
+DecisionTree,So sánh,0.8887 ± 0.0038,0.8593 ± 0.0068,0.8969,0.872
+RandomForest,So sánh,0.9017 ± 0.0040,0.8734 ± 0.0048,0.915,0.8933
+KNN_final,Biến thể KNN chọn bằng CV,0.8231 ± 0.0192,0.7853 ± 0.0214,0.834,0.8067
