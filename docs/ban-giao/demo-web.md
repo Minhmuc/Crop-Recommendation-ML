@@ -29,4 +29,4 @@
 - 24/12/2026, Claude Code: người dùng đã đưa demo lên Streamlit Community Cloud. Sửa giao diện theo góp ý: mở trang thì ô nhập để trống, thêm nút **Gợi ý cây trồng** để chạy mô hình, hàng 15 phiếu, khung so với mẫu train của cây đứng đầu, tab danh sách cây; điện thoại giữ đúng thứ tự ô nhập. Mô hình và số liệu không đổi.
   - Đã kiểm: sáu trường hợp ở Bảng 3.22 của báo cáo cho cùng kết quả, máy tính và điện thoại không tràn ngang.
   - Khác báo cáo: các nút lấy mẫu chỉ điền số, cần bấm thêm **Gợi ý cây trồng**. Không sửa báo cáo vì đã chốt in.
-  - Bản trước: `backups/demo_giao_dien_20261224/`. Chờ người dùng đẩy `app.py`, `demo_core.py`, `README.md` lên GitHub.
+  - Bản trước: `backups/demo_giao_dien_20261224/`. Người dùng đã đẩy lên GitHub (`11bda01`). Chưa kiểm: bản đang chạy trên web.
