@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tình huống khi bảo vệ và bản đồ web demo</title>
+<style>
+@page { size: A5; margin: 13mm; @bottom-center { content: counter(page); font: 9pt "Segoe UI"; color: #77796f; } }
+body { font: 10.6pt/1.5 "Segoe UI", Arial, sans-serif; color: #22241f; max-width: 40em; margin: 0 auto; }
+@media screen { body { padding: 1.5rem 1rem 4rem; } }
+h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 .3em; color: #2f5120; text-wrap: balance; }
+h2 { font-size: 14pt; line-height: 1.25; margin: 1.5em 0 .4em; color: #2f5120; break-after: avoid; }
+h3 { font-size: 11.2pt; line-height: 1.35; margin: 0 0 .3em; break-after: avoid; }
+p { margin: 0 0 .55em; } ul, ol { margin: 0 0 .6em; padding-left: 1.25em; } li { margin-bottom: .2em; }
+figure { margin: .7em 0 1em; break-inside: avoid; } figure img { display: block; margin: 0 auto; max-width: 100%; max-height: 150mm; border: 1px solid #ddd0b4; border-radius: 4px; }
+figcaption { font-size: 9.2pt; line-height: 1.4; color: #55584f; margin-top: .4em; }
+table { width: 100%; border-collapse: collapse; font-size: 9.4pt; line-height: 1.38; margin: .4em 0 .9em; }
+tr { break-inside: avoid; } tr:has(th) { break-after: avoid; } th, td { text-align: left; vertical-align: top; padding: .33em .45em; border-bottom: 1px solid #d9dbd1; } th { border-bottom: 1.5px solid #6b7a60; }
+code { font: 9pt Consolas, monospace; overflow-wrap: anywhere; }
+.mo { color: #55584f; }
+.th { break-inside: avoid; border-top: 1.5px solid #6b7a60; padding-top: .6em; margin: 1.1em 0; }
+.th p b:first-child { color: #2f5120; }
+.so { display: inline-block; min-width: 1.5em; height: 1.5em; border-radius: .75em; background: #b0452f; color: #fff; text-align: center; font: 700 8.6pt/1.5em "Segoe UI"; }
+</style>
+</head>
+<body>
+
+<h1>Tình huống khi bảo vệ và bản đồ web demo</h1>
+<p class="mo">Đọc sau bài "Hiểu đồ án". Mỗi tình huống ghi: làm gì, sẽ thấy gì, hiểu thế nào. Các kết quả của demo đã chạy thử bằng đúng mô hình đang dùng. Diễn đạt bằng lời của mình.</p>
+
+<h2>1. Bản đồ web demo</h2>
+<p>Trang tên là <b>"Khuyến nghị cây trồng"</b>, viết bằng Python với thư viện <b>Streamlit</b>. Streamlit biến mã Python thành trang web: ô nhập, nút, thẻ, bảng đều có sẵn. Vài phần trang trí (đầu trang, vòng tròn phiếu, dải xanh) dùng thêm HTML và CSS.</p>
+<figure><img src="hinh/d1_nhap.png" alt="Phần nhập liệu của demo, đánh số 1 đến 6"><figcaption>Phần trên của thẻ "Gợi ý cây trồng", sau khi bấm "Mẫu ví dụ".</figcaption></figure>
+<table>
+<tr><th style="width:9%">Số</th><th style="width:30%">Tên trên web</th><th>Dùng để làm gì</th><th style="width:25%">Thành phần Streamlit</th></tr>
+<tr><td><span class="so">1</span></td><td>Đầu trang</td><td>Tên ứng dụng và ba ý chính: 7 chỉ số, 15 láng giềng, tối đa 3 cây</td><td><code>st.html</code></td></tr>
+<tr><td><span class="so">2</span></td><td>Bộ dữ liệu</td><td>Chọn A hoặc B. Mỗi bộ có một mô hình riêng</td><td><code>st.segmented_control</code></td></tr>
+<tr><td><span class="so">3</span></td><td>Ba thẻ</td><td>Gợi ý cây trồng; Thông tin mô hình; Cây trồng trong dữ liệu</td><td><code>st.tabs</code></td></tr>
+<tr><td><span class="so">4</span></td><td>Bốn nút điền nhanh</td><td><b>Mẫu thật từ tập test</b>: mẫu có đáp án để đối chiếu. <b>Ngẫu nhiên trong khoảng</b>: số bất kỳ. <b>Mẫu ví dụ</b>: mẫu trong báo cáo. <b>Xóa hết</b></td><td><code>st.button</code></td></tr>
+<tr><td><span class="so">5</span></td><td>Bảy ô nhập</td><td>Mới vào thì trống, chữ mờ gợi ý khoảng đã học</td><td><code>st.number_input</code></td></tr>
+<tr><td><span class="so">6</span></td><td>Gợi ý cây trồng</td><td>Chạy mô hình. Các nút ở số 4 chỉ điền số, chưa chạy</td><td><code>st.form</code>, <code>st.form_submit_button</code></td></tr>
+</table>
+<figure><img src="hinh/d2_ket_qua.png" alt="Phần kết quả của demo, đánh số 7 đến 10"><figcaption>Phần kết quả, hiện ra sau khi bấm nút số 6.</figcaption></figure>
+<table>
+<tr><th style="width:9%">Số</th><th style="width:30%">Tên trên web</th><th>Dùng để làm gì</th><th style="width:25%">Thành phần Streamlit</th></tr>
+<tr><td><span class="so">7</span></td><td>Cây trồng được gợi ý</td><td>Tối đa 3 cây kèm số phiếu. Cảnh báo và đáp án thật (nếu là mẫu test) cũng hiện ở đây</td><td><code>st.badge</code>, <code>st.progress</code>, <code>st.warning</code></td></tr>
+<tr><td><span class="so">8</span></td><td>Các láng giềng bỏ phiếu thế nào?</td><td>15 vòng tròn, từ gần đến xa. Đây là chỗ "nhìn thấy" KNN</td><td><code>st.html</code></td></tr>
+<tr><td><span class="so">9</span></td><td>So với các mẫu… trong tập train</td><td>Giá trị nhập có giống cây đứng đầu không. Dải xanh chứa 90% số mẫu của cây đó. Chỉ để tham khảo, KNN không dùng phần này</td><td><code>st.html</code></td></tr>
+<tr><td><span class="so">10</span></td><td>Láng giềng gần nhất trong tập train</td><td>Bảng 15 mẫu kèm khoảng cách và 7 chỉ số, để kiểm chứng tận nơi</td><td><code>st.dataframe</code></td></tr>
+</table>
+<figure><img src="hinh/d3_mo_hinh.png" alt="Thẻ Thông tin mô hình, đánh số 11 và 12"><figcaption>Thẻ "Thông tin mô hình": <span class="so">11</span> cấu hình KNN, <span class="so">12</span> kết quả đã lưu và bảng so bốn mô hình (<code>st.metric</code>, <code>st.dataframe</code>).</figcaption></figure>
+<p>Thẻ thứ ba, <b>Cây trồng trong dữ liệu</b>, liệt kê các cây mô hình biết: 22 cây ở A, 18 cây ở B. Cây ngoài danh sách thì không bao giờ được gợi ý.</p>
+<h3>Bên dưới giao diện có gì?</h3>
+<table>
+<tr><th style="width:34%">Tệp</th><th>Vai trò</th></tr>
+<tr><td><code>app.py</code></td><td>Giao diện: vẽ ô nhập, nút, kết quả</td></tr>
+<tr><td><code>demo_core.py</code></td><td>Xử lý: <code>load_run</code> nạp mô hình, <code>validate_sample</code> kiểm số nhập, <code>recommend</code> lấy cây nhiều phiếu, <code>neighbors</code> lấy 15 láng giềng</td></tr>
+<tr><td><code>knn_crop.joblib</code></td><td>Mô hình đã huấn luyện, mỗi bộ một tệp</td></tr>
+<tr><td><code>.streamlit/config.toml</code></td><td>Màu sắc, phông chữ</td></tr>
+</table>
+<p><b>Đường đi của một lần bấm:</b> 7 số → kiểm hợp lệ → chuẩn hóa bằng min, max đã học → tìm 15 mẫu gần nhất → đếm phiếu → hiện kết quả.</p>
+
+<h2>2. Tình huống với web demo</h2>
+
+<div class="th"><h3>Tình huống 1. "Giới thiệu sản phẩm của nhóm xem nào"</h3>
+<p><b>Làm:</b> đi theo số trên hình: 1 (ứng dụng làm gì) → 2 (hai bộ) → 4 bấm "Mẫu ví dụ" → 6 chạy → 7 kết quả → 8 mười lăm phiếu → thẻ "Thông tin mô hình".</p>
+<p><b>Thấy:</b> bộ A cho đay 11/15, lúa 4/15.</p>
+<p><b>Hiểu:</b> điểm đáng khoe nhất là số 8 và số 10: ứng dụng cho xem cả căn cứ của gợi ý.</p></div>
+
+<div class="th"><h3>Tình huống 2. "Đổi sang bộ kia, giữ nguyên số"</h3>
+<p><b>Làm:</b> chọn bộ B, bấm lại "Gợi ý cây trồng".</p>
+<p><b>Thấy:</b> ngô 8/15, lúa 7/15.</p>
+<p><b>Hiểu:</b> hai mô hình học từ hai bộ khác nhau. B không có cây đay, và lúa ở B có mưa từ 270 mm trở lên. Chênh một phiếu nghĩa là hai cây ngang nhau.</p></div>
+
+<div class="th"><h3>Tình huống 3. "Thay đổi một chỉ số thì sao?"</h3>
+<p><b>Làm:</b> bộ A, "Mẫu ví dụ", chỉ sửa lượng mưa rồi chạy lại.</p>
+<table><tr><th>Mưa (mm)</th><th>200</th><th>220</th><th>230</th><th>240</th><th>250</th><th>280</th></tr>
+<tr><td>Đay</td><td>11</td><td>9</td><td>8</td><td>6</td><td>1</td><td>0</td></tr>
+<tr><td>Lúa</td><td>4</td><td>6</td><td>7</td><td><b>9</b></td><td><b>14</b></td><td><b>15</b></td></tr></table>
+<p><b>Hiểu:</b> mưa tăng thì mảnh đất rời dần đám mẫu đay, tiến vào đám mẫu lúa, nên phiếu chuyển dần. Đây là cách minh họa KNN dễ hiểu nhất, nên tập trước.</p></div>
+
+<div class="th"><h3>Tình huống 4. "Mô hình có đoán sai không? Cho xem một lần sai"</h3>
+<p><b>Làm:</b> bộ B, bấm "Mẫu thật từ tập test" rồi chạy. Lặp lại đến khi gặp mẫu sai.</p>
+<p><b>Thấy:</b> khung đỏ ghi đáp án thật và chữ "sai". Trung bình khoảng 6 lần thì có 1 lần sai (330/1.988 mẫu). Trên A hiếm hơn nhiều: 8/440.</p>
+<p><b>Hiểu:</b> xem cây thật và cây bị đoán có thuộc nhóm hay lẫn không: chuối – dừa – đu đủ, dưa lưới – dưa hấu, bốn loại đậu. Nhìn số 8 thường thấy phiếu bị chia cho vài cây.</p></div>
+
+<div class="th"><h3>Tình huống 5. Thầy nhập số lạ</h3>
+<table><tr><th>Nhập</th><th>Thấy</th><th>Hiểu</th></tr>
+<tr><td>Để trống rồi chạy</td><td>Báo còn thiếu chỉ số nào</td><td>Cần đủ 7 số mới đo được khoảng cách</td></tr>
+<tr><td>pH 20</td><td>Ô nhập báo phải từ 14 trở xuống</td><td>Giá trị không thể có thật nên bị chặn</td></tr>
+<tr><td>Mưa 900 ở A</td><td>Lúa 15/15, kèm cảnh báo ngoài khoảng</td><td>Phiếu tuyệt đối vẫn chưa đáng tin: láng giềng gần nhất cách 2,32, bình thường chỉ khoảng 0,12</td></tr></table></div>
+
+<div class="th"><h3>Tình huống 6. Câu bẫy: kali 200 ở bộ A</h3>
+<p><b>Làm:</b> "Mẫu ví dụ", sửa kali thành 200.</p>
+<p><b>Thấy:</b> vẫn đay 11/15 và <b>không có cảnh báo</b>.</p>
+<p><b>Hiểu:</b> kali 200 nằm trong khoảng đã học (5–205) vì táo, nho có mức này, nên từng số riêng lẻ đều hợp lệ. Nhưng cả tổ hợp thì lạ: láng giềng gần nhất cách 0,92, và số 9 ghi kali "cao hơn" mẫu đay. Đây là hạn chế thật của demo: nó cảnh báo theo từng chỉ số, chưa cảnh báo khi cả tổ hợp nằm xa dữ liệu. Hướng làm thêm: cảnh báo theo khoảng cách.</p></div>
+
+<div class="th"><h3>Tình huống 7. "Hai cây bằng phiếu thì chọn cây nào?"</h3>
+<p><b>Làm:</b> bộ B, nhập N 154,27; P 45,64; K 130,66; 26,31 °C; độ ẩm 74,88; pH 6,36; mưa 117,77.</p>
+<p><b>Thấy:</b> dừa và đu đủ cùng 5/15, kèm cảnh báo đồng điểm.</p>
+<p><b>Hiểu:</b> cả hai đều là ứng viên. Thứ tự hiển thị chỉ theo thứ tự tên trong mô hình, không nói cây nào hợp hơn.</p></div>
+
+<div class="th"><h3>Tình huống 8. Giao diện khác hình trong quyển</h3>
+<p><b>Thầy thấy:</b> Hình 3.13 (trang 62) không có nút "Gợi ý cây trồng".</p>
+<p><b>Hiểu:</b> giao diện được chỉnh sau khi chốt bản in để dễ dùng hơn. Mô hình và kết quả giữ nguyên: cùng mẫu ví dụ trên B vẫn ra ngô 8/15, lúa 7/15 như báo cáo.</p></div>
+
+<div class="th"><h3>Tình huống 9. Web không mở được</h3>
+<p><b>Làm:</b> web miễn phí tự ngủ khi lâu không ai vào, nên mở trước giờ thi 15 phút. Nếu mất mạng, chạy trên máy: mở PowerShell ở thư mục dự án và gõ</p>
+<p><code>.venv\Scripts\python.exe -m streamlit run app.py</code></p>
+<p><b>Dự phòng cuối:</b> ba hình trong tệp này và Hình 3.13–3.14 trong quyển.</p></div>
+
+<div class="th"><h3>Tình huống 10. Hỏi nhanh về demo</h3>
+<table><tr><th style="width:42%">Câu hỏi</th><th>Ý cần nắm</th></tr>
+<tr><td>Dùng nhiều thì demo có thông minh hơn không?</td><td>Không. Demo chỉ mở mô hình đã lưu, không học thêm.</td></tr>
+<tr><td>11/15 là 73% trồng thành công?</td><td>Đó là số phiếu của 15 mẫu giống nhất, chưa phải xác suất.</td></tr>
+<tr><td>Sao demo không dùng Random Forest?</td><td>Đề tài nghiên cứu KNN, và KNN cho xem được 15 mẫu làm căn cứ. Random Forest chính xác hơn trên B, thẻ "Thông tin mô hình" có ghi.</td></tr>
+<tr><td>Nông dân dùng được chưa?</td><td>Chưa. Dữ liệu chưa phải số đo thực địa và không đại diện cho Việt Nam.</td></tr></table></div>
+
+<h2>3. Tình huống theo từng đầu việc</h2>
+<p>Thứ tự theo bảng phân công ở trang v của quyển. S0–S10 là các đoạn mã có sẵn ở mục 17 của <code>README.md</code>; phải chạy S0 trước.</p>
+
+<div class="th"><h3>Việc 1. Cơ sở lý thuyết (cả hai): "Vẽ lên bảng xem KNN chạy thế nào"</h3>
+<p><b>Làm:</b> chấm vài điểm tròn và vài điểm tam giác, đánh dấu một điểm mới, khoanh những điểm gần nhất rồi đếm. Hình 2.1 trang 25 là bản mẫu.</p>
+<p><b>Dễ hỏi tiếp:</b> khoanh ít hơn hoặc nhiều hơn thì sao? Đó chính là chuyện chọn k.</p></div>
+
+<div class="th"><h3>Việc 2. Bài toán, chỉ số (Minh): "Accuracy đẹp rồi, cần gì F1 macro?"</h3>
+<p><b>Hiểu:</b> trên B, accuracy 83,40% che mất việc dưa lưới chỉ đạt F1 54,76%, vì dưa lưới ít mẫu. F1 macro coi mọi cây ngang nhau nên lộ ra, còn 80,67%.</p></div>
+
+<div class="th"><h3>Việc 3. Dữ liệu (Thịnh): "Thống kê hoặc vẽ lại một chỉ số cho tôi"</h3>
+<p><b>Làm:</b> chạy S0 rồi S6, đổi tên cột nếu được yêu cầu.</p>
+<p><b>Đọc kết quả:</b> nói khoảng giá trị, số liệu tụ ở đâu, có giá trị hiếm không. Ví dụ lượng mưa của B dồn ở mức thấp và kéo dài về phía cao.</p>
+<p><b>Dễ hỏi tiếp:</b> "Nếu thiếu ô thì sao?" Dữ liệu hiện không thiếu. Nếu có thì điền bằng trung vị, và bước điền phải nằm trong Pipeline (S7).</p></div>
+
+<div class="th"><h3>Việc 4. Pipeline và mô hình (Minh): "Đổi k = 5 rồi chạy lại"</h3>
+<p><b>Làm:</b> chạy S0 rồi S1, sửa <code>n_neighbors</code>. Muốn đổi bộ thì sửa <code>BO</code> ở S0.</p>
+<table><tr><th>Sửa gì (các phần khác giữ nguyên)</th><th>A</th><th>B</th></tr>
+<tr><td>Giữ nguyên, k = 15</td><td>97,50%</td><td>78,53%</td></tr>
+<tr><td>k = 5</td><td>98,06%</td><td>78,00%</td></tr>
+<tr><td>Khoảng cách <code>euclidean</code></td><td>96,62%</td><td>74,81%</td></tr>
+<tr><td>Bỏ chuẩn hóa: <code>"passthrough"</code></td><td>97,44%</td><td>71,70%</td></tr></table>
+<p><b>Hiểu:</b> k = 5 cao hơn trên A, thấp hơn trên B, trung bình ngang k = 15. Bỏ chuẩn hóa thì B giảm mạnh.</p></div>
+
+<div class="th"><h3>Việc 5. Ma trận nhầm lẫn (Thịnh): thầy chỉ vào một ô</h3>
+<p><b>Làm:</b> lật trang 49 (Hình 3.9). Dò hàng trước: cây thật. Rồi dò cột: cây máy đoán.</p>
+<p><b>Ví dụ:</b> hàng coconut, cột banana ghi 44, tức 44 mẫu dừa bị đoán thành chuối.</p>
+<p><b>Dễ hỏi tiếp:</b> vì sao? Hai cây có khoảng giá trị đè lên nhau, và KNN coi 7 chỉ số như nhau.</p></div>
+
+<div class="th"><h3>Việc 6. Tối ưu KNN (Minh): "Trên A thì k = 3 cao hơn, sao chọn 15?"</h3>
+<p><b>Hiểu:</b> đúng, k = 3 trên A đạt 98,20%. Nhưng đồ án chọn <b>một cấu hình chung cho hai bộ</b>. Tính trung bình A và B, k = 3 được 87,61%, k = 15 được 88,02%.</p>
+<p><b>Dễ hỏi tiếp:</b> "Đây là đường cong học tập à?" Nhìn trục ngang: Hình 3.10 trang 54 là k (đường cong kiểm định), Hình 3.12 trang 59 là số mẫu (đường cong học tập).</p></div>
+
+<div class="th"><h3>Việc 7. Chương trình minh họa (Thịnh): "Chỉ cho tôi chỗ mô hình chạy trong mã"</h3>
+<p><b>Làm:</b> mở <code>demo_core.py</code>, tìm hàm <code>recommend</code>, chỉ dòng <code>model.predict_proba(row)</code>. Dòng này cho tỷ lệ phiếu của từng cây. Mô hình được nạp ở <code>load_run</code>, dòng <code>joblib.load</code>.</p>
+<p><b>Dễ hỏi tiếp:</b> "Em tự viết hết à?" Bảng B.1 trang 70 ghi AI hỗ trợ viết ứng dụng, nên nói đúng như vậy, rồi chỉ ra mình hiểu mã chạy thế nào.</p></div>
+
+<div class="th"><h3>Việc 8. Viết báo cáo (cả hai): thầy chỉ một hình bất kỳ</h3>
+<p><b>Làm theo ba bước:</b> hình này vẽ gì (trục ngang, trục đứng) → chỗ nào cao nhất, thấp nhất → từ đó kết luận điều gì.</p></div>
+
+<h2>4. Tình huống khó xử</h2>
+<table>
+<tr><th style="width:36%">Gặp phải</th><th>Cách xử lý</th></tr>
+<tr><td>Bị hỏi phần của bạn kia</td><td>Trả lời bằng ý chính, rồi lật quyển chỉ hình hoặc bảng liên quan. Bạn kia không nói thay.</td></tr>
+<tr><td>Không biết câu trả lời</td><td>Nói phần mình chắc, nói rõ phần chưa chắc. Đừng đoán số.</td></tr>
+<tr><td>Quên con số</td><td>Lật trang 45 (kết quả test) hoặc mở thẻ "Thông tin mô hình" trên demo.</td></tr>
+<tr><td>Mã báo lỗi khi thực hành</td><td>Kiểm đã chạy S0 chưa, notebook có nằm trong thư mục dự án không, đã chọn đúng <code>.venv</code> chưa.</td></tr>
+<tr><td>Thầy nói "kết quả này chưa tốt"</td><td>Đồng ý phần đúng: B còn khó, Random Forest cao hơn. Rồi nêu vì sao và hướng làm tiếp: thêm loại đất, mùa vụ.</td></tr>
+</table>
+</body>
+</html>

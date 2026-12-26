@@ -98,7 +98,25 @@ ax[1].text(15.5, 71, "k = 15", fontsize=12.5, color="#55554f")
 fig.tight_layout(w_pad=2)
 luu(fig, "h4_theo_k.png")
 
-# Hình 5: F1 macro trên tập test
+# Hình 5: chân dung hình chuông của Gaussian NB
+def chuong(x, v):
+    return np.exp(-((x - v.mean()) ** 2) / (2 * v.std(ddof=0) ** 2)) / (v.std(ddof=0) * np.sqrt(2 * np.pi))
+fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.6))
+for a, bo, cay, x, o in ((ax[0], "A", (("jute", XANH, "Đay"), ("rice", CAM, "Lúa")), np.linspace(120, 340, 400), np.arange(140, 311, 10)),
+                         (ax[1], "B", (("rice", CAM, "Lúa"),), np.linspace(0, 4000, 400), np.arange(200, 3801, 200))):
+    for c, mau, ten in cay:
+        v = tr[bo][tr[bo].label == c].rainfall
+        a.hist(v, bins=o, density=True, color=mau, alpha=.35, edgecolor="white")
+        a.plot(x, chuong(x, v), color=mau, lw=2.4, label=ten)
+        print(bo, c, "mua TB", round(v.mean(), 1), "SD", round(v.std(ddof=0), 1), "1200-1600:", int(v.between(1200, 1600).sum()), "/", len(v))
+    a.set(xlabel="Lượng mưa (mm)", yticks=[]); a.spines["left"].set_visible(False)
+    a.legend(frameon=False, fontsize=12.5, loc="upper right")
+ax[0].axvline(200, color="#55554f", lw=1.3, ls="--")
+ax[0].set_title("Bộ A: phủ đúng vùng"); ax[1].set_title("Bộ B: lệch xa")
+fig.tight_layout(w_pad=2)
+luu(fig, "h5_chan_dung.png")
+
+# Hình 6: F1 macro trên tập test
 fig, ax = plt.subplots(1, 2, figsize=(7.6, 2.8), sharey=True)
 from sklearn.metrics import f1_score
 TM = {"KNN": "KNN", "GaussianNB": "Gaussian NB", "DecisionTree": "Decision Tree", "RandomForest": "Random Forest"}
@@ -111,7 +129,7 @@ for a, r, bo in ((ax[0], A, "A"), (ax[1], B, "B")):
     a.set(title=f"Bộ {bo}", xlim=(0, 130), yticks=y, yticklabels=list(TM.values())); a.xaxis.set_visible(False)
     a.spines["bottom"].set_visible(False); a.tick_params(length=0)
 fig.tight_layout(w_pad=2)
-luu(fig, "h5_ket_qua.png")
+luu(fig, "h6_ket_qua.png")
 
 # Số liệu dùng trong bài
 for bo, r in (("A", A), ("B", B)):
