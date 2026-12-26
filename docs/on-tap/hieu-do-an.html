@@ -89,7 +89,7 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 
 <h3>Đo "giống nhau" bằng cách nào?</h3>
 <p>Lấy hiệu của từng chỉ số rồi cộng lại. Lệch đạm bao nhiêu, cộng lệch lân bao nhiêu, cứ thế đủ 7 chỉ số. Cách này gọi là khoảng cách <b>Manhattan</b>, giống đi bộ trong khu phố ô vuông: phải đi hết đoạn ngang rồi đến đoạn dọc.</p>
-<p>Cách quen thuộc hơn là <b>Euclidean</b>, tức đường chim bay. Cách này bình phương các hiệu trước khi cộng, nên một chỉ số lệch nhiều sẽ lấn át phần còn lại. Khi thử cả hai trên dữ liệu của đồ án, Manhattan cho điểm cao hơn, nhất là trên B (78,53% so với 74,81%). "Điểm" ở đây là F1 macro khi thi thử, phần 4 và phần 6 sẽ giải thích; lúc này chỉ cần biết càng cao càng tốt.</p>
+<p>Cách quen thuộc hơn là <b>Euclidean</b>, tức đường chim bay. Cách này bình phương các hiệu trước khi cộng, nên một chỉ số lệch nhiều sẽ lấn át phần còn lại. Khi thử cả hai trên dữ liệu của đồ án, Manhattan cho điểm cao hơn, nhất là trên B (78,53% so với 74,81%). "Điểm" ở đây là F1 macro kiểm định chéo, phần 4 và phần 6 sẽ giải thích; lúc này chỉ cần biết càng cao càng tốt.</p>
 
 <h3>Vì sao phải chuẩn hóa trước khi đo?</h3>
 <p>Trong bộ B, pH chỉ chạy từ 5,5 đến 8, còn lượng mưa chạy từ 54 đến 3.676. Lệch 2 đơn vị pH là khác biệt rất lớn với cây trồng, lệch 2 mm mưa thì chẳng đáng gì. Nhưng nếu cứ cộng thẳng, máy xem hai cái lệch đó như nhau. Mà hai mẫu bất kỳ thường lệch nhau hàng trăm mm mưa, trong khi pH lệch nhiều nhất cũng chỉ 2,5. Kết quả là lượng mưa quyết định gần hết, dù ở B nó chỉ đứng thứ năm về mức giúp phân biệt cây.</p>
@@ -98,45 +98,44 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <p><b>Chuẩn hóa MinMax</b> kéo mọi chỉ số về cùng thang từ 0 đến 1: giá trị nhỏ nhất thành 0, lớn nhất thành 1, ở giữa thì chia theo tỷ lệ. Sau bước này cả 7 chỉ số đều có tiếng nói. Trên B, với cùng k = 15, điểm tăng từ 71,70% lên 78,53%. Trên A gần như không đổi (97,44% và 97,50%), vì lượng mưa của A vốn không lấn át nhiều như vậy.</p>
 <div class="nho"><p><b>Tóm lại:</b> KNN = đưa về cùng thang đo → cộng các hiệu → lấy 15 mẫu gần nhất → đếm phiếu.</p></div>
 
-<h2>4. Huấn luyện: học, thi thử, thi thật</h2>
-<p>Giờ đến câu hỏi khó hơn: làm sao biết máy đoán giỏi? Hãy nghĩ như một học sinh ôn thi.</p>
-<p>Nếu cho học sinh làm lại đúng những bài đã có lời giải, điểm cao chẳng nói lên điều gì. Phải ra đề mới. Vì vậy dữ liệu được tách thành hai phần ngay từ đầu:</p>
+<h2>4. Huấn luyện và đánh giá</h2>
+<p>Mô hình cần đoán đúng trên mẫu <b>chưa từng gặp</b>, nên phải chấm bằng những mẫu không dùng để học. Vì vậy dữ liệu được tách thành hai phần ngay từ đầu:</p>
 <ul>
-<li><b>Tập train (80%)</b> là sách bài tập có lời giải. Máy được học từ đây.</li>
-<li><b>Tập test (20%)</b> là đề thi thật. Trong mỗi lần chạy, phần này được cất đi và chỉ mở ra ở bước cuối (còn một giới hạn, xem phần 9).</li>
+<li><b>Tập train (80%)</b> để mô hình học.</li>
+<li><b>Tập test (20%)</b> để đánh giá. Trong mỗi lần chạy, phần này để riêng và chỉ dùng ở bước cuối (còn một giới hạn, xem phần 9).</li>
 </ul>
 <p>Mỗi cây đều được chia theo tỷ lệ 80/20, nên cây ít mẫu vẫn có mặt ở cả hai phía. Cách chia này gọi là <b>phân tầng</b>.</p>
 
 <h3>"Huấn luyện" KNN là làm gì?</h3>
 <p>Với KNN, bước này rất nhẹ: ghi nhớ giá trị nhỏ nhất, lớn nhất của từng chỉ số để chuẩn hóa, rồi cất toàn bộ mẫu train vào kho. Việc nặng xảy ra lúc đoán, khi phải đi tìm láng giềng. Để tìm nhanh, kho được xếp theo cấu trúc <b>KD-Tree</b>, giống mục lục giúp khỏi lật từng trang. KD-Tree chỉ làm nhanh hơn, kết quả đoán giữ nguyên.</p>
 
-<h3>Kiểm định chéo: năm lần thi thử</h3>
-<p>KNN có nhiều "núm vặn": k bằng mấy, đo khoảng cách kiểu gì, chuẩn hóa kiểu gì. Những núm này gọi là <b>siêu tham số</b>, con người phải chọn. Muốn chọn thì phải thử, mà đề thi thật lại chưa được mở. Lối ra là thi thử bằng chính tập train.</p>
-<p>Chia tập train thành 5 phần. Mỗi lượt giữ một phần làm đề thi thử, học trên bốn phần còn lại:</p>
+<h3>Kiểm định chéo 5 fold</h3>
+<p>KNN có nhiều "núm vặn": k bằng mấy, đo khoảng cách kiểu gì, chuẩn hóa kiểu gì. Những núm này gọi là <b>siêu tham số</b>, con người phải chọn. Muốn chọn thì phải chấm từng phương án. Nếu chấm bằng tập test rồi chọn phương án cao nhất, điểm test không còn khách quan. Vì vậy việc chọn chỉ dùng tập train.</p>
+<p>Chia tập train thành 5 phần. Mỗi lượt giữ một phần để chấm, học trên bốn phần còn lại:</p>
 <table class="fold">
-<tr><td>Lượt 1</td><td class="kd">thi thử</td><td>học</td><td>học</td><td>học</td><td>học</td></tr>
-<tr><td>Lượt 2</td><td>học</td><td class="kd">thi thử</td><td>học</td><td>học</td><td>học</td></tr>
-<tr><td>Lượt 3</td><td>học</td><td>học</td><td class="kd">thi thử</td><td>học</td><td>học</td></tr>
-<tr><td>Lượt 4</td><td>học</td><td>học</td><td>học</td><td class="kd">thi thử</td><td>học</td></tr>
-<tr><td>Lượt 5</td><td>học</td><td>học</td><td>học</td><td>học</td><td class="kd">thi thử</td></tr>
+<tr><td>Lượt 1</td><td class="kd">kiểm định</td><td>học</td><td>học</td><td>học</td><td>học</td></tr>
+<tr><td>Lượt 2</td><td>học</td><td class="kd">kiểm định</td><td>học</td><td>học</td><td>học</td></tr>
+<tr><td>Lượt 3</td><td>học</td><td>học</td><td class="kd">kiểm định</td><td>học</td><td>học</td></tr>
+<tr><td>Lượt 4</td><td>học</td><td>học</td><td>học</td><td class="kd">kiểm định</td><td>học</td></tr>
+<tr><td>Lượt 5</td><td>học</td><td>học</td><td>học</td><td>học</td><td class="kd">kiểm định</td></tr>
 </table>
 <p>Mỗi lượt là một <b>fold</b>, phần giữ lại gọi là <b>phần kiểm định</b>, và cả cách làm gọi là <b>kiểm định chéo 5 fold</b>. Điểm cuối là trung bình của năm lượt, nên đỡ phụ thuộc vào may rủi của một lần chia.</p>
 <p>Trong báo cáo có những con số dạng <b>78,53 ± 2,14</b>. Số đầu là điểm trung bình, số sau (độ lệch chuẩn) cho biết năm lượt dao động nhiều hay ít.</p>
 
-<h3>Rò rỉ dữ liệu: lộ đề</h3>
-<p><b>Rò rỉ</b> xảy ra khi thông tin của đề thi lọt vào lúc học. Ví dụ dễ mắc nhất: tính giá trị nhỏ nhất, lớn nhất trên toàn bộ dữ liệu rồi mới chia. Khi đó máy đã biết trước một chút về đề, và điểm sẽ đẹp hơn thực lực.</p>
+<h3>Rò rỉ dữ liệu</h3>
+<p><b>Rò rỉ</b> xảy ra khi thông tin của phần dùng để chấm lọt vào lúc học. Ví dụ dễ mắc nhất: tính giá trị nhỏ nhất, lớn nhất trên toàn bộ dữ liệu rồi mới chia. Khi đó bước chuẩn hóa đã dùng cả các mẫu test, và điểm sẽ cao hơn khả năng thật.</p>
 <p>Đồ án tránh việc này bằng <b>Pipeline</b>: gói bước chuẩn hóa và KNN thành một khối. Ở mỗi lượt, cả khối chỉ học từ bốn phần được phép học.</p>
 <div class="nho"><p><b>Phân biệt cho chắc:</b> kiểm định chéo dùng để <b>chọn</b> cấu hình. Tập test dùng để <b>báo cáo</b> kết quả sau khi đã chọn xong.</p></div>
 
 <h2>5. Vì sao k = 15?</h2>
 <p><b>k quá nhỏ</b> thì máy cả tin. Với k = 1, chỉ một láng giềng lạ là đủ làm đoán sai. <b>k quá lớn</b> thì máy hỏi cả những người ở xa, chẳng còn giống mình. Giá trị tốt nằm ở giữa, và phải thử mới biết.</p>
 <figure><img src="hinh/h4_theo_k.png" alt="Đường điểm train và kiểm định theo k trên hai bộ; trên B điểm kiểm định cao nhất quanh k bằng 15">
-<figcaption><b>Hình 4. Đường cong kiểm định theo k.</b> Trục đứng là F1 macro trung bình của 5 lượt thi thử, bắt đầu từ 70%. Đường xanh dùng để chọn k. Các núm khác giữ nguyên (Manhattan, MinMax). Hình này khác với <i>đường cong học tập</i>, vốn có trục ngang là số mẫu dùng để học.</figcaption></figure>
+<figcaption><b>Hình 4. Đường cong kiểm định theo k.</b> Trục đứng là F1 macro trung bình qua 5 fold, bắt đầu từ 70%. Đường xanh dùng để chọn k. Các siêu tham số khác giữ nguyên (Manhattan, MinMax). Hình này khác với <i>đường cong học tập</i>, vốn có trục ngang là số mẫu dùng để học.</figcaption></figure>
 <h3>Từ 162 xuống còn 1</h3>
 <ol>
 <li>Đồ án thử <b>162 tổ hợp</b>: 3 kiểu thang đo × 9 giá trị k × 2 kiểu bỏ phiếu × 3 kiểu khoảng cách.</li>
 <li>Chỉ xét <b>72 tổ hợp</b> có mỗi láng giềng một phiếu và k lớn hơn 1. Lý do ở phần "phiếu tự bầu" bên dưới.</li>
-<li>Lấy điểm thi thử trung bình của A và B, vì đồ án muốn <b>một cấu hình dùng chung cho cả hai bộ</b>. Có ba tổ hợp gần như bằng điểm nhau, chênh không quá 0,1 điểm.</li>
+<li>Lấy điểm kiểm định trung bình của A và B, vì đồ án muốn <b>một cấu hình dùng chung cho cả hai bộ</b>. Có ba tổ hợp gần như bằng điểm nhau, chênh không quá 0,1 điểm.</li>
 <li>Trong ba tổ hợp đó, chọn cái có <b>khoảng cách giữa điểm train và điểm kiểm định nhỏ nhất</b>.</li>
 </ol>
 <table>
@@ -145,11 +144,11 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <tr><td>11</td><td>88,00%</td><td>2,79 điểm</td></tr>
 <tr><td><b>15</b></td><td><b>88,02%</b></td><td><b>2,22 điểm</b></td></tr>
 </table>
-<p>Cả ba đều dùng Manhattan và MinMax. Khi điểm đã ngang nhau, k = 15 được chọn vì điểm lúc học và lúc thi thử sát nhau nhất.</p>
+<p>Cả ba đều dùng Manhattan và MinMax. Khi điểm đã ngang nhau, k = 15 được chọn vì điểm train và điểm kiểm định sát nhau nhất.</p>
 <h3>Phiếu tự bầu, chi tiết nhỏ mà hay bị hỏi</h3>
 <p>Khi chấm KNN trên chính tập train, láng giềng gần nhất của mỗi mẫu là <b>chính nó</b>, với khoảng cách bằng 0. Nó luôn bầu cho đáp án đúng. Với k = 1, đó là phiếu duy nhất, nên điểm train là 100% mà chẳng chứng tỏ gì. Với k = 15, phiếu này chỉ còn 1 trong 15.</p>
 <p>Điều này giải thích hai việc. Thứ nhất, kiểu bỏ phiếu "ai gần hơn thì phiếu nặng hơn" bị loại, vì phiếu tự bầu ở khoảng cách 0 luôn thắng, điểm train luôn 100%, không so được. Thứ hai, chênh lệch ở k = 15 nhỏ hơn chủ yếu vì phiếu tự bầu nhẹ đi.</p>
-<div class="nho"><p><b>Kết luận đúng mức:</b> k = 15 dự đoán <b>ngang</b> k = 5, và được chọn theo quy tắc đã nêu. Đừng nói k = 15 giỏi hơn hẳn. So với KNN ban đầu (k = 5, Euclidean, kiểu chuẩn hóa khác), điểm thi thử của B tăng 4,08 và của A tăng 0,47, chủ yếu nhờ Manhattan và MinMax.</p></div>
+<div class="nho"><p><b>Kết luận đúng mức:</b> k = 15 dự đoán <b>ngang</b> k = 5, và được chọn theo quy tắc đã nêu. Đừng nói k = 15 giỏi hơn hẳn. So với KNN ban đầu (k = 5, Euclidean, kiểu chuẩn hóa khác), điểm kiểm định của B tăng 4,08 và của A tăng 0,47, chủ yếu nhờ Manhattan và MinMax.</p></div>
 
 <h2>6. Chấm điểm: vì sao dùng F1 macro?</h2>
 <p>Cách chấm dễ hiểu nhất là <b>accuracy</b>: đoán đúng bao nhiêu trên tổng số. Trên tập test của B, KNN đúng 1.658 trong 1.988 mẫu, tức 83,40%.</p>
@@ -193,12 +192,12 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <p><b>Lúc học,</b> mô hình tự tìm ra các câu hỏi đó. Ở mỗi bước, nó thử nhiều câu và giữ câu làm các nhóm sau khi tách <b>ít lẫn lộn nhất</b>. Độ lẫn lộn đo bằng <b>Gini</b>: nhóm chỉ có một loại cây thì Gini bằng 0, càng nhiều loại trộn đều thì càng gần 1.</p>
 <p><b>Hỏi bao nhiêu câu là vừa?</b> Đây là siêu tham số chính của mô hình, gọi là độ sâu:</p>
 <table>
-<tr><th>Số câu hỏi tối đa</th><th>Điểm thi thử trên A</th><th>Điểm thi thử trên B</th></tr>
+<tr><th>Số câu hỏi tối đa</th><th>Điểm kiểm định trên A</th><th>Điểm kiểm định trên B</th></tr>
 <tr><td>5</td><td>31,22%</td><td>59,20%</td></tr>
 <tr><td><b>10 (được chọn)</b></td><td><b>97,85%</b></td><td><b>85,93%</b></td></tr>
 <tr><td>Không giới hạn</td><td>98,75%</td><td>83,89%</td></tr>
 </table>
-<p>Hỏi quá ít thì chưa phân biệt nổi 18–22 loại cây, gọi là <b>dưới khớp</b>. Hỏi không giới hạn thì mô hình bắt đầu học thuộc cả chi tiết ngẫu nhiên của sách bài tập, gặp đề mới lại kém đi, như trên B. Đó là <b>quá khớp</b>. Mức 10 có trung bình hai bộ cao nhất.</p>
+<p>Hỏi quá ít thì chưa phân biệt nổi 18–22 loại cây, gọi là <b>dưới khớp</b>. Hỏi không giới hạn thì mô hình bắt đầu bám theo cả chi tiết ngẫu nhiên của tập train, gặp mẫu mới lại kém đi, như trên B. Đó là <b>quá khớp</b>. Mức 10 có trung bình hai bộ cao nhất.</p>
 
 <h3>Random Forest: hỏi ý kiến 200 cây quyết định</h3>
 <p>Một cây quyết định dễ đổi ý vì chi tiết nhỏ. Random Forest khắc phục bằng cách dùng <b>200 cây quyết định khác nhau</b> rồi gộp ý kiến. Nếu 200 cây giống hệt nhau thì hỏi cũng vô ích, nên mô hình cố tình làm chúng khác nhau theo hai cách:</p>
@@ -207,7 +206,7 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <li><b>Bị giới hạn lựa chọn.</b> Ở mỗi câu hỏi, cây chỉ được chọn giữa 2 chỉ số bốc ngẫu nhiên, nên không phải cây nào cũng hỏi về mưa đầu tiên.</li>
 </ul>
 <p>Mỗi cây sai một kiểu, gộp lại thì những sai sót riêng bù trừ cho nhau. Với mảnh đất của ta, 101 cây nói lúa, 99 cây nói đay. Kết quả là <b>lúa</b>, nhưng sát nút, nên phải hiểu là mô hình đang phân vân.</p>
-<p>Các cây ở đây được hỏi không giới hạn, nên Random Forest thuộc lòng sách bài tập: điểm train 100% trên cả hai bộ. Trên B, điểm thi thử chỉ 87,34%, thấp hơn điểm train 12,66 điểm. Đây là mô hình quá khớp nhiều nhất trên B, nhưng điểm thi thử vẫn cao nhất. Cái giá phải trả là khó giải thích: không ai đọc hết 200 cây để biết vì sao nó đoán vậy.</p>
+<p>Các cây ở đây được hỏi không giới hạn, nên Random Forest khớp hoàn toàn tập train: điểm train 100% trên cả hai bộ. Trên B, điểm kiểm định chỉ 87,34%, thấp hơn điểm train 12,66 điểm. Đây là mô hình quá khớp nhiều nhất trên B, nhưng điểm kiểm định vẫn cao nhất. Cái giá phải trả là khó giải thích: không ai đọc hết 200 cây để biết vì sao nó đoán vậy.</p>
 
 <h3>Đặt cạnh nhau</h3>
 <table>
@@ -238,7 +237,7 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <p>Hiểu điểm yếu cũng quan trọng như hiểu kết quả.</p>
 <ul>
 <li><b>Cả hai bộ chưa phải số đo thực địa</b> (B là bán tổng hợp, A được mở rộng từ số liệu có sẵn), và đều chưa đại diện cho Việt Nam.</li>
-<li><b>Gặp huyện mới thì kém hơn.</b> Trong B, mẫu của cùng một huyện có ở cả tập train và tập test, nên đề thi hơi quen. Khi bắt máy đoán huyện chưa từng gặp, điểm kiểm định chéo của KNN giảm từ 78,56% còn <b>73,98%</b>. Con số này sát thực tế hơn.</li>
+<li><b>Gặp huyện mới thì kém hơn.</b> Trong B, mẫu của cùng một huyện có ở cả tập train và tập test, nên các mẫu test khá giống mẫu đã học. Khi bắt máy đoán huyện chưa từng gặp, điểm kiểm định chéo của KNN giảm từ 78,56% còn <b>73,98%</b>. Con số này sát thực tế hơn.</li>
 <li><b>Bảy chỉ số chưa đủ.</b> Có 70 mẫu test của B mà cả bốn mô hình đều đoán sai. Muốn tách tiếp thì cần thêm thông tin như loại đất, mùa vụ.</li>
 <li><b>Tập test đã từng được xem</b> trong lúc phát triển, nên điểm test có thể hơi đẹp hơn thực lực.</li>
 </ul>
@@ -258,7 +257,7 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <li>KNN đoán bằng láng giềng, <b>nên</b> phải đo được độ giống nhau.</li>
 <li>Các chỉ số có thang khác nhau, <b>nên</b> phải chuẩn hóa trước khi đo.</li>
 <li>KNN có nhiều núm vặn, <b>nên</b> phải thử và chọn.</li>
-<li>Không được nhìn đề thi thật, <b>nên</b> chọn bằng kiểm định chéo.</li>
+<li>Tập test chỉ để đánh giá, <b>nên</b> chọn bằng kiểm định chéo.</li>
 <li>B lệch số mẫu giữa các cây, <b>nên</b> chấm bằng F1 macro.</li>
 <li>Một con số không nói lên gì, <b>nên</b> cần ba mô hình khác để so.</li>
 <li>Các cây ở B chồng lấn, <b>nên</b> KNN giảm từ 98,16% xuống 80,67%, và mô hình đặt ngưỡng như Random Forest có lợi hơn.</li>
@@ -285,9 +284,9 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <ol class="dap">
 <li>B có nhiều cặp cây chồng lấn ở cả 7 chỉ số: 22 cặp, trong khi A chỉ có 4.</li>
 <li>Lượng mưa có số lớn nhất nên chiếm khoảng ba phần tư khoảng cách, các chỉ số khác gần như mất tiếng nói. Điểm giảm từ 78,53% còn 71,70%.</li>
-<li>Vì mỗi mẫu tự bầu cho mình nên 100% đó không chứng tỏ gì. Xét điểm thi thử trung bình hai bộ, k = 1 đạt 86,92%, còn k = 15 đạt 88,02%.</li>
+<li>Vì mỗi mẫu tự bầu cho mình nên 100% đó không chứng tỏ gì. Xét điểm kiểm định trung bình hai bộ, k = 1 đạt 86,92%, còn k = 15 đạt 88,02%.</li>
 <li>Kiểm định chéo nằm trong tập train và dùng để chọn cấu hình. Tập test cất riêng, dùng để báo cáo ở bước cuối.</li>
-<li>Gói chuẩn hóa và mô hình thành một khối, để mỗi lượt chỉ học từ phần được phép học, tránh lộ đề.</li>
+<li>Gói chuẩn hóa và mô hình thành một khối, để mỗi lượt chỉ học từ phần được phép học, tránh rò rỉ dữ liệu.</li>
 <li>Accuracy bị các cây nhiều mẫu kéo lên. F1 macro coi mọi cây ngang nhau nên lộ ra những cây bị đoán kém.</li>
 <li>Nhiều mẫu KNN đoán sai có một chỉ số nằm ngoài hẳn khoảng của cây bị đoán nhầm (145 trong 330 lỗi). Mô hình cây đặt ngưỡng ngay tại đó, còn KNN cộng cả 7 chỉ số như nhau nên dấu hiệu bị loãng.</li>
 <li>Trong 15 mẫu giống nhất, 11 mẫu là cây đó. Đây là số phiếu, chưa phải xác suất trồng thành công.</li>
@@ -303,7 +302,7 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <table class="hoi">
 <tr><th style="width:36%">Dễ bị hỏi</th><th>Ý cần nắm</th></tr>
 <tr><td>Vì sao là phân loại? Vì sao dùng F1 macro?</td><td>Đáp án là một tên cây trong danh sách. B lệch số mẫu giữa các cây nên cần chấm mọi cây ngang nhau.</td></tr>
-<tr><td>Pipeline gồm gì, để làm gì?</td><td>Ba bước nối nhau: <code>scale</code> (chuẩn hóa MinMax), <code>select</code> (chọn đặc trưng; bản cuối cho đi thẳng qua vì giữ đủ 7), <code>knn</code>. Mỗi lượt thi thử, cả khối học lại từ phần train của lượt đó, nên không lộ đề.</td></tr>
+<tr><td>Pipeline gồm gì, để làm gì?</td><td>Ba bước nối nhau: <code>scale</code> (chuẩn hóa MinMax), <code>select</code> (chọn đặc trưng; bản cuối cho đi thẳng qua vì giữ đủ 7), <code>knn</code>. Ở mỗi fold, cả khối học lại từ phần train của fold đó, nên không bị rò rỉ dữ liệu.</td></tr>
 <tr><td>Sao chọn ba mô hình kia để so?</td><td>Ba cách nghĩ khác nhau: Gaussian NB đơn giản làm mốc, Decision Tree đặt ngưỡng, Random Forest gộp nhiều cây quyết định.</td></tr>
 <tr><td>Tối ưu KNN được gì?</td><td>Điểm kiểm định của B tăng 4,08, của A tăng 0,47, chủ yếu nhờ Manhattan và MinMax.</td></tr>
 <tr><td>Chọn đặc trưng là làm gì, có ích không?</td><td>Thử giữ 5 chỉ số giúp phân biệt cây nhiều nhất. Với k = 15, A giảm 0,37 điểm, B giảm 1,56 điểm, nên giữ đủ 7.</td></tr>

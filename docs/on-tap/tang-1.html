@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tầng 1: phần phải nói trôi chảy</title>
+<style>
+@page { size: A5; margin: 13mm; @bottom-center { content: counter(page); font: 9pt "Segoe UI"; color: #77796f; } }
+body { font: 10.2pt/1.45 "Segoe UI", Arial, sans-serif; color: #22241f; max-width: 40em; margin: 0 auto; }
+@media screen { body { padding: 1.5rem 1rem 4rem; } }
+h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 .3em; color: #2f5120; text-wrap: balance; }
+h2 { font-size: 14pt; line-height: 1.25; margin: 1.15em 0 .35em; color: #2f5120; break-after: avoid; }
+h3 { font-size: 11.2pt; line-height: 1.35; margin: 0 0 .3em; break-after: avoid; }
+p { margin: 0 0 .55em; } ul, ol { margin: 0 0 .6em; padding-left: 1.25em; } li { margin-bottom: .2em; }
+figure { margin: .7em 0 1em; break-inside: avoid; } figure img { display: block; margin: 0 auto; max-width: 100%; max-height: 80mm; }
+figcaption { font-size: 9.2pt; line-height: 1.4; color: #55584f; margin-top: .4em; }
+table { width: 100%; border-collapse: collapse; font-size: 9.4pt; line-height: 1.38; margin: .4em 0 .9em; }
+tr { break-inside: avoid; } tr:has(th) { break-after: avoid; } th, td { text-align: left; vertical-align: top; padding: .33em .45em; border-bottom: 1px solid #d9dbd1; } th { border-bottom: 1.5px solid #6b7a60; }
+code { font: 9pt Consolas, monospace; overflow-wrap: anywhere; }
+.mo { color: #55584f; }
+.th { break-inside: avoid; border-top: 1.5px solid #6b7a60; padding-top: .6em; margin: 1.1em 0; }
+.th p b:first-child { color: #2f5120; }
+.so { display: inline-block; min-width: 1.5em; height: 1.5em; border-radius: .75em; background: #b0452f; color: #fff; text-align: center; font: 700 8.6pt/1.5em "Segoe UI"; }
+</style>
+</head>
+<body>
+<h1>Tầng 1: phần phải nói trôi chảy</h1>
+<p class="mo">Dành cho cả hai bạn. Hiểu ý rồi nói bằng lời của mình. Trả lời 1–2 câu rồi dừng, thầy muốn sâu hơn sẽ hỏi tiếp.</p>
+
+<h2>1. Đồ án làm gì?</h2>
+<p>Cho biết 7 chỉ số của một mảnh đất, máy gợi ý <b>cây trồng phù hợp</b>. Máy học từ các mẫu đất đã biết trồng cây gì.</p>
+<table>
+<tr><th style="width:28%">Đầu vào (7)</th><td>Đạm N, lân P, kali K, nhiệt độ, độ ẩm, pH đất, lượng mưa</td></tr>
+<tr><th>Đầu ra</th><td>Tên một loại cây. Demo hiện tối đa 3 cây kèm số phiếu</td></tr>
+<tr><th>Loại bài toán</th><td><b>Phân loại</b> nhiều lớp, vì đáp án là một tên cây trong danh sách có sẵn</td></tr>
+<tr><th>Phương pháp</th><td><b>KNN</b> (K-Nearest Neighbors, k láng giềng gần nhất)</td></tr>
+</table>
+
+<h2>2. Hai bộ dữ liệu</h2>
+<table>
+<tr><th></th><th>Bộ A</th><th>Bộ B (Karnataka)</th></tr>
+<tr><td>Số mẫu</td><td>2.200</td><td>9.940</td></tr>
+<tr><td>Số cây</td><td>22</td><td>18, đều có trong A</td></tr>
+<tr><td>Số mẫu mỗi cây</td><td>Bằng nhau, 100</td><td>Lệch nhau</td></tr>
+<tr><td>Độ khó</td><td>Dễ: các cây tách rõ</td><td>Khó: nhiều cây chồng lấn</td></tr>
+</table>
+<p><b>Vì sao dùng hai bộ?</b> A quá dễ, mô hình nào cũng trên 96%. Thêm B để thấy mô hình làm được đến đâu khi dữ liệu khó.</p>
+
+<h2>3. KNN chạy thế nào?</h2>
+<p>Ý tưởng: <b>đất giống nhau thì hợp cây giống nhau</b>. Gặp mảnh đất mới, máy làm bốn bước:</p>
+<ol>
+<li><b>Chuẩn hóa</b> 7 chỉ số về cùng thang 0–1.</li>
+<li><b>Đo khoảng cách</b> đến các mẫu đã học: cộng độ lệch của 7 chỉ số (khoảng cách Manhattan).</li>
+<li><b>Lấy 15 mẫu gần nhất</b> (k = 15).</li>
+<li><b>Bỏ phiếu:</b> cây nào nhiều mẫu nhất thì được gợi ý.</li>
+</ol>
+<figure><img src="hinh/h2_15_lang_gieng.png" alt="15 láng giềng gần nhất của một mẫu"><figcaption>Mẫu ví dụ trên bộ A: 15 mẫu gần nhất gồm 11 đay (Đ) và 4 lúa (L), nên máy gợi ý đay. Số bên dưới là khoảng cách.</figcaption></figure>
+
+<h2>4. Hai câu "vì sao" hay gặp</h2>
+<h3>Vì sao phải chuẩn hóa?</h3>
+<p>Lượng mưa của B lên tới hàng nghìn, còn pH chỉ từ 5,5 đến 8. Cộng thẳng thì lượng mưa lấn át hết, pH gần như mất tiếng nói. Đưa về 0–1 thì 7 chỉ số được so công bằng. Trên B, bỏ chuẩn hóa làm F1 macro kiểm định giảm từ 78,53% còn 71,70%.</p>
+<h3>Vì sao chia train và test?</h3>
+<p>Train (80%) để mô hình học, test (20%) để đánh giá. Mô hình cần đoán đúng trên mẫu <b>chưa gặp</b>, nên phải chấm bằng những mẫu không dùng để học. Chấm ngay trên train thì điểm cao hơn khả năng thật.</p>
+
+<h2>5. Kết quả</h2>
+<table>
+<tr><th>F1 macro trên test</th><th>Bộ A</th><th>Bộ B</th></tr>
+<tr><td><b>KNN</b> (mô hình của nhóm)</td><td><b>98,16%</b></td><td><b>80,67%</b></td></tr>
+<tr><td>Gaussian NB</td><td>99,54%</td><td>77,08%</td></tr>
+<tr><td>Decision Tree</td><td>96,39%</td><td>87,20%</td></tr>
+<tr><td>Random Forest</td><td>99,32%</td><td>89,33%</td></tr>
+</table>
+<ul>
+<li><b>F1 macro</b> là điểm trung bình của mọi cây, cây ít mẫu cũng được tính ngang cây nhiều mẫu.</li>
+<li>A: cả bốn mô hình đều cao. B: Random Forest cao nhất, KNN đứng thứ ba.</li>
+<li><b>Sao vẫn dùng KNN?</b> Đề tài nghiên cứu KNN, và KNN dễ giải thích: chỉ ra được đúng 15 mẫu đã bỏ phiếu.</li>
+</ul>
+
+<h2>6. Demo: bấm gì, nói gì</h2>
+<ol>
+<li>Chọn <b>Bộ A</b>, bấm <b>Mẫu ví dụ</b>: bảy ô được điền số.</li>
+<li>Bấm <b>Gợi ý cây trồng</b>: ra <b>đay 11/15</b>, <b>lúa 4/15</b>.</li>
+<li>Chỉ vào 15 vòng tròn: trong 15 mẫu gần nhất có 11 mẫu đay, 4 mẫu lúa, nên máy gợi ý đay.</li>
+<li>Đổi sang <b>Bộ B</b>, bấm chạy lại: ra ngô 8/15, lúa 7/15, vì B học từ dữ liệu khác và không có cây đay.</li>
+</ol>
+<p><b>Nhớ:</b> 11/15 là <b>số phiếu</b>, chưa phải "73% trồng thành công".</p>
+
+<h2>7. Tự kiểm tra</h2>
+<p>Che phần trên, nói thành tiếng. Quên câu nào thì đọc lại đúng mục đó.</p>
+<ol>
+<li>Đồ án làm gì? Đầu vào, đầu ra là gì?</li>
+<li>Kể đủ 7 chỉ số.</li>
+<li>Hai bộ dữ liệu khác nhau thế nào? Bộ nào khó hơn, vì sao?</li>
+<li>KNN chạy qua mấy bước?</li>
+<li>Vì sao phải chuẩn hóa?</li>
+<li>Vì sao chia train và test?</li>
+<li>KNN được bao nhiêu điểm? Mô hình nào cao nhất trên B?</li>
+<li>Random Forest cao hơn, sao vẫn dùng KNN?</li>
+<li>Trên demo, 11/15 nghĩa là gì?</li>
+</ol>
+</body>
+</html>
