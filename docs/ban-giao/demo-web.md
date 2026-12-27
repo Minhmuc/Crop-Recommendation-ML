@@ -1,6 +1,6 @@
 # Đưa demo lên web
 
-- **Cập nhật:** 24/12/2026 (Claude Code). **AI giữ:** chưa ai, chờ session mới.
+- **Cập nhật:** 28/12/2026 (Claude Code). **AI giữ:** chưa ai.
 - **Mục tiêu:** ứng dụng Streamlit `app.py` chạy trên một địa chỉ web công khai, miễn phí, trước buổi thi 28/12/2026. Bản chạy trên máy vẫn là phương án dự phòng khi thi.
 
 ## Hiện trạng
@@ -30,3 +30,6 @@
   - Đã kiểm: sáu trường hợp ở Bảng 3.22 của báo cáo cho cùng kết quả, máy tính và điện thoại không tràn ngang.
   - Khác báo cáo: các nút lấy mẫu chỉ điền số, cần bấm thêm **Gợi ý cây trồng**. Không sửa báo cáo vì đã chốt in.
   - Bản trước: `backups/demo_giao_dien_20261224/`. Người dùng đã đẩy lên GitHub (`11bda01`). Chưa kiểm: bản đang chạy trên web.
+- 28/12/2026, Claude Code: chạy tự động kịch bản demo trên mã ở commit `de4a756` (trùng GitHub), hai bộ, đủ bốn mô hình.
+  - Đã kiểm: không lỗi; mẫu ví dụ ra Đay 11/15, Lúa 4/15 trên A và Ngô 8/15, Lúa 7/15 trên B; để ô trống báo thiếu; mưa 900 mm trên A có cảnh báo; mỗi lần bấm dưới 1 giây. RAM đỉnh 348 MB (nạp ba mô hình so sánh của bộ B).
+  - Chưa kiểm: trang đã đăng (repo không ghi địa chỉ web). Nếu báo lỗi `load_model` thì vào Manage app, chọn Reboot app.
