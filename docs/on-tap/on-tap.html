@@ -128,19 +128,51 @@ th, td { text-align: left; vertical-align: top; padding: .28em .45em; border-bot
 <h3>Rò rỉ dữ liệu và Pipeline</h3>
 <p><b>Rò rỉ</b> là khi thông tin của phần dùng để đánh giá lọt vào lúc học, ví dụ tính min, max trên toàn bộ dữ liệu rồi mới chia. <b>Pipeline</b> gói chuẩn hóa và KNN thành một khối, nên mỗi lượt cả khối chỉ học từ phần được phép học.</p>
 
-<h3>Vì sao k = 15?</h3>
-<p>k quá nhỏ thì vài mẫu lạ cũng đủ làm sai. k quá lớn thì lấy cả những mẫu không còn giống. Nhóm chọn theo ba bước:</p>
+<h3>Chọn cấu hình thế nào?</h3>
+<p><b>Cấu hình</b> là những thứ nhóm phải định trước khi mô hình học, như k, cách đo khoảng cách, thang đo, độ sâu. Mô hình không tự học được chúng từ dữ liệu, nên phải thử nhiều cấu hình rồi so điểm.</p>
+<div class="nho"><h3>Hai tiêu chí, xét theo thứ tự</h3>
 <ol>
-<li>Thử <b>162 tổ hợp</b> thang đo, k, kiểu bỏ phiếu, khoảng cách; xét 72 tổ hợp bỏ phiếu đồng đều có k lớn hơn 1.</li>
-<li>Lấy điểm kiểm định trung bình của A và B, vì muốn <b>một cấu hình chung</b>. Ba tổ hợp gần như ngang điểm.</li>
-<li>Trong ba tổ hợp đó, chọn cái có điểm train và điểm kiểm định sát nhau nhất.</li>
-</ol>
-<table class="so">
-<tr><th>k</th><th>Kiểm định trung bình A và B</th><th>Chênh train–kiểm định</th></tr>
-<tr><td>5</td><td>88,03%</td><td>4,31 điểm</td></tr>
-<tr><td>11</td><td>88,00%</td><td>2,79 điểm</td></tr>
-<tr><td><b>15</b></td><td><b>88,02%</b></td><td><b>2,22 điểm</b></td></tr>
+<li><b>Điểm kiểm định cao:</b> F1 macro trung bình 5 fold, rồi lấy trung bình của A và B.</li>
+<li><b>Chênh lệch train–kiểm định nhỏ:</b> chỉ dùng cho KNN, khi nhiều cấu hình gần ngang điểm.</li>
+</ol></div>
+<p><b>Bước 1. Lập danh sách cấu hình KNN</b> (quyển: Bảng 2.4, trang 27)</p>
+<table>
+<tr><th style="width:30%">Thành phần</th><th>Các giá trị thử</th></tr>
+<tr><td>k (9 giá trị)</td><td>1, 3, 5, 7, 9, 11, 15, 21, 31</td></tr>
+<tr><td>Khoảng cách (3)</td><td>Euclidean, Manhattan, Minkowski p = 3</td></tr>
+<tr><td>Bỏ phiếu (2)</td><td>Đồng đều; theo khoảng cách (mẫu gần nặng phiếu hơn)</td></tr>
+<tr><td>Thang đo (3)</td><td>Giữ nguyên, StandardScaler, MinMaxScaler</td></tr>
 </table>
+<p>Tổng cộng 9 × 3 × 2 × 3 = <b>162 cấu hình</b>, đều được chấm điểm. Chỉ <b>72 cấu hình</b> bỏ phiếu đồng đều, k lớn hơn 1 được xét chọn. Số còn lại luôn đạt 100% trên train, vì mẫu gần nhất của mỗi mẫu train là chính nó, nên không dùng được tiêu chí 2.</p>
+<p style="break-after:avoid"><b>Bước 2. Chấm điểm từng cấu hình.</b> Ví dụ k = 15, Manhattan, MinMax, bỏ phiếu đồng đều (trang 71):</p>
+<table class="so">
+<tr><th>F1 macro (%)</th><th>Fold 1</th><th>Fold 2</th><th>Fold 3</th><th>Fold 4</th><th>Fold 5</th><th>Trung bình</th></tr>
+<tr><td>A</td><td>98,04</td><td>95,78</td><td>97,41</td><td>98,57</td><td>97,73</td><td><b>97,50</b></td></tr>
+<tr><td>B</td><td>76,34</td><td>81,40</td><td>79,55</td><td>75,76</td><td>79,59</td><td><b>78,53</b></td></tr>
+</table>
+<ul>
+<li><b>Điểm kiểm định chung</b> = (97,50 + 78,53) / 2 = <b>88,02%</b>. Lấy trung bình A và B vì nhóm muốn một cấu hình dùng chung cho hai bộ.</li>
+<li><b>Chênh lệch</b> = điểm trên phần train trừ điểm trên phần kiểm định. A: 97,90 − 97,50 = 0,40. B: 82,58 − 78,53 = 4,05. Trung bình <b>2,22 điểm</b>.</li>
+</ul>
+<p style="break-after:avoid"><b>Bước 3. Chọn.</b> Điểm cao nhất trong 72 cấu hình là 88,03%. Giữ các cấu hình thấp hơn mức này không quá <b>0,1 điểm</b>, coi như ngang nhau. Còn ba cấu hình, đều dùng Manhattan và MinMax; chọn cái có chênh lệch nhỏ nhất:</p>
+<table class="so">
+<tr><th>k</th><th>Kiểm định A</th><th>Kiểm định B</th><th>Trung bình</th><th>Chênh lệch</th></tr>
+<tr><td>5</td><td>98,06%</td><td>78,00%</td><td>88,03%</td><td>4,31 điểm</td></tr>
+<tr><td>11</td><td>97,67%</td><td>78,33%</td><td>88,00%</td><td>2,79 điểm</td></tr>
+<tr><td><b>15</b></td><td><b>97,50%</b></td><td><b>78,53%</b></td><td><b>88,02%</b></td><td><b>2,22 điểm</b></td></tr>
+</table>
+<p><b>Bước 4. Học lại.</b> Chọn xong, mô hình học lại trên toàn bộ tập train của từng bộ, rồi mới chấm trên tập test. Tập test không tham gia bước chọn.</p>
+<p><b>Vì sao ngưỡng là 0,1 điểm?</b> Điểm giữa các fold đã dao động 0,95 ở A và 2,14 ở B, nên lệch 0,1 không nói lên cấu hình nào hơn. Nhóm đặt ngưỡng này sau khi đã xem điểm, nên có thử lại: mọi ngưỡng đã thử từ 0,05 đến 0,50 đều ra k = 15 (trang 55).</p>
+<p style="break-after:avoid"><b>Ba mô hình kia</b> chỉ dùng tiêu chí 1: lấy cấu hình có điểm kiểm định trung bình cao nhất.</p>
+<table>
+<tr><th style="width:24%">Mô hình</th><th>Đã thử</th><th style="width:27%">Được chọn</th><th style="width:16%">Trung bình</th></tr>
+<tr><td><b>Gaussian NB</b></td><td>3 mức làm mượt, điểm bằng nhau</td><td>Mức đầu tiên, 10<sup>−11</sup></td><td>88,01%</td></tr>
+<tr><td><b>Decision Tree</b></td><td>Độ sâu 5, 10, không giới hạn; nhóm cuối có ít nhất 1 hoặc 3 mẫu</td><td>Độ sâu 10, ít nhất 1 mẫu</td><td>91,89%</td></tr>
+<tr><td><b>Random Forest</b></td><td>Độ sâu 10, không giới hạn; nhóm cuối có ít nhất 1 hoặc 2 mẫu</td><td>Không giới hạn, ít nhất 1 mẫu</td><td>93,38%</td></tr>
+</table>
+
+<h3>Vì sao k = 15?</h3>
+<p>k quá nhỏ thì vài mẫu lạ cũng đủ làm sai. k quá lớn thì lấy cả những mẫu không còn giống. Trên B, điểm kiểm định cao nhất ở k = 15; từ k = 21 thì giảm.</p>
 <figure><img src="hinh/h4_theo_k.png" alt="Đường điểm train và kiểm định theo k trên hai bộ">
 <figcaption><b>Hình 4.</b> Đường cong <b>kiểm định</b>: trục ngang là k (quyển: Hình 3.10, trang 54). Đường cong <b>học tập</b> có trục ngang là số mẫu (Hình 3.12, trang 59).</figcaption></figure>
 <p><b>Nói cho đúng mức:</b> k = 15 dự đoán ngang k = 5, được chọn vì thu hẹp chênh lệch train–kiểm định. Một phần lý do là <b>phiếu tự bầu</b>: khi đánh giá trên chính tập train, láng giềng gần nhất của mỗi mẫu là chính nó, luôn bầu đúng. Phiếu này chiếm 1/5 khi k = 5, chỉ 1/15 khi k = 15.</p>
@@ -280,6 +312,7 @@ th, td { text-align: left; vertical-align: top; padding: .28em .45em; border-bot
 <ol class="qa" start="13">
 <li><b>Vì sao dùng F1 macro khi đã có accuracy?</b>B lệch số mẫu. Accuracy 83,40% che mất việc dưa lưới chỉ đạt F1 54,76%.</li>
 <li><b>Kiểm định chéo khác tập test ở chỗ nào?</b>Kiểm định chéo nằm trong tập train, dùng để chọn cấu hình. Tập test dùng để đánh giá sau khi chọn xong.</li>
+<li><b>Chọn cấu hình KNN theo tiêu chí nào?</b>Trước hết là F1 macro kiểm định chéo, trung bình của A và B. Các cấu hình lệch nhau không quá 0,1 điểm thì chọn cái có chênh lệch train–kiểm định nhỏ nhất.</li>
 <li><b>Pipeline để làm gì?</b>Gói chuẩn hóa và mô hình thành một khối, tránh rò rỉ dữ liệu.</li>
 <li><b>Sao chọn ba mô hình kia để so?</b>Ba cách dự đoán khác nhau: Gaussian NB đơn giản làm mốc, Decision Tree đặt ngưỡng, Random Forest gộp nhiều cây quyết định.</li>
 <li><b>Trên A, k = 3 cao hơn, sao chọn 15?</b>Nhóm chọn một cấu hình chung cho hai bộ. Trung bình A và B: k = 3 được 87,61%, k = 15 được 88,02%.</li>
