@@ -33,3 +33,6 @@
 - 28/12/2026, Claude Code: chạy tự động kịch bản demo trên mã ở commit `de4a756` (trùng GitHub), hai bộ, đủ bốn mô hình.
   - Đã kiểm: không lỗi; mẫu ví dụ ra Đay 11/15, Lúa 4/15 trên A và Ngô 8/15, Lúa 7/15 trên B; để ô trống báo thiếu; mưa 900 mm trên A có cảnh báo; mỗi lần bấm dưới 1 giây. RAM đỉnh 348 MB (nạp ba mô hình so sánh của bộ B).
   - Chưa kiểm: trang đã đăng (repo không ghi địa chỉ web). Nếu báo lỗi `load_model` thì vào Manage app, chọn Reboot app.
+- 28/12/2026, Claude Code: viết lại mục **Mỗi mô hình dựa vào đâu?** theo duyệt của người dùng: mỗi tab nêu vì sao chọn cây hạng 1 cho mẫu đang xét (`nb_reasons`, `tree_reasons`, `why_differ`, `basis` trong `app.py`). Mỗi cây giữ một màu ở mọi tab. `demo_core.py`, mô hình và các tab khác không đổi; `tree_path` trong `demo_core.py` không còn được gọi. Đã sửa `README.md` mục 12.2 và `docs/on-tap` mục 9.
+  - Đã kiểm: 800 mẫu (400 mỗi bộ), phần đóng góp của Gaussian NB cộng lại đúng bằng chênh lệch log điểm hai cây, đường đi và kết quả trả lời ngược của Decision Tree khớp mô hình; phiếu Random Forest khớp 200 cây quyết định trên toàn bộ tập test; kịch bản 12.3 không lỗi; xem ở 1280 px và điện thoại.
+  - Bản trước: `backups/demo_can_cu_20261228/`. Chưa đăng lên web.

@@ -206,16 +206,48 @@ th, td { text-align: left; vertical-align: top; padding: .28em .45em; border-bot
 <div class="nho"><p><b>Không so các con số này với nhau</b>, vì mỗi mô hình tính một kiểu. Lúa 100% không có nghĩa Decision Tree giỏi hơn KNN 11/15. Muốn biết mô hình nào tốt hơn thì xem F1 macro trên tập test (mục 8).</p></div>
 
 <h3>Gaussian Naive Bayes (mốc cơ sở)</h3>
-<p><b>Lúc học:</b> với mỗi cây, tính trung bình và độ dao động (độ lệch chuẩn) của từng chỉ số. Hai số này vẽ ra một đường hình chuông: càng gần trung bình, đường càng cao.</p>
-<p><b>Lúc đoán:</b> đặt mẫu mới lên đường của từng cây. Đường càng cao tại điểm đó thì mẫu càng hợp với cây. Nhân mức hợp của cả 7 chỉ số, rồi nhân với tỷ lệ của cây đó trong tập train; cây có tích lớn nhất được chọn.</p>
+<p><b>Lúc học:</b> gom các mẫu train theo từng cây, rồi tính hai số cho mỗi chỉ số:</p>
+<ul>
+<li><b>Trung bình:</b> cây đó thường ở mức nào.</li>
+<li><b>Độ lệch chuẩn:</b> các mẫu dao động quanh mức đó nhiều hay ít.</li>
+</ul>
+<p>Ví dụ 80 mẫu đay của A có nhiệt độ 24,9 ± 1,2 °C. Mô hình còn ghi tỷ lệ mẫu của mỗi cây trong tập train. Học xong, nó chỉ giữ các con số này, không giữ lại mẫu như KNN.</p>
+<p>Hai số trên vẽ ra một <b>đường hình chuông</b>: đỉnh nằm ở trung bình, độ lệch chuẩn càng lớn thì chuông càng rộng và thấp.</p>
 <figure><img src="hinh/h5_hinh_chuong.png" alt="Đường hình chuông của đay và lúa theo lượng mưa và nhiệt độ, đường nét đứt là mẫu ví dụ">
 <figcaption><b>Hình 5.</b> Đường hình chuông của đay và lúa trên A. Nét đứt là mẫu ví dụ. Ở 200 mm hai đường gần ngang nhau; ở 26 °C đường của đay cao hơn hẳn.</figcaption></figure>
-<p><b>Với mẫu ví dụ:</b> nhiệt độ hợp với đay gấp 1,9 lần lúa, pH gấp 1,5 lần, năm chỉ số còn lại gần ngang nhau. Nhân cả bảy, đay hợp gấp khoảng 2,5 lần lúa, thành 71,6% và 28,4%.</p>
+<p style="break-after:avoid"><b>Lúc đoán</b>, mô hình làm bốn bước cho mọi cây. Dưới đây chỉ ghi đay và lúa, các cây khác gần bằng 0.</p>
+<ol>
+<li><b>Đo độ hợp ở từng chỉ số:</b> đặt giá trị của mẫu lên đường hình chuông của mỗi cây, đọc độ cao. Ở 26 °C, đường của đay cao 0,214, của lúa cao 0,111, nên nhiệt độ hợp với đay gấp 0,214 / 0,111 = 1,93 lần.</li>
+<li><b>Nhân độ hợp của cả 7 chỉ số</b> (bảng dưới): đay hợp gấp khoảng 2,5 lần lúa.</li>
+<li><b>Nhân với tỷ lệ mẫu train của cây.</b> Ở A cây nào cũng có 80 mẫu, nên kết quả vẫn là 2,5 lần.</li>
+<li><b>Đổi ra phần trăm rồi chọn cây cao nhất:</b> đay 2,52 / (2,52 + 1) = <b>71,6%</b>, lúa <b>28,4%</b>. Mô hình chọn đay.</li>
+</ol>
+<table class="so">
+<tr><th>Chỉ số</th><th>Mẫu</th><th>Đay</th><th>Lúa</th><th>Đay hợp gấp lúa</th></tr>
+<tr><td>N</td><td>85</td><td>78,1 ± 11,3</td><td>79,8 ± 12,1</td><td>0,97 lần</td></tr>
+<tr><td>P</td><td>40</td><td>47,1 ± 7,3</td><td>46,9 ± 8,0</td><td>0,99 lần</td></tr>
+<tr><td>K</td><td>40</td><td>39,9 ± 3,3</td><td>39,8 ± 2,9</td><td>0,87 lần</td></tr>
+<tr><td><b>Nhiệt độ</b></td><td>26</td><td>24,9 ± 1,2</td><td>23,9 ± 1,9</td><td><b>1,93 lần</b></td></tr>
+<tr><td>Độ ẩm</td><td>80</td><td>79,1 ± 5,6</td><td>82,2 ± 1,4</td><td>0,93 lần</td></tr>
+<tr><td><b>pH</b></td><td>6,5</td><td>6,7 ± 0,4</td><td>6,4 ± 0,7</td><td><b>1,48 lần</b></td></tr>
+<tr><td>Lượng mưa</td><td>200</td><td>175,8 ± 15,1</td><td>237,2 ± 34,7</td><td>1,13 lần</td></tr>
+<tr><td><b>Nhân cả bảy</b></td><td></td><td></td><td></td><td><b>2,52 lần</b></td></tr>
+</table>
+<p class="mo">Trên 1 là nghiêng về đay, dưới 1 là nghiêng về lúa. Tích tính từ số chưa làm tròn.</p>
+<div class="nho"><p><b>Dễ nhầm:</b> trung bình chỉ được tính <b>lúc học</b>. Lúc đoán, mô hình <b>nhân</b> độ hợp của 7 chỉ số, không lấy trung bình của chúng.</p></div>
+<p><b>Vì sao cần cả độ lệch chuẩn?</b> Mưa 200 mm cách trung bình của đay 24 mm, của lúa 37 mm, nhìn qua thì gần đay hơn nhiều. Nhưng mưa của lúa dao động rộng (± 34,7) nên lệch 37 vẫn bình thường; đay dao động hẹp (± 15,1) nên lệch 24 đã khá xa. Kết quả là hai cây gần ngang nhau ở chỉ số này.</p>
+<p><b>Khi số mẫu các cây lệch nhau</b>, bước 3 đổi được đáp án. Cùng mẫu đó trên B, xét 7 chỉ số thì lúa hợp hơn ngô 2,14 lần. Ngô có 768 mẫu train, lúa 352, tức gấp 2,18 lần, nên ngô nhỉnh lên: 50,5% so với 49,5%.</p>
 <p><b>"Naive"</b> (ngây thơ) vì coi 7 chỉ số độc lập với nhau nên mới nhân được như trên. Mô hình tốt trên A vì mỗi cây có vùng riêng. Kém trên B vì lượng mưa lệch hẳn khỏi hình chuông và nhiều cây chồng lấn.</p>
 
 <h3>Decision Tree</h3>
 <p><b>Lúc học:</b> thử nhiều câu hỏi dạng "chỉ số này có lớn hơn ngưỡng kia không?", giữ câu chia các mẫu thành hai nhóm ít lẫn lộn nhất, rồi làm tiếp với từng nhóm. Độ lẫn lộn đo bằng <b>Gini</b>: nhóm chỉ còn một loại cây thì Gini bằng 0.</p>
-<p><b>Lúc đoán:</b> mẫu mới trả lời lần lượt các câu hỏi đã học cho tới nhóm cuối. Cây chiếm nhiều nhất trong nhóm đó là đáp án, tỷ lệ của nó là điểm.</p>
+<p style="break-after:avoid"><b>Lúc đoán:</b></p>
+<ol>
+<li>Bắt đầu từ câu 1, so <b>một</b> chỉ số của mẫu với ngưỡng đã học.</li>
+<li>"Có" hay "Không" dẫn tới câu tiếp theo khác nhau, nên hai mẫu khác nhau có thể gặp những câu hỏi khác nhau.</li>
+<li>Hết câu hỏi thì mẫu nằm trong một <b>nhóm cuối</b>, nơi đã có sẵn các mẫu train từng đi cùng đường.</li>
+<li>Đếm các mẫu train trong nhóm: cây nhiều nhất là đáp án, tỷ lệ của nó là điểm.</li>
+</ol>
 <p style="break-after:avoid"><b>Với mẫu ví dụ:</b> mô hình hỏi 10 câu, dưới đây là bốn câu.</p>
 <table>
 <tr><th style="width:12%">Câu</th><th>Câu hỏi</th><th style="width:16%">Trả lời</th><th style="width:36%">Còn lại</th></tr>
@@ -224,7 +256,7 @@ th, td { text-align: left; vertical-align: top; padding: .28em .45em; border-bot
 <tr><td>9</td><td>N lớn hơn 99,5?</td><td>Không</td><td>Lúa 80 mẫu, đay 78, ngô 14</td></tr>
 <tr><td>10</td><td>Mưa lớn hơn 199,96 mm?</td><td>Có</td><td>63 mẫu, đều là lúa → 100%</td></tr>
 </table>
-<p><b>Vì sao 100% vẫn sai được?</b> Mẫu có mưa 200 mm, chỉ vượt ngưỡng cuối 0,04 mm. Sửa mưa thành <b>199 mm</b> rồi chạy lại trên web: Decision Tree đổi sang đay 71,6%, còn KNN vẫn đay 11/15. Đây là điểm yếu "dễ đổi đáp án" của mô hình này. Trên test B, 1.052 mẫu được điểm 100% thì 23 mẫu vẫn sai.</p>
+<p><b>Vì sao 100% vẫn sai được?</b> Mẫu có mưa 200 mm, chỉ vượt ngưỡng cuối 0,04 mm. Sửa mưa thành <b>199 mm</b> rồi chạy lại trên web: mẫu rơi vào nhóm khác gồm 109 mẫu train: 78 đay, 17 lúa, 14 ngô. Decision Tree đổi sang đay 78/109 = 71,6% (trùng số của Gaussian NB là ngẫu nhiên), còn KNN vẫn đay 11/15. Đây là điểm yếu "dễ đổi đáp án" của mô hình này. Trên test B, 1.052 mẫu được điểm 100% thì 23 mẫu vẫn sai.</p>
 <p>Số câu hỏi tối đa là <b>độ sâu</b>. Hỏi ít quá thì chưa tách được các cây, hỏi nhiều quá thì học thuộc cả mẫu lạ. Nhóm chọn 10:</p>
 <table class="so">
 <tr><th>Độ sâu</th><th>Kiểm định A</th><th>Kiểm định B</th><th>Nhận xét</th></tr>
@@ -235,7 +267,13 @@ th, td { text-align: left; vertical-align: top; padding: .28em .45em; border-bot
 
 <h3>Random Forest</h3>
 <p><b>Lúc học:</b> dựng <b>200 cây quyết định</b>, làm cho chúng khác nhau bằng hai cách: mỗi cây quyết định học trên các mẫu rút ngẫu nhiên từ tập train, và mỗi câu hỏi chỉ được chọn giữa 2 chỉ số bốc ngẫu nhiên.</p>
-<p><b>Lúc đoán:</b> cả 200 cây quyết định cùng đoán, cây trồng nhiều phiếu nhất được chọn. Một vài cây quyết định đoán sai thì số còn lại bù lại, nên kết quả ổn định hơn một Decision Tree.</p>
+<p style="break-after:avoid"><b>Lúc đoán:</b></p>
+<ol>
+<li>Đưa mẫu qua cả 200 cây quyết định, mỗi cây hỏi các câu của riêng nó như Decision Tree ở trên. Ví dụ cây quyết định thứ nhất hỏi 16 câu rồi ra đay, cây thứ ba hỏi 10 câu rồi ra lúa.</li>
+<li>Mỗi cây quyết định bỏ một phiếu cho cây trồng nó đoán.</li>
+<li>Đếm phiếu, cây trồng nhiều phiếu nhất được chọn. Điểm là số phiếu chia 200.</li>
+</ol>
+<p>Một vài cây quyết định đoán sai thì số còn lại bù lại, nên kết quả ổn định hơn một Decision Tree.</p>
 <p><b>Với mẫu ví dụ:</b> lúa 101 phiếu, đay 99 phiếu, tức là mô hình đang phân vân. Phiếu càng dồn về một cây trồng thì càng đáng tin: trên test B, khi có từ 190 phiếu trở lên, mô hình đúng cả 856 mẫu; khi dưới 100 phiếu, chỉ đúng 26 trong 52 mẫu.</p>
 <p><b>Quá khớp không?</b> Trên B: train 100%, kiểm định 87,34%. Mô hình quá khớp nhiều nhất nhưng điểm kiểm định vẫn cao nhất.</p>
 
@@ -287,6 +325,7 @@ th, td { text-align: left; vertical-align: top; padding: .28em .45em; border-bot
 <tr><td>Mưa 900 ở A</td><td>Vẫn đoán lúa 15/15 kèm cảnh báo. KNN luôn tìm được 15 mẫu "gần nhất", kể cả khi chúng ở rất xa</td></tr>
 <tr><td>Kali 200 ở A</td><td>Vẫn ra đay, không cảnh báo. Đây là hạn chế: web chỉ kiểm từng chỉ số, chưa kiểm cả tổ hợp</td></tr>
 <tr><td>Bật cả bốn mô hình</td><td>Mẫu ví dụ ở A: KNN và Gaussian NB ra đay; Decision Tree và Random Forest ra lúa. Mẫu tự đặt nên không có đáp án thật; muốn biết mô hình nào tốt hơn thì xem điểm trên cả tập test</td></tr>
+<tr><td>Vì sao mô hình này chọn cây đó?</td><td>Mở tab của mô hình ở phần <b>Mỗi mô hình dựa vào đâu?</b> Ở mẫu ví dụ trên A: KNN có 11/15 láng giềng là đay; Gaussian NB nghiêng về đay chủ yếu do nhiệt độ; Decision Tree sát ngưỡng mưa 199,962, trả lời ngược lại thì ra đay; Random Forest chia 101 lúa, 99 đay</td></tr>
 <tr><td>Giao diện khác Hình 3.13</td><td>Giao diện chỉnh sau khi chốt bản in, mô hình và kết quả giữ nguyên</td></tr>
 </table>
 <p><b>Nếu bị hỏi mã:</b> đọc dữ liệu → chuẩn hóa → tìm 15 mẫu gần nhất → đếm phiếu. Web chỉ mở mô hình đã lưu, không học thêm. Mất mạng thì chạy trên máy: <code>.venv\Scripts\python.exe -m streamlit run app.py</code></p>
@@ -314,6 +353,7 @@ th, td { text-align: left; vertical-align: top; padding: .28em .45em; border-bot
 <li><b>Kiểm định chéo khác tập test ở chỗ nào?</b>Kiểm định chéo nằm trong tập train, dùng để chọn cấu hình. Tập test dùng để đánh giá sau khi chọn xong.</li>
 <li><b>Chọn cấu hình KNN theo tiêu chí nào?</b>Trước hết là F1 macro kiểm định chéo, trung bình của A và B. Các cấu hình lệch nhau không quá 0,1 điểm thì chọn cái có chênh lệch train–kiểm định nhỏ nhất.</li>
 <li><b>Pipeline để làm gì?</b>Gói chuẩn hóa và mô hình thành một khối, tránh rò rỉ dữ liệu.</li>
+<li><b>Gaussian NB dự đoán thế nào?</b>Lúc học, tính trung bình và độ lệch chuẩn của từng chỉ số cho mỗi cây. Lúc đoán, xem mẫu hợp với từng cây đến đâu ở mỗi chỉ số, nhân lại cùng tỷ lệ mẫu của cây đó, rồi chọn cây có kết quả cao nhất.</li>
 <li><b>Sao chọn ba mô hình kia để so?</b>Ba cách dự đoán khác nhau: Gaussian NB đơn giản làm mốc, Decision Tree đặt ngưỡng, Random Forest gộp nhiều cây quyết định.</li>
 <li><b>Trên A, k = 3 cao hơn, sao chọn 15?</b>Nhóm chọn một cấu hình chung cho hai bộ. Trung bình A và B: k = 3 được 87,61%, k = 15 được 88,02%.</li>
 <li><b>k = 1 đạt 100% trên train, sao không chọn?</b>Mỗi mẫu tự bầu cho chính nó nên 100% đó không chứng tỏ gì.</li>

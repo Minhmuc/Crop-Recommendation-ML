@@ -764,7 +764,8 @@ Trình duyệt mở `http://localhost:8501`. Ứng dụng **chỉ nạp mô hìn
 | | • **Mẫu ví dụ**: N = 85, P = 40, K = 40, 26 °C, 80%, pH 6,5, 200 mm (cùng mẫu với notebook) |
 | | Nút **Gợi ý cây trồng**: chạy mô hình. Còn ô trống thì báo thiếu chỉ số nào. Đổi bộ dữ liệu hoặc điền mẫu khác thì kết quả cũ được xóa, bấm lại để chạy |
 | | Khung **Cây trồng được gợi ý**: tối đa 3 cây có phiếu, ghi số láng giềng bỏ phiếu. Cảnh báo khi giá trị ngoài khoảng tập train hoặc có nhãn đồng điểm |
-| | Hàng **15 mẫu gần nhất bỏ phiếu**: 15 vòng tròn xếp từ gần đến xa, màu viền theo cây. Mục **Xem chi tiết 15 mẫu gần nhất** mở ra khoảng cách và 7 chỉ số. Phần này chỉ có ở KNN; Decision Tree hiện các câu hỏi đã dùng, Random Forest hiện số phiếu trên 200 cây quyết định |
+| | Hàng **15 mẫu gần nhất bỏ phiếu**: 15 vòng tròn xếp từ gần đến xa, màu viền theo cây. Mục **Xem chi tiết 15 mẫu gần nhất** mở ra khoảng cách và 7 chỉ số. Phần này chỉ có ở KNN |
+| | **Mỗi mô hình dựa vào đâu?** Gaussian NB: bảng so mẫu với trung bình ± độ lệch chuẩn của cây hạng 1 và hạng 2, mỗi yếu tố nghiêng về cây nào, kể cả số mẫu train. Decision Tree: các câu hỏi đã đi qua, số mẫu train trong nhóm cuối, báo khi mẫu rất sát một ngưỡng và cây được chọn nếu trả lời ngược lại. Random Forest: thanh chia phiếu của 200 cây quyết định. Các mô hình chọn khác nhau thì có thêm dòng nêu phiếu chia giữa các cây đó |
 | Tab **Dữ liệu** | Hai bộ dữ liệu, 7 chỉ số, 4 bước xử lý, biểu đồ cho thấy vì sao B khó hơn. Mở thêm: số mẫu từng cây, vì sao không gộp hai bộ |
 | Tab **Mô hình** | KNN 4 bước, huấn luyện và đánh giá, cấu hình được chọn, bốn mô hình được so sánh. Mở thêm: vì sao k = 15, tối ưu được bao nhiêu |
 | Tab **Kết quả** | Điểm của KNN trên tập test, so sánh bốn mô hình, F1 train – kiểm định – test, phần rút ra. Mở thêm: ma trận nhầm lẫn, đường cong học tập |

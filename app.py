@@ -44,6 +44,7 @@ st.html(
 .tbl .num {text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;}
 .tbl tr.main td {background: #f1f5e6; font-weight: 700;}
 .scroll {overflow-x: auto;}
+.share {display: flex; gap: 2px; height: 26px; border-radius: 6px; overflow: hidden; margin: 4px 0 10px;}
 .bars {display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; color: #3d3226;}
 .bars .track {height: 14px; border-radius: 4px; background: #efe6d2;}
 .bars .track i {display: block; height: 100%; border-radius: 4px;}
@@ -273,30 +274,164 @@ def show_many(preds: dict, truth: str | None) -> None:
     else:
         st.markdown("**Các mô hình chọn khác nhau:** "
                     + ", ".join(f"{dc.crop_name(c)} ({n}/{len(preds)})" for c, n in votes.items()) + ".")
+        if reason := why_differ(preds):
+            st.markdown(reason)
 
 
-def basis(run: dc.DemoRun, key: str, sample: dict, top: pd.DataFrame) -> None:
-    """Gợi ý của một mô hình dựa vào đâu."""
+def crop_colors(preds: dict) -> dict:
+    """Màu của tối đa ba cây, giữ nguyên ở mọi tab: cây được chọn trước, cây hạng dưới sau."""
+    tops = [top["cay_trong"].tolist() for top, _ in preds.values()]
+    order = dict.fromkeys([t[0] for t in tops] + [c for t in tops for c in t[1:]])
+    return dict(zip(order, CROP_COLORS))
+
+
+def plain(crop: str) -> str:
+    """Tên cây không kèm biểu tượng, dùng trong câu."""
+    return dc.CROP_VI.get(crop, (crop,))[0]
+
+
+def in_text(name: str) -> str:
+    """Tên chỉ số khi viết trong câu: bỏ đơn vị, không viết hoa chữ đầu."""
+    return name[0].lower() + name[1:].split(" (")[0]
+
+
+def two_best(model, sample: dict) -> tuple[int, int]:
+    """Vị trí của cây hạng 1 và hạng 2 trong model.classes_."""
+    first, second = np.argsort(-model.predict_log_proba(dc.validate_sample(sample))[0], kind="stable")[:2]
+    return int(first), int(second)
+
+
+def nb_reasons(model, sample: dict) -> tuple[str, str, pd.DataFrame]:
+    """Gaussian NB: cây hạng 1, cây hạng 2 và phần đóng góp của từng yếu tố.
+
+    Cột `nghieng` là chênh lệch log xác suất, dương thì nghiêng về cây hạng 1. Cộng cả cột ra đúng
+    log(điểm hạng 1 / điểm hạng 2). Dòng cuối là số mẫu train của mỗi cây (xác suất tiên nghiệm).
+    """
+    scale, nb = model[0], model[-1]
+    pair = list(two_best(model, sample))
+    x = np.asarray(scale.transform(dc.validate_sample(sample)))[0]
+    mean, var = nb.theta_[pair], nb.var_[pair]
+    log_pdf = -0.5 * (np.log(2 * np.pi * var) + (x - mean) ** 2 / var)
+    raw_mean, raw_sd = mean * scale.scale_ + scale.mean_, np.sqrt(var) * scale.scale_
+    rows = [(dc.FEATURE_INFO[f][0], vn(sample[f]),
+             *(f"{vn(raw_mean[r, i], 1, trim=False)} ± {vn(raw_sd[r, i], 1, trim=False)}" for r in (0, 1)), log_pdf[0, i] - log_pdf[1, i])
+            for i, f in enumerate(dc.FEATURES)]
+    rows.append(("Số mẫu train", "-", *(vn(nb.class_count_[k]) for k in pair),
+                 float(np.log(nb.class_prior_[pair[0]] / nb.class_prior_[pair[1]]))))
+    return (*nb.classes_[pair], pd.DataFrame(rows, columns=["yeu_to", "mau", "hang_1", "hang_2", "nghieng"]))
+
+
+def tree_reasons(model, run: dc.DemoRun, sample: dict) -> dict:
+    """Decision Tree: các câu hỏi, nhóm cuối và câu hỏi mà mẫu nằm sát ngưỡng nhất."""
+    row, tree = dc.validate_sample(sample), model.tree_
+    x = row.to_numpy(dtype=np.float32)[0]  # scikit-learn so ngưỡng bằng float32
+    path = list(model.decision_path(row).indices)
+    asked, leaf = path[:-1], path[-1]
+
+    def go(node: int) -> int:
+        while tree.children_left[node] != -1:
+            right = x[tree.feature[node]] > tree.threshold[node]
+            node = (tree.children_right if right else tree.children_left)[node]
+        return node
+
+    def gap(node: int) -> float:  # khoảng cách tới ngưỡng, tính theo bề rộng khoảng train
+        f = dc.FEATURES[tree.feature[node]]
+        return abs(sample[f] - tree.threshold[node]) / (run.bounds[f][1] - run.bounds[f][0])
+
+    near = min(range(len(asked)), key=lambda i: gap(asked[i]))
+    node = asked[near]
+    other = tree.children_left[node] if x[tree.feature[node]] > tree.threshold[node] else tree.children_right[node]
+    return {
+        "rows": [(dc.FEATURE_INFO[f][0], float(tree.threshold[n]), sample[f], bool(x[tree.feature[n]] > tree.threshold[n]))
+                 for n in asked for f in [dc.FEATURES[tree.feature[n]]]],
+        "size": int(tree.n_node_samples[leaf]), "share": float(tree.value[leaf][0].max()),
+        "near": near, "gap": gap(node), "flip": model.classes_[tree.value[go(other)][0].argmax()],
+    }
+
+
+def why_differ(preds: dict) -> str | None:
+    """Các mô hình chọn khác nhau: phiếu của KNN hoặc Random Forest có chia cho chính các cây đó không?"""
+    chosen = {top.iloc[0]["cay_trong"] for top, _ in preds.values()}
+    parts = []
+    for key, total in (("KNN_final", 15), ("RandomForest", 200)):
+        if key in preds:
+            top = preds[key][0]
+            split = top[top["cay_trong"].isin(chosen) & (top["diem"] >= 0.2)]
+            if len(split) > 1:
+                parts.append(f"{dc.MODEL_NAMES[key]}: " + ", ".join(
+                    f"{plain(r.cay_trong)} {round(r.diem * total)}/{total}" for r in split.itertuples()))
+    if not parts:
+        return None
+    return ". ".join(parts) + ". Mẫu nằm ở vùng các cây này có chỉ số gần giống nhau, nên mỗi mô hình chọn một cây."
+
+
+def basis(run: dc.DemoRun, key: str, sample: dict, top: pd.DataFrame, colors: dict) -> None:
+    """Vì sao mô hình chọn cây hạng 1 cho mẫu này."""
+    names = [plain(c) for c in top["cay_trong"]]
     if key == "KNN_final":
         nb = dc.neighbors(run, sample)
-        st.markdown(f"**{len(nb)} mẫu gần nhất bỏ phiếu, xếp từ gần đến xa**")
-        st.html(votes_html(nb, dict(zip(top["cay_trong"], CROP_COLORS))))
+        votes = [round(d * len(nb)) for d in top["diem"]]
+        if votes[0] == len(nb):
+            st.markdown(f"**Cả {len(nb)} mẫu gần nhất đều là {names[0]}.**")
+        elif votes[0] == votes[1]:
+            st.markdown(f"**{names[0]} và {names[1]} cùng có {votes[0]} phiếu, KNN chưa phân biệt được hai cây.**")
+        else:
+            st.markdown(f"**{votes[0]} trong {len(nb)} mẫu gần nhất là {names[0]}, nên KNN chọn {names[0]}.** "
+                        f"{names[1]} đứng sau với {votes[1]} phiếu.")
+        st.caption("Mỗi vòng tròn là một mẫu, xếp từ gần đến xa.")
+        st.html(votes_html(nb, colors))
         with st.expander(f"Xem chi tiết {len(nb)} mẫu gần nhất"):
             table(["Cây trồng", "Khoảng cách", *(dc.FEATURE_INFO[f][0] for f in dc.FEATURES)],
                   [[crop_cell(r["label"]), vn(r["khoang_cach"], 3, trim=False), *(vn(r[f]) for f in dc.FEATURES)]
                    for _, r in nb.iterrows()])
     elif key == "GaussianNB":
-        st.markdown("Mô hình so 7 chỉ số với mức trung bình và độ dao động của từng cây. "
-                    "Điểm của các cây cộng lại bằng 100%, đây không phải khả năng trồng thành công.")
+        first, second, why = nb_reasons(get_model(run.name, key), sample)
+        a, b = plain(first), plain(second)
+        best, worst = why["nghieng"].idxmax(), why["nghieng"].idxmin()
+        short = [in_text(t) for t in why["yeu_to"]]
+        text = f"**So với {b} (hạng 2), yếu tố nghiêng về {a} nhiều nhất là {short[best]}.**"
+        if why.at[worst, "nghieng"] <= -0.2:
+            text += f" Yếu tố nghiêng về {b} nhiều nhất là {short[worst]}."
+        st.markdown(text)
+        if why["nghieng"].iloc[:-1].sum() < 0:
+            st.markdown(f"Nếu chỉ xét 7 chỉ số thì {b} nhỉnh hơn. {a} được chọn vì có nhiều mẫu train hơn "
+                        f"({why['hang_1'].iloc[-1]} so với {why['hang_2'].iloc[-1]}).")
+        table(["Yếu tố", "Mẫu", crop_cell(first), crop_cell(second), "Nghiêng về"],
+              [[r.yeu_to, r.mau, r.hang_1, r.hang_2,
+                "Ngang nhau" if abs(r.nghieng) < 0.2 else crop_cell(first if r.nghieng > 0 else second)]
+               for r in why.itertuples()], main=best)
+        st.caption("Hai cột cây ghi mức trung bình ± độ dao động (độ lệch chuẩn) trong tập train. "
+                   "Mô hình xét cả hai số này, nên cây có trung bình gần hơn chưa chắc hợp hơn.")
     elif key == "DecisionTree":
-        path = dc.tree_path(get_model(run.name, key), sample)
-        st.markdown(f"Mô hình hỏi lần lượt {len(path)} câu để loại dần các cây. "
-                    "Điểm là tỷ lệ mẫu train của cây đó trong nhóm còn lại sau câu cuối.")
-        with st.expander("Xem các câu hỏi"):
-            table(["Câu hỏi", "Trả lời"], [[f"{escape(name)} lớn hơn {vn(limit)}?", "Có" if yes else "Không"]
-                                           for name, limit, yes in path])
+        why = tree_reasons(get_model(run.name, key), run, sample)
+        group = "tất cả" if why["share"] > 0.9995 else f"{vn(100 * why['share'], 1)}%"
+        st.markdown(f"**Sau {len(why['rows'])} câu hỏi, mẫu rơi vào nhóm gồm {why['size']} mẫu train, {group} là {names[0]}.**")
+        close = why["gap"] < 0.002  # dưới 0,2% bề rộng khoảng train
+        if close:
+            name, limit, value, _ = why["rows"][why["near"]]
+            st.markdown(f"Mẫu nằm rất sát ngưỡng ở câu {why['near'] + 1}: {in_text(name)} là {vn(value)}, ngưỡng là {vn(limit, 3)}. "
+                        + (f"Trả lời ngược lại ở câu này thì mô hình chọn {plain(why['flip'])}."
+                           if why["flip"] != top.iloc[0]["cay_trong"] else
+                           f"Trả lời ngược lại ở câu này thì mô hình vẫn chọn {names[0]}."))
+        table(["Câu hỏi", "Giá trị của mẫu", "Trả lời"],
+              [[f"{i}. {escape(name)} lớn hơn {vn(limit, 3)}?", vn(value), "Có" if yes else "Không"]
+               for i, (name, limit, value, yes) in enumerate(why["rows"], 1)],
+              main=why["near"] if close else len(why["rows"]) - 1)
     else:
-        st.markdown("200 cây quyết định cùng bỏ phiếu. Mỗi cây học trên các mẫu rút ngẫu nhiên nên khác nhau.")
+        votes = [round(d * 200) for d in top["diem"]]
+        parts = [(n, v, colors[c]) for c, n, v in zip(top["cay_trong"], names, votes) if c in colors]
+        if (rest := 200 - sum(v for _, v, _ in parts)) > 0:
+            parts.append(("Cây khác", rest, OTHER_COLOR))
+        if votes[0] == 200:
+            st.markdown(f"**Cả 200 cây quyết định đều chọn {names[0]}.**")
+        else:
+            lead = votes[0] - votes[1]
+            st.markdown(f"**{votes[0]} trong 200 cây quyết định chọn {names[0]}, {votes[1]} chọn {names[1]}.**"
+                        + (" Hai cây gần ngang nhau." if lead <= 20 else ""))
+        st.html('<div class="share">' + "".join(f'<i style="width:{v / 2}%;background:{c}"></i>' for _, v, c in parts)
+                + '</div><div class="legend">' + "".join(
+                    f'<span><i style="background:{c}"></i>{escape(n)}: {v} phiếu</span>' for n, v, c in parts) + "</div>")
+        st.caption("Mỗi cây quyết định học trên các mẫu rút ngẫu nhiên từ tập train nên cho phiếu khác nhau.")
 
 
 def predict_all(run: dc.DemoRun, sample: dict) -> dict:
@@ -398,12 +533,12 @@ with tab_rec:
             for note in dict.fromkeys(n for _, notes in preds.values() for n in notes):
                 st.warning(note, icon=":material/warning:")
             if len(preds) == 1:
-                basis(run, key, result["sample"], top)
+                basis(run, key, result["sample"], top, crop_colors(preds))
             else:
                 st.markdown("**Mỗi mô hình dựa vào đâu?**")
                 for tab, (key, (top, _)) in zip(st.tabs([dc.MODEL_NAMES[k] for k in preds]), preds.items()):
                     with tab:
-                        basis(run, key, result["sample"], top)
+                        basis(run, key, result["sample"], top, crop_colors(preds))
         if submitted:  # số lần chạy làm nội dung khác nhau, để trình duyệt cuộn lại ở mỗi lần bấm
             st.session_state["runs"] = st.session_state.get("runs", 0) + 1
             st.html(f"<script>/* {st.session_state['runs']} */ document.querySelector('.st-key-panel_result')"
