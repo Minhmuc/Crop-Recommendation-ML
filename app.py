@@ -347,7 +347,8 @@ with tab_data:
     with st.container(border=True, key="panel_overlap"):
         st.subheader("Vì sao bộ B khó hơn?", anchor=False)
         (ha, ta), (hb, tb) = dc.overlap_pairs(a), dc.overlap_pairs(b)
-        st.markdown(f"Số cặp cây có khoảng giá trị giao nhau ở cả 7 chỉ số: **bộ A {ha}/{ta} cặp**, **bộ B {hb}/{tb} cặp**.")
+        st.markdown("Hai cây khó phân biệt khi khoảng giá trị của chúng giao nhau ở cả 7 chỉ số. "
+                    f"Bộ A có **{ha}/{ta}** cặp cây như vậy, bộ B có **{hb}/{tb}** cặp.")
         left, right = st.columns(2)
         with left:
             st.markdown("**Bộ A:** ba cây nằm ở ba vùng riêng")
@@ -355,6 +356,8 @@ with tab_data:
         with right:
             st.markdown("**Bộ B:** ba cây nằm chung một vùng")
             scatter(b, ("banana", "coconut", "papaya"))
+        st.markdown("Hình chỉ vẽ 2 trong 7 chỉ số: K và N, hai chỉ số giúp phân biệt cây nhiều nhất trên bộ B. "
+                    "Ba cây của bộ B giao nhau ở cả 5 chỉ số còn lại. Ba cây của bộ A chỉ cần K và N đã tách được.")
     with st.expander("Số mẫu của từng cây"):
         for name, r in RUN.items():
             counts = r.data["label"].value_counts()
