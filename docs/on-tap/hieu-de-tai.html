@@ -19,8 +19,7 @@ table { width: 100%; border-collapse: collapse; font-size: 9.8pt; line-height: 1
 th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bottom: 1px solid #d9dbd1; } th { border-bottom: 1.5px solid #6b7a60; }
 .nho { background: #eef3e8; padding: .65em .85em; border-radius: 5px; margin: 1em 0; break-inside: avoid; } .nho p { margin: 0; }
 .mo { color: #55584f; } .fold td { text-align: center; border: 2px solid #fff; background: #e4e6de; padding: .3em; } .fold td.kd { background: #3f6b28; color: #fff; font-weight: 600; } .fold td:first-child { background: none; text-align: left; white-space: nowrap; }
-.hoi { break-inside: auto; } .hoi tr { break-inside: avoid; } .hoi thead { display: table-header-group; }
-.dap li { margin-bottom: .45em; }
+.qa { padding-left: 1.6em; } .qa li { break-inside: avoid; margin-bottom: .6em; } .qa li > b:first-child { display: block; color: #2f5120; } .qa li::marker { font-weight: 700; color: #2f5120; }
 </style>
 </head>
 <body>
@@ -265,65 +264,51 @@ th, td { text-align: left; vertical-align: top; padding: .38em .5em; border-bott
 <p>Nhớ được chuỗi "nên" này thì quên con số nào cũng tự lần lại được lý do.</p>
 
 <h2>12. Tự kiểm tra</h2>
-<p>Trả lời thành lời trước, rồi mới xem đáp án bên dưới. Hai bạn hỏi nhau thì càng tốt.</p>
-<ol>
-<li>Vì sao B khó hơn A?</li>
-<li>Bỏ bước chuẩn hóa thì chuyện gì xảy ra trên B?</li>
-<li>k = 1 đạt 100% trên tập train, sao không chọn?</li>
-<li>Kiểm định chéo khác tập test ở chỗ nào?</li>
-<li>Pipeline dùng để làm gì?</li>
-<li>Accuracy 83,40% và F1 macro 80,67% trên B, vì sao khác nhau?</li>
-<li>Vì sao Random Forest hơn KNN trên B?</li>
-<li>Kết quả 11/15 của demo nghĩa là gì?</li>
-<li>Các mẫu có kali rất cao ở bộ A, sao không xóa?</li>
-<li>Vì sao Gaussian NB tốt trên A mà kém trên B?</li>
-<li>Random Forest khác một Decision Tree ở chỗ nào?</li>
-<li>Dữ liệu có phải đo thật ngoài ruộng không?</li>
-</ol>
-<h3 style="break-before: page">Đáp án ngắn</h3>
-<ol class="dap">
-<li>B có nhiều cặp cây chồng lấn ở cả 7 chỉ số: 22 cặp, trong khi A chỉ có 4.</li>
-<li>Lượng mưa có số lớn nhất nên chiếm khoảng ba phần tư khoảng cách, các chỉ số khác gần như mất tiếng nói. Điểm giảm từ 78,53% còn 71,70%.</li>
-<li>Vì mỗi mẫu tự bầu cho mình nên 100% đó không chứng tỏ gì. Xét điểm kiểm định trung bình hai bộ, k = 1 đạt 86,92%, còn k = 15 đạt 88,02%.</li>
-<li>Kiểm định chéo nằm trong tập train và dùng để chọn cấu hình. Tập test cất riêng, dùng để báo cáo ở bước cuối.</li>
-<li>Gói chuẩn hóa và mô hình thành một khối, để mỗi lượt chỉ học từ phần được phép học, tránh rò rỉ dữ liệu.</li>
-<li>Accuracy bị các cây nhiều mẫu kéo lên. F1 macro coi mọi cây ngang nhau nên lộ ra những cây bị đoán kém.</li>
-<li>Nhiều mẫu KNN đoán sai có một chỉ số nằm ngoài hẳn khoảng của cây bị đoán nhầm (145 trong 330 lỗi). Mô hình cây đặt ngưỡng ngay tại đó, còn KNN cộng cả 7 chỉ số như nhau nên dấu hiệu bị loãng.</li>
-<li>Trong 15 mẫu giống nhất, 11 mẫu là cây đó. Đây là số phiếu, chưa phải xác suất trồng thành công.</li>
-<li>Các mẫu đó đều là táo và nho, tức là đặc điểm thật của hai cây. Xóa đi thì mất dấu hiệu nhận ra chúng.</li>
-<li>Trên A, hầu hết các cây có vùng riêng nên chân dung gần đúng là đủ. Trên B, lượng mưa lệch hẳn khỏi hình chuông và nhiều cây chồng lấn.</li>
-<li>Random Forest gộp 200 cây quyết định được làm cho khác nhau, nên sai sót riêng bù trừ. Đổi lại, nó khó giải thích hơn.</li>
-<li>Chưa. B là dữ liệu bán tổng hợp, A được mở rộng từ số liệu mưa, khí hậu, phân bón của Ấn Độ. Kết quả có giá trị về phương pháp, chưa dùng để tư vấn trồng trọt.</li>
+<p>Đọc câu hỏi, trả lời thành lời, rồi mới nhìn đáp án ngay bên dưới.</p>
+<ol class="qa">
+<li><b>Vì sao B khó hơn A?</b>B có nhiều cặp cây chồng lấn ở cả 7 chỉ số: 22 cặp, trong khi A chỉ có 4.</li>
+<li><b>Bỏ bước chuẩn hóa thì chuyện gì xảy ra trên B?</b>Lượng mưa có số lớn nhất nên chiếm khoảng ba phần tư khoảng cách, các chỉ số khác gần như mất tiếng nói. Điểm giảm từ 78,53% còn 71,70%.</li>
+<li><b>k = 1 đạt 100% trên tập train, sao không chọn?</b>Vì mỗi mẫu tự bầu cho mình nên 100% đó không chứng tỏ gì. Xét điểm kiểm định trung bình hai bộ, k = 1 đạt 86,92%, còn k = 15 đạt 88,02%.</li>
+<li><b>Kiểm định chéo khác tập test ở chỗ nào?</b>Kiểm định chéo nằm trong tập train và dùng để chọn cấu hình. Tập test cất riêng, dùng để báo cáo ở bước cuối.</li>
+<li><b>Pipeline dùng để làm gì?</b>Gói chuẩn hóa và mô hình thành một khối, để mỗi lượt chỉ học từ phần được phép học, tránh rò rỉ dữ liệu.</li>
+<li><b>Accuracy 83,40% và F1 macro 80,67% trên B, vì sao khác nhau?</b>Accuracy bị các cây nhiều mẫu kéo lên. F1 macro coi mọi cây ngang nhau nên lộ ra những cây bị đoán kém.</li>
+<li><b>Vì sao Random Forest hơn KNN trên B?</b>Nhiều mẫu KNN đoán sai có một chỉ số nằm ngoài hẳn khoảng của cây bị đoán nhầm (145 trong 330 lỗi). Mô hình cây đặt ngưỡng ngay tại đó, còn KNN cộng cả 7 chỉ số như nhau nên dấu hiệu bị loãng.</li>
+<li><b>Kết quả 11/15 của demo nghĩa là gì?</b>Trong 15 mẫu giống nhất, 11 mẫu là cây đó. Đây là số phiếu, chưa phải xác suất trồng thành công.</li>
+<li><b>Các mẫu có kali rất cao ở bộ A, sao không xóa?</b>Các mẫu đó đều là táo và nho, tức là đặc điểm thật của hai cây. Xóa đi thì mất dấu hiệu nhận ra chúng.</li>
+<li><b>Vì sao Gaussian NB tốt trên A mà kém trên B?</b>Trên A, hầu hết các cây có vùng riêng nên chân dung gần đúng là đủ. Trên B, lượng mưa lệch hẳn khỏi hình chuông và nhiều cây chồng lấn.</li>
+<li><b>Random Forest khác một Decision Tree ở chỗ nào?</b>Random Forest gộp 200 cây quyết định được làm cho khác nhau, nên sai sót riêng bù trừ. Đổi lại, nó khó giải thích hơn.</li>
+<li><b>Dữ liệu có phải đo thật ngoài ruộng không?</b>Chưa. B là dữ liệu bán tổng hợp, A được mở rộng từ số liệu mưa, khí hậu, phân bón của Ấn Độ. Kết quả có giá trị về phương pháp, chưa dùng để tư vấn trồng trọt.</li>
 </ol>
 
 <h2>13. Câu hỏi suy ra từ bảng phân công</h2>
-<p>Bảng phân công nằm ở trang v–vi của quyển, thầy lật ra là có thể hỏi từng dòng. Mỗi bạn nắm chắc bảng của mình trước, rồi đọc bảng của bạn kia, vì thầy được phép hỏi chéo.</p>
+<p>Bảng phân công nằm ở trang v–vi của quyển, thầy lật ra là có thể hỏi từng dòng. Mỗi bạn nắm chắc phần của mình trước, rồi đọc phần của bạn kia, vì thầy được phép hỏi chéo.</p>
 <h3>Phần của Minh</h3>
-<table class="hoi">
-<tr><th style="width:36%">Dễ bị hỏi</th><th>Ý cần nắm</th></tr>
-<tr><td>Vì sao là phân loại? Vì sao dùng F1 macro?</td><td>Đáp án là một tên cây trong danh sách. B lệch số mẫu giữa các cây nên cần chấm mọi cây ngang nhau.</td></tr>
-<tr><td>Pipeline gồm gì, để làm gì?</td><td>Ba bước nối nhau: <code>scale</code> (chuẩn hóa MinMax), <code>select</code> (chọn đặc trưng; bản cuối cho đi thẳng qua vì giữ đủ 7), <code>knn</code>. Ở mỗi fold, cả khối học lại từ phần train của fold đó, nên không bị rò rỉ dữ liệu.</td></tr>
-<tr><td>Sao chọn ba mô hình kia để so?</td><td>Ba cách nghĩ khác nhau: Gaussian NB đơn giản làm mốc, Decision Tree đặt ngưỡng, Random Forest gộp nhiều cây quyết định.</td></tr>
-<tr><td>Tối ưu KNN được gì?</td><td>Điểm kiểm định của B tăng 4,08, của A tăng 0,47, chủ yếu nhờ Manhattan và MinMax.</td></tr>
-<tr><td>Chọn đặc trưng là làm gì, có ích không?</td><td>Thử giữ 5 chỉ số giúp phân biệt cây nhiều nhất. Với k = 15, A giảm 0,37 điểm, B giảm 1,56 điểm, nên giữ đủ 7.</td></tr>
-<tr><td>Đường cong học tập nói gì?</td><td>Trên B, học 1.590 mẫu đạt 70,86%, học 6.362 mẫu đạt 78,53% và vẫn đang tăng. Nhưng ngay trên phần train cũng chỉ đạt 82,58%, nên ngoài thêm mẫu còn cần thêm chỉ số mới.</td></tr>
-</table>
+<ol class="qa">
+<li><b>Vì sao là phân loại? Vì sao dùng F1 macro?</b>Đáp án là một tên cây trong danh sách. B lệch số mẫu giữa các cây nên cần chấm mọi cây ngang nhau.</li>
+<li><b>Pipeline gồm gì, để làm gì?</b>Ba bước nối nhau: <code>scale</code> (chuẩn hóa MinMax), <code>select</code> (chọn đặc trưng; bản cuối cho đi thẳng qua vì giữ đủ 7), <code>knn</code>. Ở mỗi fold, cả khối học lại từ phần train của fold đó, nên không bị rò rỉ dữ liệu.</li>
+<li><b>Kiểm định chéo (cross-validation) là gì?</b>Chia tập train thành 5 phần, lần lượt giữ một phần để chấm và học trên bốn phần còn lại, rồi lấy điểm trung bình. Dùng để chọn cấu hình.</li>
+<li><b>Sao chọn ba mô hình kia để so?</b>Ba cách nghĩ khác nhau: Gaussian NB đơn giản làm mốc, Decision Tree đặt ngưỡng, Random Forest gộp nhiều cây quyết định.</li>
+<li><b>Tối ưu KNN được gì?</b>Điểm kiểm định của B tăng 4,08, của A tăng 0,47, chủ yếu nhờ Manhattan và MinMax.</li>
+<li><b>Chọn đặc trưng là làm gì, có ích không?</b>Thử giữ 5 chỉ số giúp phân biệt cây nhiều nhất. Với k = 15, A giảm 0,37 điểm, B giảm 1,56 điểm, nên giữ đủ 7.</li>
+<li><b>Đường cong học tập nói gì?</b>Trên B, học 1.590 mẫu đạt 70,86%, học 6.362 mẫu đạt 78,53% và vẫn đang tăng. Nhưng ngay trên phần train cũng chỉ đạt 82,58%, nên ngoài thêm mẫu còn cần thêm chỉ số mới.</li>
+</ol>
 <h3>Phần của Thịnh</h3>
-<table class="hoi">
-<tr><th style="width:36%">Dễ bị hỏi</th><th>Ý cần nắm</th></tr>
-<tr><td>Dữ liệu lấy ở đâu?</td><td>A từ một kho GitHub, khớp mô tả với bộ Crop Recommendation trên Kaggle. B từ Kaggle, bang Karnataka. Cả hai chưa phải số đo thực địa.</td></tr>
-<tr><td>Kiểm tra dữ liệu những gì?</td><td>Ô thiếu, dòng trùng, giá trị vô lý: đều bằng 0. Giá trị hiếm thì xem xét rồi giữ lại.</td></tr>
-<tr><td>Khảo sát rút ra được gì?</td><td>Ba nhận xét, mỗi cái dẫn đến một quyết định: thang đo lệch nhau → chuẩn hóa; B lệch số mẫu → F1 macro; nhiều cây chồng lấn → B khó hơn A.</td></tr>
-<tr><td>Đọc ma trận nhầm lẫn thế nào?</td><td>Hàng là cây thật, cột là cây máy đoán. Ô trên đường chéo là đoán đúng, ô ngoài đường chéo là nhầm.</td></tr>
-<tr><td>Nhầm nhiều nhất ở đâu, vì sao?</td><td>A: lúa thành đay, 3 mẫu. B: dừa thành chuối 44, đu đủ thành chuối 38, dưa lưới thành dưa hấu 23. Các cây này có khoảng giá trị đè lên nhau.</td></tr>
-<tr><td>Demo chạy thế nào?</td><td>Mở mô hình đã lưu, chuẩn hóa 7 số vừa nhập bằng đúng min, max đã học, tìm 15 láng giềng rồi đếm phiếu. Demo không huấn luyện lại.</td></tr>
-<tr><td>Nhập số lạ thì sao?</td><td>Số vô lý (pH 20) bị chặn. Số hợp lệ nhưng ngoài khoảng đã học (mưa 900 mm ở A) vẫn đoán, kèm cảnh báo.</td></tr>
-</table>
+<ol class="qa">
+<li><b>Dữ liệu lấy ở đâu?</b>A từ một kho GitHub, khớp mô tả với bộ Crop Recommendation trên Kaggle. B từ Kaggle, bang Karnataka. Cả hai chưa phải số đo thực địa.</li>
+<li><b>Kiểm tra dữ liệu những gì?</b>Ô thiếu, dòng trùng, giá trị vô lý: đều bằng 0. Giá trị hiếm thì xem xét rồi giữ lại.</li>
+<li><b>Khảo sát rút ra được gì?</b>Ba nhận xét, mỗi cái dẫn đến một quyết định: thang đo lệch nhau → chuẩn hóa; B lệch số mẫu → F1 macro; nhiều cây chồng lấn → B khó hơn A.</li>
+<li><b>Đọc ma trận nhầm lẫn thế nào?</b>Hàng là cây thật, cột là cây máy đoán. Ô trên đường chéo là đoán đúng, ô ngoài đường chéo là nhầm.</li>
+<li><b>Nhầm nhiều nhất ở đâu, vì sao?</b>A: lúa thành đay, 3 mẫu. B: dừa thành chuối 44, đu đủ thành chuối 38, dưa lưới thành dưa hấu 23. Các cây này có khoảng giá trị đè lên nhau.</li>
+<li><b>Demo chạy thế nào?</b>Mở mô hình đã lưu, chuẩn hóa 7 số vừa nhập bằng đúng min, max đã học, tìm 15 láng giềng rồi đếm phiếu. Demo không huấn luyện lại.</li>
+<li><b>Nhập số lạ thì sao?</b>Số vô lý (pH 20) bị chặn. Số hợp lệ nhưng ngoài khoảng đã học (mưa 900 mm ở A) vẫn đoán, kèm cảnh báo.</li>
+</ol>
 <h3>Cả hai đều có thể gặp</h3>
-<ul>
-<li><b>"Em làm phần nào, khó nhất ở đâu?"</b> Mỗi bạn tự chuẩn bị một câu chuyện <b>có thật</b> của mình. Kể đúng việc mình đã làm thì hỏi sâu thêm vẫn trả lời được.</li>
-<li><b>"Dùng AI đến đâu?"</b> Nói đúng như Bảng B.1, trang 70: AI hỗ trợ viết mã, chạy thực nghiệm, soạn nháp; nhóm chọn bài toán, dữ liệu, quy tắc chọn cấu hình và chịu trách nhiệm nội dung.</li>
-<li><b>"Bạn em làm phần này, em giải thích thử."</b> Vì vậy hãy đọc cả hai bảng trên.</li>
-</ul>
+<ol class="qa">
+<li><b>KNN là gì?</b>Lấy k mẫu giống nhất trong tập train rồi bỏ phiếu. Cây nào nhiều phiếu nhất thì được gợi ý.</li>
+<li><b>Thầy chỉ vào một hình trong quyển: hình này nói gì?</b>Đọc trục ngang và trục đứng là gì, chỉ chỗ cao nhất hoặc thấp nhất, rồi nêu kết luận.</li>
+<li><b>Em làm phần nào, khó nhất ở đâu?</b>Mỗi bạn tự chuẩn bị một câu chuyện <b>có thật</b> của mình. Kể đúng việc mình đã làm thì hỏi sâu thêm vẫn trả lời được.</li>
+<li><b>Dùng AI đến đâu?</b>Nói đúng như Bảng B.1, trang 70: AI hỗ trợ viết mã, chạy thực nghiệm, soạn nháp; nhóm chọn bài toán, dữ liệu, quy tắc chọn cấu hình và chịu trách nhiệm nội dung.</li>
+<li><b>Bạn em làm phần này, em giải thích thử.</b>Nêu ý chính theo phần của bạn kia ở trên. Vì vậy mỗi người đọc cả hai phần.</li>
+</ol>
 </body>
 </html>

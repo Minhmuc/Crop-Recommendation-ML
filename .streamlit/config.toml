@@ -10,6 +10,7 @@ linkColor = "#4f7a34"
 font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
 headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap"
 headingFontWeights = [700, 600, 600, 600, 600, 600]
+baseFontSize = 17                   # to hơn mặc định một chút để đọc được trên máy chiếu
 baseRadius = "medium"
 buttonRadius = "medium"
 dataframeHeaderBackgroundColor = "#efe3c8"

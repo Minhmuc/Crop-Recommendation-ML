@@ -47,11 +47,6 @@ CROP_VI = {
 }
 
 
-def crop_label(name: str) -> str:
-    vi, icon = CROP_VI.get(name, (name, "🌱"))
-    return f"{icon} {vi} · {name}"
-
-
 def crop_name(name: str) -> str:
     """Tên ngắn để hiển thị: biểu tượng + tên tiếng Việt."""
     vi, icon = CROP_VI.get(name, (name, "🌱"))
@@ -118,7 +113,8 @@ def recommend(run: DemoRun, sample: dict, top: int = 3):
     notes = []
     for f, (low, high) in run.bounds.items():
         if not low <= row.at[0, f] <= high:
-            notes.append(f"{FEATURE_INFO[f][0]} = {row.at[0, f]:g} nằm ngoài khoảng train [{low:g}, {high:g}].")
+            value, lo, hi = (f"{v:.2f}".rstrip("0").rstrip(".").replace(".", ",") for v in (row.at[0, f], low, high))
+            notes.append(f"{FEATURE_INFO[f][0]} = {value} nằm ngoài khoảng đã học ({lo} – {hi}).")
     if any(score[i] > 0 and (score == score[i]).sum() > 1 for i in order):
         notes.append("Có nhãn đồng điểm; thứ tự giữa các nhãn cùng điểm không thể hiện ưu tiên.")
     return result, notes
@@ -146,13 +142,6 @@ def neighbors(run: DemoRun, sample: dict) -> pd.DataFrame:
     return table
 
 
-def crop_ranges(run: DemoRun, crop: str) -> pd.DataFrame:
-    """Khoảng phân vị 5%–95% của từng chỉ số trên các mẫu train thuộc một cây (chỉ để mô tả, KNN không dùng)."""
-    rows = run.data.loc[run.train_ids]
-    rows = rows.loc[rows["label"] == crop, FEATURES]
-    return rows.quantile([0.05, 0.95]).T.set_axis(["thap", "cao"], axis=1)
-
-
 def random_test_sample(run: DemoRun, rng: np.random.Generator) -> tuple[dict, str, int]:
     """Lấy ngẫu nhiên một bản ghi trong tập test (mô hình chưa học bản ghi này)."""
     rec = run.test.iloc[int(rng.integers(len(run.test)))]
@@ -168,16 +157,49 @@ def random_uniform_sample(run: DemoRun, rng: np.random.Generator) -> dict:
     return out
 
 
-def metrics_table(run: DemoRun) -> pd.DataFrame:
-    names = {"KNN_final": "KNN (dùng trong ứng dụng)", "GaussianNB": "Gaussian NB (cơ sở)",
-             "DecisionTree": "Decision Tree", "RandomForest": "Random Forest"}
-    t = run.comparison.set_index("model").loc[list(names)]
-    return pd.DataFrame({
-        "Mô hình": [names[m] for m in t.index],
-        "F1 train": (100 * t["train_f1_macro"]).to_numpy(),
-        "F1 kiểm định chéo": [f"{100 * a:.2f} ± {100 * b:.2f}%" for a, b in zip(t["cv_f1_macro"], t["cv_f1_sd"])],
-        "Accuracy test": (100 * t["test_accuracy"]).to_numpy(),
-        "Precision test": (100 * t["test_precision_macro"]).to_numpy(),
-        "Recall test": (100 * t["test_recall_macro"]).to_numpy(),
-        "F1 test": (100 * t["test_f1_macro"]).to_numpy(),
-    })
+MODEL_NAMES = {"KNN_final": "KNN", "GaussianNB": "Gaussian NB", "DecisionTree": "Decision Tree",
+               "RandomForest": "Random Forest"}
+
+
+def read_result(run: DemoRun, name: str) -> pd.DataFrame:
+    """Đọc một bảng kết quả đã lưu của lần chạy 09."""
+    return pd.read_csv(RUNS[run.name] / name, encoding="utf-8-sig")
+
+
+def f1_table(run: DemoRun) -> pd.DataFrame:
+    """F1 macro (%) của bốn mô hình trên phần train, phần kiểm định và tập test."""
+    t = run.comparison.set_index("model").loc[list(MODEL_NAMES)]
+    return pd.DataFrame({"mo_hinh": list(MODEL_NAMES.values()),
+                         "train": (100 * t["train_f1_macro"]).to_numpy(),
+                         "kiem_dinh": (100 * t["cv_f1_macro"]).to_numpy(),
+                         "test": (100 * t["test_f1_macro"]).to_numpy(),
+                         "accuracy": (100 * t["test_accuracy"]).to_numpy()})
+
+
+def curve_by_k(run: DemoRun) -> pd.DataFrame:
+    """F1 macro (%) theo k, giữ Manhattan và MinMaxScaler."""
+    t = read_result(run, "knn_qua_khop_theo_k.csv")
+    return pd.DataFrame({"x": t["k"], "train": 100 * t[f"train_f1_{run.name}"],
+                         "kiem_dinh": 100 * t[f"cv_f1_{run.name}"]})
+
+
+def curve_by_size(run: DemoRun) -> pd.DataFrame:
+    """F1 macro (%) theo số mẫu dùng để học (đường cong học tập)."""
+    t = read_result(run, "knn_learning_curve.csv")
+    return pd.DataFrame({"x": t["so_mau"], "train": 100 * t["train"], "kiem_dinh": 100 * t["validation"]})
+
+
+def confusion(run: DemoRun) -> pd.DataFrame:
+    """Số mẫu test theo cặp (cây thật, cây dự đoán) của KNN."""
+    return (run.test.groupby(["true_label", "pred_KNN_final"]).size().rename("so_mau").reset_index()
+            .rename(columns={"true_label": "that", "pred_KNN_final": "doan"}))
+
+
+def overlap_pairs(run: DemoRun) -> tuple[int, int]:
+    """(số cặp cây có khoảng min–max giao nhau ở cả 7 chỉ số, tổng số cặp), tính trên toàn bộ mẫu."""
+    g = run.data.groupby("label")[FEATURES]
+    low, high = g.min().to_numpy(), g.max().to_numpy()
+    n = len(low)
+    pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
+    hit = sum(bool(((low[i] <= high[j]) & (low[j] <= high[i])).all()) for i, j in pairs)
+    return hit, len(pairs)
