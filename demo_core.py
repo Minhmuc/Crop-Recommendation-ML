@@ -103,10 +103,17 @@ def validate_sample(sample: dict, features: list[str] = FEATURES) -> pd.DataFram
     return row
 
 
-def recommend(run: DemoRun, sample: dict, top: int = 3):
-    """Trả về (bảng top-k, danh sách ghi chú). Điểm là tỷ lệ láng giềng bỏ phiếu cho mỗi cây."""
+def load_model(run: DemoRun, key: str):
+    """Mô hình đã lưu của lần chạy: KNN tối ưu hoặc một trong ba mô hình so sánh."""
+    if key == "KNN_final":
+        return run.pipeline
+    return joblib.load(RUNS[run.name] / f"{key}_search.joblib").best_estimator_
+
+
+def recommend(run: DemoRun, sample: dict, top: int = 3, model=None):
+    """Trả về (bảng top-k, danh sách ghi chú). Với KNN, điểm là tỷ lệ láng giềng bỏ phiếu cho mỗi cây."""
     row = validate_sample(sample)
-    model = run.pipeline
+    model = run.pipeline if model is None else model
     score = np.asarray(model.predict_proba(row)[0])
     order = np.argsort(-score, kind="stable")[:top]
     result = pd.DataFrame({"cay_trong": model.classes_[order], "diem": score[order]})
@@ -140,6 +147,14 @@ def neighbors(run: DemoRun, sample: dict) -> pd.DataFrame:
     table.insert(0, "khoang_cach", dist[0])
     table.index.name = "sample_id"
     return table
+
+
+def tree_path(model, sample: dict) -> list[tuple[str, float, bool]]:
+    """Các câu hỏi mà Decision Tree dùng cho một mẫu: (tên chỉ số, ngưỡng, mẫu có vượt ngưỡng không)."""
+    row, tree = validate_sample(sample), model.tree_
+    nodes = [n for n in model.decision_path(row).indices if tree.children_left[n] != -1]
+    return [(FEATURE_INFO[FEATURES[tree.feature[n]]][0], float(tree.threshold[n]),
+             bool(row.iat[0, tree.feature[n]] > tree.threshold[n])) for n in nodes]
 
 
 def random_test_sample(run: DemoRun, rng: np.random.Generator) -> tuple[dict, str, int]:

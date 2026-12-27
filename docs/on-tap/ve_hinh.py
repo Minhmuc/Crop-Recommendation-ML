@@ -1,4 +1,4 @@
-"""Vẽ hình cho on-tap.html (dùng h1–h4) từ kết quả lần chạy 09. Chạy ở gốc repo: python docs/on-tap/ve_hinh.py"""
+"""Vẽ hình cho on-tap.html (dùng h1–h5) từ kết quả lần chạy 09. Chạy ở gốc repo: python docs/on-tap/ve_hinh.py"""
 import sys
 from pathlib import Path
 import matplotlib
@@ -98,23 +98,21 @@ ax[1].text(15.5, 71, "k = 15", fontsize=12.5, color="#55554f")
 fig.tight_layout(w_pad=2)
 luu(fig, "h4_theo_k.png")
 
-# Hình 5: chân dung hình chuông của Gaussian NB
+# Hình 5: đường hình chuông của Gaussian NB, mẫu ví dụ trên A
 def chuong(x, v):
     return np.exp(-((x - v.mean()) ** 2) / (2 * v.std(ddof=0) ** 2)) / (v.std(ddof=0) * np.sqrt(2 * np.pi))
-fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.6))
-for a, bo, cay, x, o in ((ax[0], "A", (("jute", XANH, "Đay"), ("rice", CAM, "Lúa")), np.linspace(120, 340, 400), np.arange(140, 311, 10)),
-                         (ax[1], "B", (("rice", CAM, "Lúa"),), np.linspace(0, 4000, 400), np.arange(200, 3801, 200))):
-    for c, mau, ten in cay:
-        v = tr[bo][tr[bo].label == c].rainfall
-        a.hist(v, bins=o, density=True, color=mau, alpha=.35, edgecolor="white")
-        a.plot(x, chuong(x, v), color=mau, lw=2.4, label=ten)
-        print(bo, c, "mua TB", round(v.mean(), 1), "SD", round(v.std(ddof=0), 1), "1200-1600:", int(v.between(1200, 1600).sum()), "/", len(v))
-    a.set(xlabel="Lượng mưa (mm)", yticks=[]); a.spines["left"].set_visible(False)
-    a.legend(frameon=False, fontsize=12.5, loc="upper right")
-ax[0].axvline(200, color="#55554f", lw=1.3, ls="--")
-ax[0].set_title("Bộ A: phủ đúng vùng"); ax[1].set_title("Bộ B: lệch xa")
+fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.1))
+for a, c, x, tua in ((ax[0], "rainfall", np.linspace(120, 345, 400), "Lượng mưa (mm)"), (ax[1], "temperature", np.linspace(17, 31, 400), "Nhiệt độ (°C)")):
+    for cay, mau, ten in (("jute", XANH, "Đay"), ("rice", CAM, "Lúa")):
+        v = tr["A"].loc[tr["A"].label == cay, c]
+        a.plot(x, chuong(x, v), color=mau, lw=2.4, label=ten); a.fill_between(x, chuong(x, v), color=mau, alpha=.15)
+        a.plot(MAU[c], chuong(MAU[c], v), "o", color=mau, ms=8, mec="white")
+        print(c, cay, round(v.mean(), 1), round(v.std(ddof=0), 1), chuong(MAU[c], v))
+    a.axvline(MAU[c], color="#55554f", lw=1.3, ls="--")
+    a.set(title=tua, yticks=[], ylim=(0, None)); a.spines["left"].set_visible(False)
+ax[0].legend(frameon=False, fontsize=12.5, loc="upper right")
 fig.tight_layout(w_pad=2)
-luu(fig, "h5_chan_dung.png")
+luu(fig, "h5_hinh_chuong.png")
 
 # Hình 6: F1 macro trên tập test
 fig, ax = plt.subplots(1, 2, figsize=(7.6, 2.8), sharey=True)

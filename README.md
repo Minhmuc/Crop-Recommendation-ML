@@ -757,13 +757,14 @@ Trình duyệt mở `http://localhost:8501`. Ứng dụng **chỉ nạp mô hìn
 | Thành phần | Chức năng |
 |---|---|
 | **Bộ dữ liệu** | Chuyển giữa bộ A và B, mỗi bộ có mô hình riêng |
+| **Mô hình (chọn được nhiều)** | Bật một hoặc nhiều mô hình: KNN (mặc định), Gaussian NB, Decision Tree, Random Forest. Bật nhiều thì mỗi mô hình có một thẻ kết quả đặt cạnh nhau cho cùng một mẫu, mẫu test có thêm nhãn đúng/sai, bên dưới là căn cứ của từng mô hình. Đang có kết quả thì đổi lựa chọn sẽ chạy lại ngay. Ba mô hình so sánh nạp từ `*_search.joblib` đã lưu, không huấn luyện lại |
 | Tab **Gợi ý cây trồng** | Mở trang thì bảy ô để trống, chữ mờ trong ô là khoảng của tập train. Tự nhập, hoặc điền nhanh bằng một trong ba nút: |
-| | • **Mẫu thật từ tập test**: lấy ngẫu nhiên một mẫu test; chạy xong hiện nhãn thật và đúng/sai |
+| | • **Mẫu thật từ tập test**: lấy ngẫu nhiên một mẫu test; chạy xong hiện nhãn thật và đúng/sai của từng mô hình |
 | | • **Ngẫu nhiên trong khoảng**: sinh từng giá trị trong khoảng min–max của tập train |
 | | • **Mẫu ví dụ**: N = 85, P = 40, K = 40, 26 °C, 80%, pH 6,5, 200 mm (cùng mẫu với notebook) |
 | | Nút **Gợi ý cây trồng**: chạy mô hình. Còn ô trống thì báo thiếu chỉ số nào. Đổi bộ dữ liệu hoặc điền mẫu khác thì kết quả cũ được xóa, bấm lại để chạy |
 | | Khung **Cây trồng được gợi ý**: tối đa 3 cây có phiếu, ghi số láng giềng bỏ phiếu. Cảnh báo khi giá trị ngoài khoảng tập train hoặc có nhãn đồng điểm |
-| | Hàng **15 mẫu gần nhất bỏ phiếu**: 15 vòng tròn xếp từ gần đến xa, màu viền theo cây. Mục **Xem chi tiết 15 mẫu gần nhất** mở ra khoảng cách và 7 chỉ số |
+| | Hàng **15 mẫu gần nhất bỏ phiếu**: 15 vòng tròn xếp từ gần đến xa, màu viền theo cây. Mục **Xem chi tiết 15 mẫu gần nhất** mở ra khoảng cách và 7 chỉ số. Phần này chỉ có ở KNN; Decision Tree hiện các câu hỏi đã dùng, Random Forest hiện số phiếu trên 200 cây quyết định |
 | Tab **Dữ liệu** | Hai bộ dữ liệu, 7 chỉ số, 4 bước xử lý, biểu đồ cho thấy vì sao B khó hơn. Mở thêm: số mẫu từng cây, vì sao không gộp hai bộ |
 | Tab **Mô hình** | KNN 4 bước, huấn luyện và đánh giá, cấu hình được chọn, bốn mô hình được so sánh. Mở thêm: vì sao k = 15, tối ưu được bao nhiêu |
 | Tab **Kết quả** | Điểm của KNN trên tập test, so sánh bốn mô hình, F1 train – kiểm định – test, phần rút ra. Mở thêm: ma trận nhầm lẫn, đường cong học tập |
