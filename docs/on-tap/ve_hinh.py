@@ -1,4 +1,4 @@
-"""Vẽ hình cho hieu-do-an.html từ kết quả lần chạy 09. Chạy ở gốc repo: python docs/on-tap/ve_hinh.py"""
+"""Vẽ hình cho hieu-de-tai.html từ kết quả lần chạy 09. Chạy ở gốc repo: python docs/on-tap/ve_hinh.py"""
 import sys
 from pathlib import Path
 import matplotlib

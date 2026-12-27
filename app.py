@@ -374,4 +374,4 @@ with tab_data:
             f'<span class="chip" title="{escape(c)}">{escape(dc.crop_name(c))} · {counts[c]:,}</span>'.replace(",", ".")
             for c in names) + "</div>")
 
-st.html('<div class="foot">Nhóm 08 · Đồ án Học máy · ICTU 2026. Kết quả chỉ minh họa phương pháp.</div>')
+st.html('<div class="foot">Nhóm 08 · Đề tài môn Học máy · ICTU 2026. Kết quả chỉ minh họa phương pháp.</div>')

@@ -98,3 +98,4 @@ Nếu chạy notebook: đặt `PYTHONUTF8=1`; đổi bộ bằng `DATA_MODE` (`n
 - 26/12/2026, Claude Code: thêm `docs/on-tap/tinh-huong.html` và `.pdf` (12 trang): bản đồ 12 thành phần của web demo, 10 tình huống với demo, tình huống theo 8 đầu việc, cách xử lý khi gặp khó. Ảnh chụp demo: `docs/on-tap/hinh/d1–d3`. Hạn chế đã thấy của demo: chỉ cảnh báo từng chỉ số ngoài khoảng train, chưa cảnh báo khi cả tổ hợp nằm xa dữ liệu (ví dụ K = 200 trên A).
 - 26/12/2026, Claude Code: thêm `docs/on-tap/tang-1.html` và `.pdf` (3 trang): phần cơ bản cả hai bạn phải nói trôi chảy, kèm 9 câu tự kiểm tra.
 - 26/12/2026, Claude Code: bỏ cách ví von thi cử trong `hieu-do-an` và `tang-1`, dùng thẳng thuật ngữ train, kiểm định, test, rò rỉ dữ liệu; xuất lại hai PDF.
+- 27/12/2026, Claude Code: đổi "đồ án" thành "đề tài" trong ba tài liệu ôn và chân trang `app.py`; đổi tên `hieu-do-an.*` thành `hieu-de-tai.*`. Quyển vốn đã dùng "đề tài", không sửa.

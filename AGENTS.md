@@ -19,6 +19,7 @@
 - Việc nhỏ thì tự quyết rồi báo lại; chỉ hỏi khi đổi hướng, sửa hàng loạt hoặc khó hoàn tác.
 
 ## Quy ước viết báo cáo
+- Gọi là "đề tài", không gọi "đồ án" (dễ nhầm với đồ án tốt nghiệp; người dùng chốt 27/12/2026).
 - Thuật ngữ: "tập train", "tập test", "tập kiểm định", "phần train/phần kiểm định của fold", "fold", "kiểm định chéo" ("CV" chỉ ở tiêu đề cột), "pH" (`ph` chỉ khi là tên cột), "k = 5" có khoảng trắng. Dùng "tối ưu", không dùng "cải tiến".
 - Số: phần trăm 2 chữ số, dấu phẩy thập phân, bảng ghi "(%)" ở tiêu đề; precision/recall theo lớp 1 chữ số; chênh lệch ghi "điểm phần trăm"; làm tròn từ giá trị gốc. Ô trống ghi "-".
 - Hình, bảng: tên in nghiêng; không có dòng "Nguồn: [n]" bên dưới. Sơ đồ vẽ bằng draw.io (giữ tệp `.drawio`), biểu đồ vẽ bằng matplotlib từ CSV; không dùng ảnh AI.
